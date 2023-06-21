@@ -5,4 +5,5 @@ ksgsvc
 
 `Get-Svcs`  
 
-<font color="red">This text is red!</font>  
+![#FF0000]Make this text blue.  
+
