@@ -2,6 +2,6 @@ Get the Kubernetes service(s) on the cluster.
 # Alias
 ksgsvc
 # Syntax
->Get-Svcs  
+><span style="color:blue">Get-Svcs</span>  
 >[-DependentServices]
 
