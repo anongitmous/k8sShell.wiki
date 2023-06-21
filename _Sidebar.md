@@ -5,4 +5,8 @@
     - [[Config and Storage]]
     - [[K8sShell Configuration]]
     - [[Service]]
+      - [[Get–Svcs]]
+      - [[Remove–Svc]]
+      - [[Show–ServicePorts]]
+      - [[Show–ServiceSelectors]]
     - [[Workload]]
