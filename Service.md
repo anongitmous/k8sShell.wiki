@@ -1,1 +1,4 @@
-todo
+- [[Get–Svcs]]
+- [[Remove–Svc]]
+- [[Show–ServicePorts]]
+- [[Show–ServiceSelectors]]
