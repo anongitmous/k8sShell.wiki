@@ -1,0 +1,2 @@
+Get-RuntimeConfig
+Set-ClusterConfig
