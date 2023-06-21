@@ -1,1 +1,13 @@
-Mtf.Kubernetes.Transformers.StringToWatchEvent.WatchEvent
+
+>[-FieldSelector \<String>]  
+>[-LabelSelector \<String>]  
+>[-Timeout \<Int32>]  
+>[-Watch <Mtf.Kubernetes.Transformers.StringToWatchEvent.WatchEvent>]  
+>[-ResultSize \<Int32>]  
+>[-AsJson]  
+>[-NoNulls]  
+>[-ShowStructure]  
+>[-Context \<String>]  
+>[-Namespace \<String>]  
+>[-KubeConfig \<String>]  
+>[-Filter \<String>]  
