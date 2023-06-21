@@ -3,6 +3,4 @@ Get the Kubernetes service(s) on the cluster.
 ksgsvc
 # Syntax
 
----
 Get-Svcs
----
