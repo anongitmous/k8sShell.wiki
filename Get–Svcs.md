@@ -1,9 +1,17 @@
+
+
 Get the Kubernetes service(s) on the cluster.
 # Alias
 ksgsvc
 # Syntax
 
-`Get-Svcs`  
+>$\textcolor{blue}{\textsf{Get-Svcs}}$  
+>[<K8sShellCommonParameters>]
+>[<CommonParameters>]  
 
-![#FF0000]Make this text blue.  
+
+
+
+
+
 
