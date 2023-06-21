@@ -1,0 +1,1 @@
+Mtf.Kubernetes.Transformers.StringToWatchEvent.WatchEvent
