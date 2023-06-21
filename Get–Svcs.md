@@ -6,8 +6,8 @@ ksgsvc
 # Syntax
 
 >$\textcolor{blue}{\textsf{Get-Svcs}}$  
->[<K8sShellCommonParameters>]
->[<CommonParameters>]  
+>[\<K8sShellCommonParameters>]  
+>[\<CommonParameters>]  
 
 
 
