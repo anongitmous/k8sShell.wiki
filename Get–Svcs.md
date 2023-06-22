@@ -19,8 +19,7 @@ Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.
 > `Get-Svcs -Namespace '' | Show-ServiceSelectors`
 
 **4. Get all service names and their selectors from all namespaces subject to the label and field selectors**
-> #### Get-Svcs -Namespace ''
-> This makes use of PowerShell object pipelining and calls `GetSelectors` for each service object output by `Get-Svcs`.
+> #### Get-Svcs -Namespace '' -LabelSelector 'key=value' -FieldSelector 'metadata.name=pod_name'
 
 
 
@@ -28,6 +27,12 @@ Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.
 
 # Outputs
 IList<Mtf.Kubernetes.Services.V1K8sService>
+
+# Supported Field Selectors
+$\color{#58A6FF}\textsf{\Large\&#x24D8;\kern{0.2cm}\normalsize Note}$ - As of 06/2023
+* metadata.namespace
+* metadata.name
+
 # Notes
 K8sShell includes the following alias for **Get-Svcs**:
 * ksgsvc  
