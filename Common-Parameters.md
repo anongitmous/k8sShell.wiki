@@ -27,12 +27,11 @@ Make sure to somewhere indicate that when objects are piped into a cmdlet, kubec
 >[-KubeConfig \<String>]  
 >[-Filter \<String>]  
 
-# 
->[-DryRun \<Mtf.Kubernetes.K8sWrapperCommon.DryRun>]
->[-GracePeriod \<Int32>]
->[-PropagationPolicy \<Mtf.Kubernetes.K8sWrapperCommon.PropagationPolicy>]
->[-Quiet]
->[-Context \<String>]
->[-ClusterConfigKey \<String>]
->[-KubeConfig \<String>]
-
+# Remove
+>[-DryRun \<Mtf.Kubernetes.K8sWrapperCommon.DryRun>]  
+>[-GracePeriod \<Int32>]  
+>[-PropagationPolicy \<Mtf.Kubernetes.K8sWrapperCommon.PropagationPolicy>]  
+>[-Quiet]  
+>[-Context \<String>]  
+>[-ClusterConfigKey \<String>]  
+>[-KubeConfig \<String>]  
