@@ -2,7 +2,7 @@ Get the Kubernetes service resource(s) on the cluster.
 # Syntax
 
 > #### Get-Svcs
-> [[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]  
+> [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
 > [\<CommonParameters>]  
 
 # Description
