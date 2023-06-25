@@ -17,7 +17,8 @@ Removes Service resource object. This cmdlet is analogous to `kubectl delete svc
 > * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all services from all namespaces.  
 
 **2. Delete all services from the 'foo' namespace**
-> #### Get-Svcs -Namespace 'foo' | Remove-Svc
+> #### Get-Svcs -Namespace 'foo' | Remove-Svc  
+  
 **3. Delete the svc named 'my_service' in the 'foo' namespace**
 > #### Get-Svcs -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-Svc
 > * To do a trial run, utilize the `-DryRun All` option:  
@@ -26,6 +27,7 @@ Removes Service resource object. This cmdlet is analogous to `kubectl delete svc
 
 # Parameters
 **-Services**  
+Specifies the service names of the services to delete.
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |Mtf.Kubernetes.Models.V1K8sService[]|
@@ -38,6 +40,10 @@ Removes Service resource object. This cmdlet is analogous to `kubectl delete svc
 
 <Mtf.Kubernetes.Models.V1K8sService>  
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
+
+# Inputs
+* Mtf.Kubernetes.Models.V1K8sService  
+  You can pipe a Service object to this cmdlet.  
 
 # Outputs
 Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
