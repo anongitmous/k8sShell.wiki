@@ -6,14 +6,24 @@ Displays various k8sShell properties currently active in the PowerShell session,
 
 # Set-ClusterConfig  
 
-ResolveKubeConfig
-1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config will be used as the kube config file.
-2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.
-3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.
-4. If there is an environment variable named `KUBECONFIG` defined, then its value will be used as the kube config file.
-5. If a kube config file named config can be found in the $HOMEDRIVE$HOMEPATH\.kube\ directory, then that will be used as the kube config file.
 
-ResolveContext  
+
+# How the Kube Config File is Resolved
+1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.
+2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.
+3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.  
+   a. When a cluster config from a loaded configuration file is active, this is the kube config file that will be used.  
+   b. Hence, a cmdlet like Get-Pods can be run without specifying any other parameters as long as the cluster config either specifies a context, or the kube config file has a default context defined.
+4. If there is an environment variable named `KUBECONFIG` defined, then its value will be used as the kube config file.
+5. If a kube config file named `config` can be found in the `$HOMEDRIVE$HOMEPATH\.kube\` directory, then that will be used as the kube config file.
+
+
+# How the Kube Context is Resolved
+1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-context` from the corresponding cluster config entry will be used as the kube config context.
+2. 
+
+
+
 ResolveNamespace  
 
 Each time a cmdlet is invoked, an attempt is made to resolve the kubecfg and kubectx. These values can be configured in a variety of ways, which are not mutually exclusive.
