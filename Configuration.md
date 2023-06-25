@@ -6,9 +6,12 @@ Displays various k8sShell properties currently active in the PowerShell session,
 
 # Set-ClusterConfig  
 
-ResolveKubeConfig  
-1. The kube config file passed to the cmdlet on the command line via -KubeConfig
-2. If the user has specified -ClusterConfigKey A matching cluster config in  
+ResolveKubeConfig
+1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config will be used as the kube config file.
+2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.
+3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.
+4. If there is an environment variable named `KUBECONFIG` defined, then its value will be used as the kube config file.
+5. If a kube config file named config can be found in the $HOMEDRIVE$HOMEPATH\.kube\ directory, then that will be used as the kube config file.
 
 ResolveContext  
 ResolveNamespace  
