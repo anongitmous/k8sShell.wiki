@@ -1,3 +1,4 @@
 [[Get–Pods]]  
-Get-Deployments  
-Get-Jobs  
+[[Get–Deployments]]  
+[[Get–Jobs]]  
+
