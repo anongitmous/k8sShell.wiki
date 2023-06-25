@@ -5,7 +5,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * the kube namespace  
 
 # Set-ClusterConfig  
-## Particular Parameters
+## Parameters
 ### -ClusterKey \<String>
 * The key used to locate the target cluster configuration.
 ### [-PersistedConfig \<String>]
@@ -13,6 +13,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * A sample is attached.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
+## [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc
