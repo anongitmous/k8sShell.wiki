@@ -1,1 +1,3 @@
-todo
+Get-Pods  
+Get-Deployments  
+Get-Jobs  
