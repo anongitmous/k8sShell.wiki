@@ -5,8 +5,17 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * the kube namespace  
 
 # Set-ClusterConfig  
-
-
+## Particular Parameters
+### [-PersistedConfig \<String>]
+* The path to the json file that contains per-cluster configurations and other runtime values.
+* A sample is attached.
+### -ClusterKey \<String>
+* The key used to locate the target cluster configuration.
+### [-PassThru]
+* If present, will generate an output object that contains the updated runtime configuration.
+## Notes
+K8sShell includes the following alias for **Set-ClusterConfig**:
+* ksscc
 
 # How the Kube Config File is Resolved
 1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.
