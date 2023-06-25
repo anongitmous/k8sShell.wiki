@@ -53,13 +53,6 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.  
    c. If this fails, then the cmdlet will be run against all namespaces.  
 
-
-
-
-
-
-
-
-
-We have the InvocationConfig that is a result of what is passed to a cmdlet on the command line, and then we have for the scenario of cmdlets that accept pipeline input, the InvocationConfig
-	for all cmdlets which accept pipelined objects, the kubecfg, kubectx, and where applicable, the namespace of the object take precedence over what is passed to the cmdlet taking the pipelined input
+# Pipeline Particulars
+* Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
+* In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
