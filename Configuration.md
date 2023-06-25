@@ -22,7 +22,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.
 3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.  
    a. When a cluster config from a loaded configuration file is active, this is the kube config file that will be used.  
-   b. Hence, a cmdlet like `Get-Pods` can be run without specifying any other parameters as long as the cluster config either specifies a context, or the kube config file has a default context defined.
+   b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters as long as the cluster config either specifies a context, or the kube config file has a default context defined.
 4. If there is an environment variable named `KUBECONFIG` defined, then its value will be used as the kube config file.
 5. If a kube config file named `config` can be found in the `$HOMEDRIVE$HOMEPATH\.kube\` directory, then that will be used as the kube config file.  
    a. If this fails, then the command will fail.
@@ -33,7 +33,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 2. The context string passed to the cmdlet on the command line via `-Context`.
 3. If there is a session variable defined with the name `KubeContext`, then its value will be used as the kube config context.  
    a. When a cluster config from a loaded configuration file is active, this is the kube config context that will be used.  
-   b. Hence, a cmdlet like `Get-Pods` can be run without specifying any other parameters.
+   b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.
 4. The default context defined in the kube config file.  
    a. If this fails, then the command will fail.
 
@@ -43,7 +43,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 2. The namespace string passed to the cmdlet on the command line via `-Namespace`.
 3. If there is a session variable defined with the name `KubeNamespace`, then its value will be used as the cluster namespace.  
    a. When a cluster config from a loaded configuration file is active, this is the cluster namespace that will be used.  
-   b. Hence, a cmdlet like `Get-Pods` can be run without specifying any other parameters.  
+   b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.  
    c. If this fails, then the cmdlet will be run against all namespaces.  
 
 
