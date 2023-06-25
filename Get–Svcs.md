@@ -14,8 +14,8 @@ Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.
 > #### Get-Svcs -Namespace 'foo'
 **3. Get all service names and their selectors from all namespaces**
 > #### Get-Svcs -Namespace '' | Select-Object Name, @{'Name' = 'Selectors'; Expression = {$_.GetSelectors()}}
-> This makes use of PowerShell object pipelining and calls `GetSelectors` for each service object output by `Get-Svcs`.  
-> A similar result could also be achieved by piping the output from `Get-Svcs` into `Show-ServiceSelectors`:  
+> * This makes use of PowerShell object pipelining and calls `GetSelectors` for each service object output by `Get-Svcs`.  
+> * A similar result could also be achieved by piping the output from `Get-Svcs` into [[Show–ServiceSelectors]]:  
 > `Get-Svcs -Namespace '' | Show-ServiceSelectors`
 
 **4. Get all service names and their selectors from all namespaces subject to the label and field selectors**
