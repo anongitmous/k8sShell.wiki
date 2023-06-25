@@ -56,3 +56,4 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
 * In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
+    * Hence, if you pipe a node object into a pod object where the kube config files are different (e.g. `Get-Nodes -KubeConfig 'foo.cfg' | Get-Pods -KubeConfig 'bar.cfg'`), the kube config file specified for `Get-Nodes` would take priority.
