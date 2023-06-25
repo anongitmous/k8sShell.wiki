@@ -6,13 +6,13 @@ Displays various k8sShell properties currently active in the PowerShell session,
 
 # Set-ClusterConfig  
 ## Particular Parameters
+### -ClusterKey \<String>
+* The key used to locate the target cluster configuration.
 ### [-PersistedConfig \<String>]
 * The path to the json file that contains per-cluster configurations and other runtime values.
 * A sample is attached.
-### -ClusterKey \<String>
-* The key used to locate the target cluster configuration.
 ### [-PassThru]
-* If present, will generate an output object that contains the updated runtime configuration.
+* Will generate an output object that contains the updated runtime configuration.
 ## Notes
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc
