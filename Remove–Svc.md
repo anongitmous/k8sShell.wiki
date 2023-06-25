@@ -11,26 +11,36 @@ Remove the Kubernetes service resource from the cluster.
 # Description
 Removes Service resource object. This cmdlet is analogous to `kubectl delete svc service_name`.
 # Examples
-**1. Get all services from the currently-active namespace**
-> #### Get-Svcs
-**2. Get all services from the 'foo' namespace**
-> #### Get-Svcs -Namespace 'foo'
-**3. Get all service names and their selectors from all namespaces**
-> #### Get-Svcs -Namespace '' | Select-Object Name, @{'Name' = 'Selectors'; Expression = {$_.GetSelectors()}}
-> This makes use of PowerShell object pipelining and calls `GetSelectors` for each service object output by `Get-Svcs`.  
-> A similar result could also be achieved by piping the output from `Get-Svcs` into `Show-ServiceSelectors`:  
-> `Get-Svcs -Namespace '' | Show-ServiceSelectors`
+**1. Delete all services from the currently-active namespace**
+> #### Get-Svcs | Remove-Svc  
+> * The results from [[Get–Svcs]] are piped into Remove-Svc  
+> * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all services from all namespaces.  
 
-**4. Get all service names and their selectors from all namespaces subject to the label and field selectors**
-> #### Get-Svcs -Namespace '' -LabelSelector 'key=value' -FieldSelector 'metadata.name=pod_name'
-
+**2. Delete all services from the 'foo' namespace**
+> #### Get-Svcs -Namespace 'foo' | Remove-Svc
+**3. Delete the svc named 'my_service' in the 'foo' namespace**
+> #### Get-Svcs -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-Svc
+> * To do a trial run, utilize the `-DryRun All` option:  
+>   `Get-Svcs -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-Svc -DryRun All`  
 
 
 # Parameters
+**-Services**  
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sService[]|
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |  
+
+
+<Mtf.Kubernetes.Models.V1K8sService>  
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
 
 # Outputs
-IList<Mtf.Kubernetes.Services.V1K8sService>
+Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
 
 # Supported Field Selectors
 📝 - As of 06/2023  
