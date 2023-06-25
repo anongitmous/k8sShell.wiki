@@ -27,7 +27,8 @@ Removes Service resource object. This cmdlet is analogous to `kubectl delete svc
 
 # Parameters
 **-Services**  
-Specifies the service names of the services to delete.
+* Specifies the services to delete.  
+
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |Mtf.Kubernetes.Models.V1K8sService[]|
@@ -38,7 +39,6 @@ Specifies the service names of the services to delete.
 |Accept wildcard characters:  |False                               |  
 
 
-<Mtf.Kubernetes.Models.V1K8sService>  
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
 
 # Inputs
