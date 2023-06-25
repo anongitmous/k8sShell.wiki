@@ -17,6 +17,13 @@ Displays various k8sShell properties currently active in the PowerShell session,
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc
 
+# Overview
+* Each time a cmdlet is invoked, an attempt is made to resolve the kube config file and the kube context. These values can be configured in a variety of ways, which are not mutually exclusive.
+* The most powerful way is via the persisted configuration path which involves a json file named whatever you choose that is passed to the `Set-ClusterConfig` cmdlet, e.g.:  
+`Set-ClusterConfig config_file_key -PersistedConfig .\config.json`  
+* In the previous, the value of `config_file_key` will be used as an index into the cluster-configs element within `config.json` and will result in the values of various runtime settings such as the kubernetes file to use, the context, default namespace, etc. being loaded into memory.
+* Most cmdlets support supplying these directly as parameters: `-KubeConfig` (alias `KC`) and `-Context` (alias `CTX`) `-ClusterConfigKey` (alias `CCK`).
+
 # How the Kube Config File is Resolved
 1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.
 2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.
@@ -47,27 +54,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
    c. If this fails, then the cmdlet will be run against all namespaces.  
 
 
-Each time a cmdlet is invoked, an attempt is made to resolve the kubecfg and kubectx. These values can be configured in a variety of ways, which are not mutually exclusive.
-The most powerful way is via the persisted configuration path which involves a json file named whatever you choose that is passed to the `Set-ClusterConfig` cmdlet:  
-Set-ClusterConfig config_file_key -PersistedConfig .\config.json  
-In the above, the value of config_file_key will be used as an index into the cluster-configs element within config.json and will result in the values of various runtime settings as the kubernetes file to use, the context, default namespace, etc. being loaded into memory.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Most cmdlets support supplying these directly as parameters: `-KubeConfig` (alias `KC`) and `-Context` (alias `CTX`) `-ClusterConfigKey` (alias `CCK`)
 
 
 
