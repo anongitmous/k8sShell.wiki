@@ -1,5 +1,5 @@
 # -FieldSelector
-* Selector (field query) to filter on, supports: `=`, `==`, and `!=`.  
+* Server-side selector (field query) to filter on, supports: `=`, `==`, and `!=`.  
 * e.g. `-FieldSelector 'spec.nodeName=ip-152-20-34-132.us-east-1.compute.internal,status.phase=Running'`.  
 
 
@@ -14,7 +14,7 @@
 
 
 # -LabelSelector
-* Selector (label query) to filter on, supports
+* Server-side selector (label query) to filter on, supports
     * equality based: `=`, `==`, and `!=`.
       e.g. `-LabelSelector 'key1=value1,key2=value2'`
     * set-based: `in`, `notin`, `exists`  
@@ -45,4 +45,29 @@
 |Default value:               |Unlimited                           |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
+
+# -Watch
+* Monitor the server for changes to a resource.
+* Valid values are one of:
+    * Added
+    * Modified
+    * AddedModified
+    * Deleted
+    * All
+* Examples
+    * Watch for all pod events:  
+      `Get-Pods -Watch All`
+    * Watch for all node events:  
+      `Get-Nodes -Watch All`
+    * Watch for all service events:  
+      `Get-Svcs -Watch All`  
+
+|                             |                                                          |
+| --------------------------- | -------------------------------------------------------- |
+|Type:                        |Mtf.Kubernetes.Transformers.StringToWatchEvent.WatchEvent |
+|Aliases:                     |                                                          |
+|Position:                    |Named                                                     |
+|Default value:               |None                                                      |
+|Accept pipeline input:       |False                                                     |
+|Accept wildcard characters:  |False                                                     |  
 
