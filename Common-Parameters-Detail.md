@@ -33,4 +33,16 @@
 |Accept wildcard characters:  |False                               |  
 
  
+# -Timeout
+* The number of seconds to wait before the server gives up on an operation.
+
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32                               |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |Unlimited                           |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
 
