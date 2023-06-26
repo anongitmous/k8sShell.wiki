@@ -71,3 +71,15 @@
 |Accept pipeline input:       |False                                                     |
 |Accept wildcard characters:  |False                                                     |  
 
+# -ResultSize
+* The upper limit of how many objects to return
+* The default is no limit. A value of 0 indicates the same.
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32                               |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |No limit                            |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
