@@ -83,3 +83,16 @@
 |Default value:               |No limit                            |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
+
+# -Filter
+* :warning: This is not equivalent to kubectl's JSONPath functionality. As far as I understand it, kubectl's JSONPath functionality has to do with formatting output, selecting portions of the text output returned. This parameter's purpose is for the filtering of objects: reducing the set of objects returned, but you still get the entire object back which can then be manipulated via PowerShell's very powerful object manipulation functionality.
+* :warning: I originally created this functionality to filter objects. But it is quite apparent to me that PowerShell's pipeline filtering and managing of objects is much more powerful and more intuitive.
+    * If you prefer JSONPath syntax to PowerShell's functionality, this is here for your use.
+* :warning: Because `System.Text.Json` does not support JSONPath, this functionality is implemented using `Newtonsoft.Json` which is not a full implementation of JSONPath syntax.
+* Client-side JSONPath filter to apply to the result set.
+* To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
+* Can take an array of filters
+* Examples:
+    * Show only those containers that have a build # equal ec123456  
+      `Get-Pods | Get-Containers -Filter "$.item[*].env[?(@.name=='BUILD_NUM' && @.value=='ec123456')]"`  
+        * Get-Pods | Get-Containers | Where-Object {$_.
