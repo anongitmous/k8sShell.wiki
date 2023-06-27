@@ -92,6 +92,7 @@
 * Client-side JSONPath filter to apply to the result set.
 * To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
 * Can take an array of filters
+* There are numerous reports of this behavior, an example here: https://stackoverflow.com/questions/51547673/json-path-expression-not-working-without-array
 * Examples:
     * Show only those containers that have a build # equal ec123456  
       `Get-Pods | Get-Containers -Filter "$.item[*].env[?(@.name=='BUILD_NUM' && @.value=='ec123456')]"`  
