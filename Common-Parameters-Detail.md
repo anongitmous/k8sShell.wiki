@@ -96,7 +96,7 @@
       e.g. match only those pods which have a metadata/name field:  
       `Get-Pods - Filter "$..['Metadata']['Name']"`
     * Multiple JSONPath - each JSONPath provided will be evaluated against each object received from the server and only those which match every JSONPath will be returned to the client  
-      e.g. match only those pods with have a metadata/name field and have a container port of 9042:  
+      e.g. match only those pods with have a metadata/name field **AND** have a container port of 9042:  
       `Get-Pods - Filter "$..['Metadata']['Name']", "$..['Spec']..['Containers']..['Ports'][?(@.ContainerPort==9402)]"`
     * Compound - a json file with an array of arrays can be supplied, where each array will be treated as an 'OR' and each of the JSONPaths within the subarrays will be treated as an 'AND' as in the 'Multiple JSONPath' case above.  
     The following example JSON will return all objects that have **both** a Metadata/Name property **AND** an OwnerReference which matches 'cert-manager', **OR** objects where the container port is 9402, **OR** objects that have a container status property of `Started` equal to `false` **AND** a container status property of `Ready` equal to `false`.
@@ -115,12 +115,22 @@
         ]
       }
       ```  
-      One way to pass such a filter to a cmdlet is as follows: `Get-Pods -Filter $(Get-Content .\FilterFile.json -Raw)`  
+      One way to pass such a filter to a cmdlet is as follows: `Get-Pods -Filter $(Get-Content .\FilterFile.json -Raw)` 
+      The name must be `filter` and the value must be an array of arrays as above. 
 
 * To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
-* Can take an array of filters
-
 * Examples:
-    * Show only those containers that have a build # equal ec123456  
-      `Get-Pods | Get-Containers -Filter "$.item[*].env[?(@.name=='BUILD_NUM' && @.value=='ec123456')]"`  
-        * Get-Pods | Get-Containers | Where-Object {$_.
+    * See above
+
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String[]                            |
+|Aliases:                     |F                                   |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |
+
+
+
