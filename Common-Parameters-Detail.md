@@ -92,10 +92,11 @@
     * There are numerous reports of the non-standard behavior of Newtonsoft's JSONPath support. An example here: https://stackoverflow.com/questions/51547673/json-path-expression-not-working-without-array
 * Client-side JSONPath filter to apply to the result set.
 * Arguments
-    * Single - the JSONPath will be evaluated against each object received from the server and only those which match will be returned to the client
+    * Single JSONPath - the JSONPath will be evaluated against each object received from the server and only those which match will be returned to the client
       e.g. match only those pods which have a metadata/name field: `Get-Pods - Filter "$..['Metadata']['Name']"`
-    * More than one - each JSONPath provided will be evaluated against each object received from the server and only those which match every JSONPath will be returned to the client
+    * Multiple JSONPath - each JSONPath provided will be evaluated against each object received from the server and only those which match every JSONPath will be returned to the client
       e.g. match only those pods with have a metadata/name field and have a container port of 9042: `Get-Pods - Filter "$..['Metadata']['Name']", "$..['Spec']..['Containers']..['Ports'][?(@.ContainerPort==9402)]"`
+    * Compound - a json file with an array of arrays can be supplied, where each array will be treated as an 'OR' and each of the JSONPaths within the subarrays will be treated as an 'AND' as in the 'Multiple JSONPath' case above.
 * To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
 * Can take an array of filters
 
