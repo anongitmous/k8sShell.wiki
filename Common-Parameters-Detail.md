@@ -85,12 +85,12 @@
 |Accept wildcard characters:  |False                               |  
 
 # -Filter
+* Client-side JSONPath object filter to apply to the result set.
 * :warning: This is not equivalent to kubectl's JSONPath functionality. As far as I understand it, kubectl's JSONPath functionality has to do with formatting output, selecting portions of the text output returned. This parameter's purpose is for the filtering of objects: reducing the set of objects returned, but you still get the entire object back which can then be manipulated via PowerShell's very powerful object manipulation functionality. PowerShell has much more powerful object property parsing capabilities than that offered by JSONPath.
 * :warning: I originally created this functionality to filter objects. But it is quite apparent to me that PowerShell's pipeline filtering and managing of objects is much more powerful and more intuitive.
     * If you prefer JSONPath syntax to PowerShell's functionality, this is here for your use.
 * :warning: Because `System.Text.Json` does not support JSONPath, this functionality is implemented using `Newtonsoft.Json` which is not a full implementation of JSONPath syntax. If the JSONPath cannot be parsed by Newtonsoft, an exception will be thrown. In this case, an error is logged, and the object is considered to have **not** matched.
     * There are numerous reports of the non-standard behavior of Newtonsoft's JSONPath support. An example here: https://stackoverflow.com/questions/51547673/json-path-expression-not-working-without-array
-* Client-side JSONPath filter to apply to the result set.
 * Arguments
     * Single JSONPath - the JSONPath will be evaluated against each object received from the server and only those which match will be returned to the client
       e.g. match only those pods which have a metadata/name field: `Get-Pods - Filter "$..['Metadata']['Name']"`
