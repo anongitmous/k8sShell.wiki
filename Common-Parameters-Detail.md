@@ -20,8 +20,8 @@
     * set-based: `in`, `notin`, `exists`  
       e.g. `-LabelSelector 'label in (value1, value2, value3)'`  
       e.g. `-LabelSelector 'label notin (value1, value2)'`  
-      e.g. `-LabelSelector 'label'`  (label exists)  
-      e.g. `-LabelSelector '!label'`  (label does not exist)  
+      e.g. `-LabelSelector 'label'`  (`label` must exist)  
+      e.g. `-LabelSelector '!label'`  (`label` must not exist)  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
