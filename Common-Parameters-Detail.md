@@ -84,6 +84,9 @@
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
 
+# -AsJson
+* Output the objects in textual JSON format
+
 # -Filter
 * Client-side JSONPath object filter(s) to apply to the result set.
 * :warning: This is not equivalent to kubectl's JSONPath functionality. As far as I understand it, kubectl's JSONPath functionality has to do with formatting output, selecting portions of the text output returned. This parameter's purpose is for the filtering of objects: reducing the set of objects returned, but you still get the entire object back which can then be manipulated via PowerShell's very powerful object manipulation functionality. PowerShell has much more powerful object property parsing capabilities than that offered by JSONPath.
