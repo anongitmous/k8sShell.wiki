@@ -1,5 +1,3 @@
-# IN PROGRESS
-
 Remove the Kubernetes service resource from the cluster.
 # Syntax
 
@@ -38,8 +36,8 @@ Removes Service resource object. This cmdlet is analogous to `kubectl delete svc
 |Accept pipeline input:       |True                                |
 |Accept wildcard characters:  |False                               |  
 
-
-See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
+See [[Remove Parameters]]  
+See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namespaced-core-context]]  
 
 # Inputs
 * Mtf.Kubernetes.Models.V1K8sService  
@@ -48,16 +46,9 @@ See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]
 # Outputs
 Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
 
-# Supported Field Selectors
-📝 - As of 06/2023  
-* metadata.namespace
-* metadata.name
-
 # Notes
-K8sShell includes the following alias for **Get-Svcs**:
-* ksgsvc  
-
-This cmdlet was originally named 'Get-Services' but that name is too close to the pre-existing Windows 'Get-Service' cmdlet, and therefore, would have been prone to cause confusion.
+K8sShell includes the following alias for **Remove-Svcs**:
+* kssvc  
 
 # Related
 - [[Get–Svcs]]  
