@@ -4,7 +4,8 @@ Remove the Kubernetes service resource from the cluster.
 > #### Remove-Svc
 > -Services <Mtf.Kubernetes.Models.V1K8sService[]>  
 > [[[\<K8sShellRemoveParameters>|Remove Parameters]]]  
-> [[[\<CommonParameters>|Common Parameters#non-namespaced-core-context]]]  
+> [[[\<K8sShellCommonCore>|Common Parameters#non-namespaced-core-context]]]  
+> [\<CommonParameters>]
 
 # Description
 Removes Service resource object. This cmdlet is analogous to `kubectl delete svc service_name`.
