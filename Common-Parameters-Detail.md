@@ -130,7 +130,7 @@
 
 
 # -ResultSize
-* The upper limit of how many objects to return
+* The upper limit of how many objects to return to the client.
 * The default is no limit. A value of 0 indicates the same.
 
 |                             |                                    |
@@ -144,7 +144,7 @@
 
 
 # -AsJson
-* Output the objects in textual JSON format
+* Output the objects in textual JSON format.
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -384,10 +384,10 @@ name: V1Pod, type: V1Pod
 * :warning: Because `System.Text.Json` does not support JSONPath, this functionality is implemented using `Newtonsoft.Json` which is not a full implementation of JSONPath syntax. If the JSONPath cannot be parsed by Newtonsoft, an exception will be thrown. In this case, an error is logged, and the object is considered to have **not** matched.
     * There are numerous reports of the non-standard behavior of Newtonsoft's JSONPath support. An example here: https://stackoverflow.com/questions/51547673/json-path-expression-not-working-without-array
 * Arguments
-    * Single JSONPath - the JSONPath will be evaluated against each object received from the server and only those which match will be returned to the client  
+    * Single JSONPath - the JSONPath will be evaluated against each object received from the server and only those which match will be returned to the client.  
       e.g. match only those pods which have a metadata/name field:  
       `Get-Pods - Filter "$..['Metadata']['Name']"`
-    * Multiple JSONPath - each JSONPath provided will be evaluated against each object received from the server and only those which match every JSONPath will be returned to the client  
+    * Multiple JSONPath - each JSONPath provided will be evaluated against each object received from the server and only those which match every JSONPath will be returned to the client.  
       e.g. match only those pods with have a metadata/name field **AND** have a container port of 9042 (note the comma separating the two JSONPath expressions):  
       `Get-Pods - Filter "$..['Metadata']['Name']", "$..['Spec']..['Containers']..['Ports'][?(@.ContainerPort==9402)]"`
     * Compound - a JSON file with an array of arrays can be supplied, where each subarray will be treated as an 'OR' and each of the JSONPaths within any given subarray will be treated as an 'AND' as in the 'Multiple JSONPath' case above.  
