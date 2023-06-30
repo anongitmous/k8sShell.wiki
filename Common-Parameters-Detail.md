@@ -412,7 +412,7 @@ name: V1Pod, type: V1Pod
       Within the JSON the name must be `filter` and the value must be an array of arrays as above. 
 
 * To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
-* Examples of standard (validated [here](https://jsonpath.com/)) `-Filter` JSONPath expressions and the changes necessary to make them work with Newtonsoft's JSONPath implementation.
+* Examples of standard (validated [here](https://jsonpath.com/)) `-Filter` JSONPath expressions for pods and the changes necessary to make them work with Newtonsoft's JSONPath implementation.
     * | Should Work but Doesn't                                          | Works                                                               |
       | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
       |`"$.['Metadata'].['ManagedFields'].['FieldsV1'].['ValueKind']"`   |`"$..['Metadata']..['ManagedFields']..['FieldsV1']..['ValueKind']"`  |
