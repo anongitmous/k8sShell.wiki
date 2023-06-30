@@ -1,3 +1,59 @@
+# -KubeConfig
+* The kube config file to use for this cmdlet.
+* See [[Kube Config File Resolution|Configuration#how-the-kube-config-file-is-resolved]] for details.
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |KC                                  |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |
+
+
+# -Context
+* The kube config context to use for a cmdlet.
+* See [[Kube Context Resolution|Configuration#how-the-kube-context-is-resolved]] for details.
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |CTX                                 |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |
+
+
+# -Namespace
+* The namespace to use for a cmdlet.
+* See [[Namespace Resolution|Configuration#how-the-namespace-is-resolved]] for details.
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |NS                                  |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |
+
+
+# -ClusterConfigKey
+* A key within the loaded config whose values will be used for resolving cmdlet common parameters and arguments as well as other runtime properties.
+* See [[Config Overview|Configuration#overview]] for details.
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |CCK                                 |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |
+
+
 # -FieldSelector
 * Server-side selector (field query) to filter on, supports: `=`, `==`, and `!=`.  
 * e.g. `-FieldSelector 'spec.nodeName=ip-152-20-34-132.us-east-1.compute.internal,status.phase=Running'`.  
