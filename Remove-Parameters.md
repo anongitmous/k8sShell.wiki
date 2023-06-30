@@ -39,9 +39,19 @@
 |Accept wildcard characters:  |False                                             |  
 
 
+# -Quiet
+* If there are no errors, there will be no output.
 
->[- \<Mtf.Kubernetes.K8sWrapperCommon.PropagationPolicy>]  
->[-Quiet]  
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |N/A                                 |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
+
+
 >[-Context \<String>]  
 >[-ClusterConfigKey \<String>]  
 >[-KubeConfig \<String>]  
