@@ -409,7 +409,7 @@ name: V1Pod, type: V1Pod
       }
       ```  
       One way to pass such a filter to a cmdlet is as follows: `Get-Pods -Filter $(Get-Content .\FilterFile.json -Raw)` 
-      Within the JSON The name must be `filter` and the value must be an array of arrays as above. 
+      Within the JSON the name must be `filter` and the value must be an array of arrays as above. 
 
 * To learn more about the structure of an object for the purposes of JSONPath filtering, make use of the `-AsJson` switch parameter.
 * Examples of standard (validated [here](https://jsonpath.com/)) `-Filter` JSONPath expressions and the changes necessary to make them work with Newtonsoft's JSONPath implementation.
