@@ -46,6 +46,7 @@
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
 
+
 # -Watch
 * Monitor the server for changes to a resource.
 * Valid values are one of:
@@ -71,6 +72,7 @@
 |Accept pipeline input:       |False                                                     |
 |Accept wildcard characters:  |False                                                     |  
 
+
 # -ResultSize
 * The upper limit of how many objects to return
 * The default is no limit. A value of 0 indicates the same.
@@ -84,6 +86,7 @@
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
 
+
 # -AsJson
 * Output the objects in textual JSON format
 
@@ -95,6 +98,7 @@
 |Default value:               |N/A                                 |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
+
 
 # -NoNulls
 * If `-AsJson` has been specified, then only JSON names that have non-Null values will be returned.
@@ -109,7 +113,212 @@
 |Accept wildcard characters:  |False                               |
 
 
+# -ShowStructure
+* Display the object structure of a result object.
+* The main purpose of this output is so that object properties and methods can be explored for the purposes of display, filtering, etc.
 
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |N/A                                 |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               | 
+
+<details>
+    <summary>Truncated Sample Output for a Pod</summary>
+
+````
+name: V1Pod, type: V1Pod
+  name: ApiVersion, type: String
+  name: Kind, type: String
+  name: Metadata, type: V1ObjectMeta
+    name: Annotations, type: Dictionary
+      name: Key, type: String
+      name: Value, type: String
+    name: CreationTimestamp, type: DateTime?
+    name: DeletionGracePeriodSeconds, type: Int64?
+    name: DeletionTimestamp, type: DateTime?
+    name: Finalizers, type: List
+      name: Item, type: String
+    name: GenerateName, type: String
+    name: Generation, type: Int64?
+    name: Labels, type: Dictionary
+      name: Key, type: String
+      name: Value, type: String
+    name: ManagedFields, type: List
+      name: Item, type: V1ManagedFieldsEntry
+        name: ApiVersion, type: String
+        name: FieldsType, type: String
+        name: FieldsV1, type: Object
+        name: Manager, type: String
+        name: Operation, type: String
+        name: Subresource, type: String
+        name: Time, type: DateTime?
+    name: Name, type: String
+    name: NamespaceProperty, type: String
+    name: OwnerReferences, type: List
+      name: Item, type: V1OwnerReference
+        name: ApiVersion, type: String
+        name: BlockOwnerDeletion, type: Boolean?
+        name: Controller, type: Boolean?
+        name: Kind, type: String
+        name: Name, type: String
+        name: Uid, type: String
+    name: ResourceVersion, type: String
+    name: SelfLink, type: String
+    name: Uid, type: String
+  name: Spec, type: V1PodSpec
+    name: ActiveDeadlineSeconds, type: Int64?
+    name: Affinity, type: V1Affinity
+      name: NodeAffinity, type: V1NodeAffinity
+        name: PreferredDuringSchedulingIgnoredDuringExecution, type: List
+          name: Item, type: V1PreferredSchedulingTerm
+            name: Preference, type: V1NodeSelectorTerm
+              name: MatchExpressions, type: List
+                name: Item, type: V1NodeSelectorRequirement
+                  name: Key, type: String
+                  name: OperatorProperty, type: String
+                  name: Values, type: List
+                    name: Item, type: String
+              name: MatchFields, type: List
+                name: Item, type: V1NodeSelectorRequirement
+                  name: Key, type: String
+                  name: OperatorProperty, type: String
+                  name: Values, type: List
+                    name: Item, type: String
+            name: Weight, type: Int32
+...
+      name: PodAffinity, type: V1PodAffinity
+        name: PreferredDuringSchedulingIgnoredDuringExecution, type: List
+          name: Item, type: V1WeightedPodAffinityTerm
+            name: PodAffinityTerm, type: V1PodAffinityTerm
+              name: LabelSelector, type: V1LabelSelector
+                name: MatchExpressions, type: List
+                  name: Item, type: V1LabelSelectorRequirement
+                    name: Key, type: String
+                    name: OperatorProperty, type: String
+                    name: Values, type: List
+                      name: Item, type: String
+                name: MatchLabels, type: Dictionary
+                  name: Key, type: String
+                  name: Value, type: String
+              name: NamespaceSelector, type: V1LabelSelector
+                name: MatchExpressions, type: List
+                  name: Item, type: V1LabelSelectorRequirement
+                    name: Key, type: String
+                    name: OperatorProperty, type: String
+                    name: Values, type: List
+                      name: Item, type: String
+                name: MatchLabels, type: Dictionary
+                  name: Key, type: String
+                  name: Value, type: String
+              name: Namespaces, type: List
+                name: Item, type: String
+              name: TopologyKey, type: String
+            name: Weight, type: Int32
+...
+      name: PodAntiAffinity, type: V1PodAntiAffinity
+        name: PreferredDuringSchedulingIgnoredDuringExecution, type: List
+          name: Item, type: V1WeightedPodAffinityTerm
+            name: PodAffinityTerm, type: V1PodAffinityTerm
+              name: LabelSelector, type: V1LabelSelector
+                name: MatchExpressions, type: List
+                  name: Item, type: V1LabelSelectorRequirement
+                    name: Key, type: String
+                    name: OperatorProperty, type: String
+                    name: Values, type: List
+                      name: Item, type: String
+                name: MatchLabels, type: Dictionary
+                  name: Key, type: String
+                  name: Value, type: String
+              name: NamespaceSelector, type: V1LabelSelector
+                name: MatchExpressions, type: List
+                  name: Item, type: V1LabelSelectorRequirement
+                    name: Key, type: String
+                    name: OperatorProperty, type: String
+                    name: Values, type: List
+                      name: Item, type: String
+                name: MatchLabels, type: Dictionary
+                  name: Key, type: String
+                  name: Value, type: String
+              name: Namespaces, type: List
+                name: Item, type: String
+              name: TopologyKey, type: String
+            name: Weight, type: Int32
+.....
+    name: EphemeralContainerStatuses, type: List
+      name: Item, type: V1ContainerStatus
+        name: AllocatedResources, type: Dictionary
+          name: Key, type: String
+          name: ResourceQuantity, type: ResourceQuantity
+            name: Format, type: SuffixFormat
+            name: Value, type: String
+        name: ContainerID, type: String
+        name: Image, type: String
+        name: ImageID, type: String
+        name: LastState, type: V1ContainerState
+          name: Running, type: V1ContainerStateRunning
+            name: StartedAt, type: DateTime?
+          name: Terminated, type: V1ContainerStateTerminated
+            name: ContainerID, type: String
+            name: ExitCode, type: Int32
+            name: FinishedAt, type: DateTime?
+            name: Message, type: String
+            name: Reason, type: String
+            name: Signal, type: Int32?
+            name: StartedAt, type: DateTime?
+          name: Waiting, type: V1ContainerStateWaiting
+            name: Message, type: String
+            name: Reason, type: String
+        name: Name, type: String
+        name: Ready, type: Boolean
+        name: Resources, type: V1ResourceRequirements
+          name: Claims, type: List
+            name: Item, type: V1ResourceClaim
+              name: Name, type: String
+          name: Limits, type: Dictionary
+            name: Key, type: String
+            name: ResourceQuantity, type: ResourceQuantity
+              name: Format, type: SuffixFormat
+              name: Value, type: String
+          name: Requests, type: Dictionary
+            name: Key, type: String
+            name: ResourceQuantity, type: ResourceQuantity
+              name: Format, type: SuffixFormat
+              name: Value, type: String
+        name: RestartCount, type: Int32
+        name: Started, type: Boolean?
+        name: State, type: V1ContainerState
+          name: Running, type: V1ContainerStateRunning
+            name: StartedAt, type: DateTime?
+          name: Terminated, type: V1ContainerStateTerminated
+            name: ContainerID, type: String
+            name: ExitCode, type: Int32
+            name: FinishedAt, type: DateTime?
+            name: Message, type: String
+            name: Reason, type: String
+            name: Signal, type: Int32?
+            name: StartedAt, type: DateTime?
+          name: Waiting, type: V1ContainerStateWaiting
+            name: Message, type: String
+            name: Reason, type: String
+    name: HostIP, type: String
+...
+    name: NominatedNodeName, type: String
+    name: Phase, type: String
+    name: PodIP, type: String
+    name: PodIPs, type: List
+      name: Item, type: V1PodIP
+        name: Ip, type: String
+    name: QosClass, type: String
+    name: Reason, type: String
+    name: Resize, type: String
+    name: StartTime, type: DateTime?
+````  
+
+</details>
 
 # -Filter
 * Client-side JSONPath object filter(s) to apply to the result set.
@@ -154,8 +363,8 @@
       |`"$.['Metadata'].['ManagedFields'][?(@.FieldsV1.ValueKind==1)]"`  |`"$..['Metadata'].['ManagedFields'][?(@.FieldsV1.ValueKind==1)]"`    |
       |`"$.['Spec'].['Containers'].['Ports'][?(@.ContainerPort==9402)]"` |`"$..['Spec']..['Containers']..['Ports'][?(@.ContainerPort==9402)]"` |
       |`"$..Metadata.ManagedFields.FieldsV1[?(@.ValueKind==1)]" `        |`"$..Metadata.ManagedFields[?(@.FieldsV1.ValueKind==1)]"`            |
-  
-  
+
+
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
