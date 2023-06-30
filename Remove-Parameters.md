@@ -51,7 +51,3 @@
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |  
 
-
->[-Context \<String>]  
->[-ClusterConfigKey \<String>]  
->[-KubeConfig \<String>]  
