@@ -60,6 +60,17 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.  
    c. If this fails, then the cmdlet will be run against all namespaces.  
 
+# How the Output Directory is Resolved
+* Certain cmdlets generate text/log output, e.g. [[Save-Logs]].
+* There is the capability to specify a cluster-agnostic output directory as well as having output directories per cluster.  
+* The cluster-agnostic output directory is used in the event that there is no cluster-specific directory defined.  
+
+1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `output-directory` from the corresponding cluster config entry will be used as the cluster output directory.  
+  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+2. The namespace string passed to the cmdlet on the command line via `-Namespace`.  
+  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+
+
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
 * In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
