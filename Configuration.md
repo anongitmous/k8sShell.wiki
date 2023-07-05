@@ -4,6 +4,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * the kube context
 * the kube namespace  
 
+
 # Set-ClusterConfig  
 ## Parameters
 ### -ClusterKey \<String>
@@ -18,6 +19,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc
 
+
 # Overview
 * Each time a cmdlet is invoked, an attempt is made to resolve the kube config file and the kube context. These values can be configured in a variety of ways, which are hierarchical.
 * The most powerful way is via the persisted configuration path which involves a json file named whatever you choose that is passed to the `Set-ClusterConfig` cmdlet, e.g.:  
@@ -25,11 +27,10 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 * In the previous, the value of `config_file_key` will be used as an index into the cluster-configs element within `config.json` and will result in the values of various runtime settings such as the kubernetes file to use, the context, default namespace, etc. being loaded into memory.
 * Most cmdlets support supplying these directly as parameters: `-KubeConfig` (alias `KC`) and `-Context` (alias `CTX`) `-ClusterConfigKey` (alias `CCK`).
 
+
 # How the Kube Config File is Resolved
-1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+1. If the user has provided a cluster key to a cmdlet via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.
 2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
 3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.  
    a. When a cluster config from a loaded configuration file is active, this is the kube config file that will be used.  
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters as long as the cluster config either specifies a context, or the kube config file has a default context defined.
@@ -39,10 +40,8 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 
 
 # How the Kube Context is Resolved
-1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-context` from the corresponding cluster config entry will be used as the kube config context.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+1. If the user has provided a cluster key to a cmdlet via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-context` from the corresponding cluster config entry will be used as the kube config context.  
 2. The context string passed to the cmdlet on the command line via `-Context`.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
 3. If there is a session variable defined with the name `KubeContext`, then its value will be used as the kube config context.  
    a. When a cluster config from a loaded configuration file is active, this is the kube config context that will be used.  
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.
@@ -51,10 +50,8 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 
 
 # How the Namespace is Resolved
-1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-namespace` from the corresponding cluster config entry will be used as the cluster namespace.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+1. If the user has provided a cluster key to a cmdlet via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-namespace` from the corresponding cluster config entry will be used as the cluster namespace.  
 2. The namespace string passed to the cmdlet on the command line via `-Namespace`.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
 3. If there is a session variable defined with the name `KubeNamespace`, then its value will be used as the cluster namespace.  
    a. When a cluster config from a loaded configuration file is active, this is the cluster namespace that will be used.  
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters.  
@@ -66,10 +63,10 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 * The cluster-agnostic output directory is used in the event that there is no cluster-specific directory defined.  
 
 1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `output-directory` from the corresponding cluster config entry will be used as the cluster output directory.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
 2. The namespace string passed to the cmdlet on the command line via `-Namespace`.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.
+  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.  
 
+If a cluster config has previously been loaded via `Set-ClusterConfig`, then providing would temporarily override that configuration for the duration of the cmdlet invocation.
 
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
