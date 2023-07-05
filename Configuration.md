@@ -27,7 +27,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 * In the previous, the value of `config_file_key` will be used as an index into the cluster-configs element within `config.json` and will result in the values of various runtime settings such as the kubernetes file to use, the context, default namespace, etc. being loaded into memory.
 * Once a cluster config for a specific cluster has been loaded, then the kube config, kube context, and namespace arguments will not need to be supplied to any cmdlets invoked subsequent to the call to `Set-ClusterConfig`.
 * Any of the kube config, kube context, and namespace values can be overridden on an individual cmdlet basis via `-KubeConfig` (alias `KC`), `-Context` (alias `CTX`), and `-Namespace` (alias `NS`), respectively. e.g.
-    * If `Set-ClusterConfig` had been called and the config file had valid values for kube config, kube context, and namespace, then a call to [[Get–Pods]] could be made without the need to supply any of those values.  
+    * If `Set-ClusterConfig` had been called specifying a key of 'Ex1' and the config file had valid values for kube config, kube context, and namespace, then a call to [[Get–Pods]] could be made without the need to supply any of those values explicitly.  
     * However, any of those values could be overridden for a given invocation of that cmdlet:  
 `Get-Pods -KubeConfig 'altCfg' -Context 'altCtx' -Namespace 'altNs'`.  
 The alternate values would only be in effect for that cmdlet's invocation.
@@ -42,7 +42,7 @@ The alternate values would only be in effect for that cmdlet's invocation.
 1. If the user has provided a cluster key to a cmdlet via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `kube-config-file` from the corresponding cluster config entry will be used as the kube config file.
 2. The kube config file passed to the cmdlet on the command line via `-KubeConfig`.  
 3. If there is a session variable defined with the name `KubeConfigFile`, then its value will be used as the kube config file.  
-   a. When a cluster config from a loaded configuration file is active, this is the kube config file that will be used.  
+   a. When a cluster config from a loaded configuration file is active, this is the kube config file that is considered to be active.  
    b. Hence, a cmdlet like [[Get–Pods]] can be run without specifying any other parameters as long as the cluster config either specifies a context, or the kube config file has a default context defined.
 4. If there is an environment variable named `KUBECONFIG` defined, then its value will be used as the kube config file.
 5. If a kube config file named `config` can be found in the `$HOMEDRIVE$HOMEPATH\.kube\` directory, then that will be used as the kube config file.  
@@ -68,15 +68,17 @@ The alternate values would only be in effect for that cmdlet's invocation.
    c. If this fails, then the cmdlet will be run against all namespaces.  
 
 # How the Output Directory is Resolved
-* Certain cmdlets generate text/log output, e.g. [[Save-Logs]].
+* Certain cmdlets generate text/log output, e.g. [[Save–Logs]].
 * There is the capability to specify a cluster-agnostic output directory as well as having output directories per cluster.  
 * The cluster-agnostic output directory is used in the event that there is no cluster-specific directory defined.  
 
-1. If the user has specified a cluster key via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `output-directory` from the corresponding cluster config entry will be used as the cluster output directory.  
-2. The namespace string passed to the cmdlet on the command line via `-Namespace`.  
-  If a cluster config has been loaded via `Set-ClusterConfig`, then this would temporarily override that configuration for the duration of the cmdlet invocation.  
+1. If the user has provided a cluster key to a cmdlet via `-ClusterConfigKey` into an already-loaded configuration file, then the value for the key `output-directory` from the corresponding cluster config entry will be used as the cluster output directory.  
+2. The output directory path string passed to the cmdlet on the command line via `-Directory`.  
+3. If there is a session variable defined with the name `OutputDirectory`, then its value will be used as the output directory.  
+   a. When a cluster config from a loaded configuration file is active, this is the output directory that will be used.  
+   b. Hence, a cmdlet like [[Save–Logs]] can be run without providing the `-Directory` parameter.  
 
-If a cluster config has previously been loaded via `Set-ClusterConfig`, then providing would temporarily override that configuration for the duration of the cmdlet invocation.
+
 
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
