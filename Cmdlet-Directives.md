@@ -1,0 +1,1 @@
+If using the cluster configuration approach as detailed [[here|Configuration]], there is an option to provide what is termed 'cmdlet directives.'
