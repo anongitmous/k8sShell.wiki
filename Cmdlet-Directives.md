@@ -1,5 +1,7 @@
 # Introduction 
-Cmdlet directives are used to control, on a per-cluster basis, which cmdlets are forbidden from running as well as which cmdlets require an explicit override in order to run. For example, on a production cluster, you might want to forbid running some of the 'Remove-' cmdlets (e.g. [[Pod|Remove–Pod]], [[Deployment|Remove–Deployment]], [[Svc|Remove–Svc]]), and require an explicit override in order to run e.g. the [[Remove–Job]] cmdlet. But on a QA cluster, you might not want to forbid any cmdlets nor require an override for any as well. This functionality is only enabled if using the cluster configuration approach as detailed [[here|Configuration]]. There are two types:  
+Cmdlet directives are used to control, on a per-cluster basis, which cmdlets are forbidden from running as well as which cmdlets require an explicit override in order to run. The overarching goal of this functionality is to prevent catastrophic mistakes from occurring on, in particular, production clusters. For example, on such a cluster, you might want to forbid running some of the 'Remove-' cmdlets (e.g. [[Pod|Remove–Pod]], [[Deployment|Remove–Deployment]], [[Svc|Remove–Svc]]), and require an explicit override in order to run e.g. the [[Remove–Job]] cmdlet. But on a QA cluster, you might not want to forbid any cmdlets nor require an override for any as well.  
+
+This functionality is only enabled if using the cluster configuration approach as detailed [[here|Configuration]]. There are two types:  
 * Overridable
 * Forbidden
 
