@@ -2,6 +2,7 @@
 - [[Getting Started]]
 - [[Reference]]
   - [[Configuration]]
+    - [[Common Parameters]]
     - [[Common Parameters Detail]]
   - [[Cmdlets]]
     - [[Config and Storage]]
