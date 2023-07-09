@@ -23,7 +23,7 @@ For any given cluster config (elements of the cluster-configs name in the config
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/8bd44a87-41f6-4b45-b9f6-d82682fe9bb1)
 
 # Example
-Referring to the [[example|Configuration#example]], if the production cluster configuration were active, then the following cmdlets would require an explicit override in order to run:  
+Referring to the [[example config|Configuration#example]], if the production cluster configuration were active, then the following cmdlets would require an explicit override in order to run:  
 [[Remove–Job]]  
 
 and the following cmdlets would be forbidden from running:  
