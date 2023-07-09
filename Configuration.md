@@ -11,7 +11,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * The key used to locate the target cluster configuration.
 ### [-PersistedConfig \<String>]
 * The path to the json file that contains per-cluster configurations and other runtime values.
-* A sample is attached.
+* See sample config.json at the bottom of this page.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
 ## [\<CommonParameters>]
@@ -83,4 +83,142 @@ The alternate values would only be in effect for that cmdlet's invocation.
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
 * In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
-    * Hence, if you pipe a node object into a pod object where the kube config files are different (e.g. `Get-Nodes -KubeConfig 'foo.cfg' | Get-Pods -KubeConfig 'bar.cfg'`), the kube config file specified for `Get-Nodes` would take priority in the invocation of `Get-Pods`.
+    * Hence, if you pipe a node object into a pod object where the kube config files are different (e.g. `Get-Nodes -KubeConfig 'foo.cfg' | Get-Pods -KubeConfig 'bar.cfg'`), the kube config file specified for `Get-Nodes` would take priority in the invocation of `Get-Pods`.  
+
+<details>
+    <summary>Sample config.json File</summary>
+
+````
+{
+  "kubectl-path": "C:/Kube/kubectl.exe",
+  "kubectl-shell": "bash",
+  "output-directory":  "C:/temp",
+  "cluster-configs": {
+    "production": {
+      "cmdlet-directives": {
+        "override-required": [
+          "Remove-Job"
+        ],
+        "forbidden": [
+          "Remove-Deployment",
+          "Remove-Endpoint",
+          "Remove-Node",
+          "Remove-PersistentVolumeClaim",
+          "Remove-PersistentVolume",
+          "Remove-Pod",
+          "Remove-Secret",
+          "Remove-Svc"
+        ]
+      },
+      "kube-config-file": "c:/kube/productioncfg",
+      "kube-context": "us-west-17:12345678:cluster/dev-us-west-3a",
+      "kube-namespace": "release",
+      "kube-port-forwarding": {
+        "mysql": {
+          "label-key": "app",
+          "local-port": 20306,
+          "remote-ports": [ 3306 ]
+        },
+        "redis": {
+          "label-key": "app",
+          "local-port": 23379,
+          "remote-ports": [ 6379 ]
+        },
+        "webapp": {
+          "label-key": "app",
+          "local-port": 8080,
+          "remote-ports": [ 8080 ]
+        }
+      },
+      "kube-proxy-port": null,
+      "kubectl-shell": "bin/sh",
+      "output-directory": null
+    },
+    "staging": {
+      "cmdlet-directives": {
+        "override-required": [
+          "Remove-Job"
+        ],
+        "forbidden": [
+          "Remove-Deployment",
+          "Remove-Endpoint",
+          "Remove-Node",
+          "Remove-PersistentVolumeClaim",
+          "Remove-PersistentVolume",
+          "Remove-Pod",
+          "Remove-Secret",
+          "Remove-Svc"
+        ]
+      },
+      "kube-context": "us-east-14:12345678:cluster/dev-us-east-2a",
+      "kube-config-file": "c:/kube/othercfg",
+      "kube-namespace": null,
+      "kube-port-forwarding": {
+        "mysql": {
+          "label-key": "app",
+          "local-port": 20306,
+          "remote-ports": [ 3306 ]
+        },
+        "redis": {
+          "label-key": "app",
+          "local-port": 23379,
+          "remote-ports": [ 6379 ]
+        },
+        "someservice-[2|3]": {
+          "label-key": "app",
+          "local-port": 35000,
+          "remote-ports": [ 5000 ]
+        },
+        "webapp": {
+          "label-key": "app",
+          "local-port": 8080,
+          "remote-ports": [ 8080 ]
+        }
+      },
+      "kube-proxy-port": 8080,
+      "kubectl-shell": null,
+      "output-directory": null
+    },
+    "qa1": {
+      "cmdlet-directives": {
+        "override-required": [],
+        "forbidden": []
+      },
+      "kube-config-file": "c:/kube/othercfg",
+      "kube-context": "qa",
+      "kube-namespace": "default",
+      "kube-port-forwarding": {
+        "mysql": {
+          "label-key": "app",
+          "local-port": 20306,
+          "remote-ports": [ 3306 ]
+        },
+        "newservice": {
+          "label-key": "app",
+          "local-port": 27000,
+          "remote-ports": [ 7000 ]
+        },
+        "redis": {
+          "label-key": "app",
+          "local-port": 23379,
+          "remote-ports": [ 6379 ]
+        },
+        "someservice-[2|3]": {
+          "label-key": "app",
+          "local-port": 35000,
+          "remote-ports": [ 5000 ]
+        },
+        "webapp": {
+          "label-key": "app",
+          "local-port": 8080,
+          "remote-ports": [ 8080 ]
+        }
+      },
+      "kube-proxy-port": null,
+      "kubectl-shell": null,
+      "output-directory": null
+    }
+  }
+}
+````
+</details>
