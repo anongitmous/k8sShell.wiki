@@ -1,6 +1,8 @@
 - [[Home]]
 - [[Getting Started]]
 - [[Reference]]
+  - [[Configuration]]
+    - [[Common Parameters Detail]]
   - [[Cmdlets]]
     - [[Config and Storage]]
     - [[K8sShell Configuration]]
