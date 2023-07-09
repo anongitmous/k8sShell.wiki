@@ -6,7 +6,7 @@ Cmdlet directives are used to control, on a per-cluster basis, which cmdlets are
 For any given cluster config (elements of the cluster-configs name in the configuration file), there is the option to have a dictionary element named `cmdlet-directives`. For reference, it is recommended that you follow along with the sample configuration json as found [[here|Configuration#example]].
 
 # Overridable
-* Cmdlets that are listed here will require an explicit affirmation in order to run.
+* Cmdlets that are listed here will require an explicit confirmation in order to run.
 * This is irrespective of where the cmdlet appears within any given pipeline.
     * e.g. in the following scenario, if [[Get–Containers]] was listed as requiring an override, then the pipeline would be stopped if permission to proceed were not given
       `Get-Pods -Namespace 'prometheus' | ? {$_.Name -match 'release.+prometheus-server' -and $_.Restarts -gt 0} | Get-Containers | ? {$_.Container -match 'configmap-reload'} | Start-KubectlExec -Shell 'bin/sh'`  
