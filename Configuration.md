@@ -11,7 +11,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * The key used to locate the target cluster configuration.
 ### [-PersistedConfig \<String>]
 * The path to the json file that contains per-cluster configurations and other runtime values.
-* See sample config.json at the bottom of this page.
+* See the example [[config.json|Configuration#example]] at the bottom of this page.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
 ## [\<CommonParameters>]
@@ -85,8 +85,10 @@ The alternate values would only be in effect for that cmdlet's invocation.
 * In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
     * Hence, if you pipe a node object into a pod object where the kube config files are different (e.g. `Get-Nodes -KubeConfig 'foo.cfg' | Get-Pods -KubeConfig 'bar.cfg'`), the kube config file specified for `Get-Nodes` would take priority in the invocation of `Get-Pods`.  
 
+# Example
+
 <details>
-    <summary>Sample config.json File</summary>
+    <summary>Config.json</summary>
 
 ````
 {
