@@ -171,7 +171,10 @@
 
 # -ShowStructure
 * Display the object structure of the k8s object wrapped in an object returned from one of the K8sShell cmdlets.
-* The main purpose of this output is so that object properties and methods can be explored for the purposes of display, filtering, etc.
+* The main purpose of this output is so that object properties and methods can be explored for the purposes of display, filtering, etc.  
+> **Note**  
+To display properties and methods for any of the K8sShell cmdlets, pipe a cmdlet into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
+
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
