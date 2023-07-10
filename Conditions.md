@@ -20,4 +20,9 @@ What this means is that all objects (and any objects derived from them) returned
 displays the following:  
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/d3585adc-72be-433e-9db6-eae3dd9ba17a)  
 
-
+The portion of the above pipeline that is concerned with conditions, could be reused with any of the above-enumerated cmdlets:  
+* `Get-Deployments | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
+* `Get-Jobs | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
+* `Get-Nodes| % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
+* `Get-PersistentVolumeClaims | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
+* `Get-Svcs | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
