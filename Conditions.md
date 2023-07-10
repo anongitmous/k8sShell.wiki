@@ -15,7 +15,8 @@ Which in turn, is itself built upon the following conditions-based support objec
 What this means is that all objects (and any objects derived from them) returned from any of the above-enumerated cmdlets support all of the above methods.  
 
 # Examples
-## Display All Conditions for All Pods
+## Display All Conditions for All Deployments/Jobs/Nodes/PersistedVolumeClaims/Pods/Services  
+ ℹ️   In all that follows, [[Get–Deployments]], [[Get–Jobs]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]]  
 > `Get-Pods | % {$_.GetAllConditions() | ft`  
 
 Will display output similar to the following (truncated)
@@ -31,8 +32,8 @@ A slightly shorter pipeline with a more compact form, but essentially the same i
 > `Get-Pods | % {$_.GetAllConditions()} | group | sort Count -Descending | ft Name, Count`  
 
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/28c6d757-7ee1-4d5d-9624-9278f3c35c0b)
-* This compact format has the fields `Type:Status:Reason`
-* `?` indicates that the underlying API returned either a null or empty value
+* This compact format has the fields `Type:Status:Reason` in string form
+* `?` indicates that the underlying API returned either a null or empty value for a given field
 
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/d3585adc-72be-433e-9db6-eae3dd9ba17a)  
 
