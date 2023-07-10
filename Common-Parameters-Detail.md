@@ -170,7 +170,7 @@
 
 
 # -ShowStructure
-* Display the object structure of a result object.
+* Display the object structure of the k8s object wrapped in an object returned from one of the K8sShell cmdlets.
 * The main purpose of this output is so that object properties and methods can be explored for the purposes of display, filtering, etc.
 
 |                             |                                    |
