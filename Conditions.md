@@ -15,10 +15,29 @@ Which in turn, is itself built upon the following conditions-based support objec
 What this means is that all objects (and any objects derived from them) returned from any of the above-enumerated cmdlets support all of the above methods.  
 
 # Examples
-## Display All Conditions for All Pods in the Prometheus Namespace that Match 'server'
-`Get-Pods -ns prometheus | ? {$_.Name -match 'server'} | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
-displays the following:  
+## Display All Conditions for All Pods
+> `Get-Pods | % {$_.GetAllConditions() | ft`  
+
+Will display output similar to the following (truncated)
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/a2d167d5-a99c-4445-8429-6f4f9d520c2d)  
+
+To get the counts of the various combinations of `Type`, `Status`, `Msg`, and `Reason` fields sorted by descending `Count`, execute:
+> `Get-Pods | % {$_.GetAllConditions()} | group Type, Status, Msg, Reason | sort Count -Descending | ft Name, Count`  
+
+which will display output similar to the following:
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/fc5a1683-317c-4773-88ce-2b6bc4d3327a)
+
+A slightly shorter pipeline with a more compact form, but essentially the same information (only `Msg` is missing), can be achieved via:
+> `Get-Pods | % {$_.GetAllConditions()} | group | sort Count -Descending | ft Name, Count`  
+
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/28c6d757-7ee1-4d5d-9624-9278f3c35c0b)
+* This compact format has the fields `Type:Status:Reason`
+* `?` indicates that the underlying API returned either a null or empty value
+
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/d3585adc-72be-433e-9db6-eae3dd9ba17a)  
+
+
+`Get-Pods | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`
 
 The portion of the above pipeline that is concerned with conditions, could be reused with any of the above-enumerated cmdlets:  
 * `Get-Deployments | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
