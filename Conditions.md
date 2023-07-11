@@ -12,7 +12,7 @@ The functionality for enumerating and querying these conditions is consistent ac
 Which in turn, is itself built upon the following conditions-based support objects:  
 ![Conditions](https://github.com/anongitmous/k8sShell/assets/25258587/74d85f8e-97a5-4c27-876c-71a311a8eb3b) 
 
-What this means is that all objects (and any objects derived from them) returned from any of the above-enumerated cmdlets support all of the above methods.  
+What this means is that all objects (and any objects derived from them) returned from any of the above-enumerated cmdlets support all of the above methods. In addition, for the above-enumerated cmdlets, the default properties for each object returns the most recent condition.    
 
 # Examples
  ℹ️   In all of the examples below, `GetAllConditions` is used. Any of `GetConditionsByAny`, `GetConditionsByMessage`, `GetConditionsByReason`, `GetConditionsByType`, `GetMostRecentCondition`, `GetMostRecentConditionByAny`, `GetMostRecentConditionByMessage`, `GetMostRecentConditionByReason`, `GetMostRecentConditionByType` may be substituted.  
