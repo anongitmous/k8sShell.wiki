@@ -24,7 +24,8 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 # Set-Directory  
 ## Parameters
 ### -Directory \<String>
-* The output directory to use by default. This controls the cluster-agnostic output directory. Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `C:\cluster1` while cluster2 could have its output directory be `D:\Temp\cluster2`.
+* The output directory to use by default. This controls the cluster-agnostic output directory.
+* Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `C:\cluster1` while cluster2 could have its output directory be `D:\Temp\cluster2`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
 ## [\<CommonParameters>]
@@ -48,7 +49,9 @@ K8sShell includes the following alias for **Set-KubectlPath**:
 # Set-KubectlShell  
 ## Parameters
 ### -Shell \<String>
-* The shell to be used by [[Start–KubectlExec]] by default. This controls the cluster-agnostic shell to use when execing into a pod. Each cluster configuration supports having independent shells. e.g. cluster1 could have its shell be `bin/bash` while cluster2 could have its shell be `sh`.
+* The shell to be used by [[Start–KubectlExec]] by default.
+* This controls the cluster-agnostic shell to use when execing into a pod.
+* Each cluster configuration supports having independent shells. e.g. cluster1 could have its shell be `bin/bash` while cluster2 could have its shell be `sh`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
 ## [\<CommonParameters>]
