@@ -15,8 +15,11 @@ Which in turn, is itself built upon the following conditions-based support objec
 What this means is that all objects (and any objects derived from them) returned from any of the above-enumerated cmdlets support all of the above methods.  
 
 # Examples
+ ℹ️   In all of the examples below, `GetAllConditions` is used. Any of `GetConditionsByAny`, `GetConditionsByMessage`, `GetConditionsByReason`, `GetConditionsByType`, `GetMostRecentCondition`, `GetMostRecentConditionByAny`, `GetMostRecentConditionByMessage`, `GetMostRecentConditionByReason`, `GetMostRecentConditionByType` may be substituted.  
+ ℹ️   Analogously, [[Get–Deployments]], [[Get–Jobs]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]] in the below examples.  
+
 ## Display All Conditions for All Deployments/Jobs/Nodes/PersistedVolumeClaims/Pods/Services  
- ℹ️   In all that follows, [[Get–Deployments]], [[Get–Jobs]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]]  
+
 > `Get-Pods | % {$_.GetAllConditions() | ft`  
 
 Will display output similar to the following (truncated)
