@@ -11,6 +11,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * The key used to locate the target cluster configuration.
 ### [-PersistedConfig \<String>]
 * The path to the json file that contains per-cluster configurations and other runtime values.
+* The values will be loaded into memory and utilized by the K8sShell API to control runtime functionality such as the current kube config, kube context, default namespace, port-forwarding mappings, [[cmdlet directives|Cmdlet Directives]], etc.
 * See the example [[config.json|Configuration#example]] at the bottom of this page.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
@@ -18,6 +19,42 @@ Displays various k8sShell properties currently active in the PowerShell session,
 ## Notes
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc
+
+
+# Set-Directory  
+## Parameters
+### -Directory \<String>
+* The output directory to use by default. This controls the cluster-agnostic output directory. Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `C:\cluster1` while cluster2 could have its output directory be `D:\Temp\cluster2`.
+### [-PassThru]
+* Will generate an output object that contains the updated runtime configuration.
+## [\<CommonParameters>]
+## Notes
+K8sShell includes the following alias for **Set-Directory**:
+* kssd
+
+
+# Set-KubectlPath  
+## Parameters
+### -KubectlPath \<String>
+* Sets the full path to the kubectl executable to be used by the [[Start–KubectlExec]] and [[Start–KubeProxy]] cmdlets.
+### [-PassThru]
+* Will generate an output object that contains the updated runtime configuration.
+## [\<CommonParameters>]
+## Notes
+K8sShell includes the following alias for **Set-KubectlPath**:
+* ksskpth
+
+
+# Set-KubectlShell  
+## Parameters
+### -Shell \<String>
+* The shell to be used by [[Start–KubectlExec]] by default. This controls the cluster-agnostic shell to use when execing into a pod. Each cluster configuration supports having independent shells. e.g. cluster1 could have its shell be `bin/bash` while cluster2 could have its shell be `sh`.
+### [-PassThru]
+* Will generate an output object that contains the updated runtime configuration.
+## [\<CommonParameters>]
+## Notes
+K8sShell includes the following alias for **Set-KubectlShell**:
+* kssks
 
 
 # Overview
