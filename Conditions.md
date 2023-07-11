@@ -35,14 +35,20 @@ A slightly shorter pipeline with a more compact form, but essentially the same i
 * This compact format has the fields `Type:Status:Reason` in string form
 * `?` indicates that the underlying API returned either a null or empty value for a given field
 
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/d3585adc-72be-433e-9db6-eae3dd9ba17a)  
+## Display Conditions Along with Their Associated Resource  
+* The above examples are useful for getting a general view and summary of the conditions extant within a cluster, but when there is a need to get the conditions associated with every resource of a given type in a cluster, all that is needed is to add a property to the output as in the following:  
+> `Get-Pods | % {$_.GetAllConditions() | ? {$_ -ne $null} | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | sort -Property Resource | ft`  
+
+The following heavily truncated output gives an idea of what the output of the above might look like for [[Get–Pods]] (for all of the following example outputs, the uniquely identifying portions have been removed):
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/6672e02a-0a4d-4365-9cc5-5dcdf5122ec8)
+
+For [[Get–Jobs]]  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/e274aba7-75fb-4fcb-9921-717fed89fdeb)  
+
+For [[Get–Nodes]]  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/a3342317-667b-44c0-8367-84492814958d)
+
+etc.
 
 
-`Get-Pods | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`
 
-The portion of the above pipeline that is concerned with conditions, could be reused with any of the above-enumerated cmdlets:  
-* `Get-Deployments | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
-* `Get-Jobs | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
-* `Get-Nodes| % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
-* `Get-PersistentVolumeClaims | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
-* `Get-Svcs | % {$_.GetAllConditions() | Add-Member -NotePropertyName Resource -NotePropertyValue $_.Name -PassThru} | Sort-Object -Property Resource | ft`  
