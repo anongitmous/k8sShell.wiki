@@ -9,22 +9,20 @@
 # Description
 \<Long description to fill in>.
 # Examples
-**1. Example 1**
+**1. \<Description>**
 > #### Get-Template  
 > * Note 1
 > * Note 2  
 
-**2. Example 2**
+**2. \<Description>**
 > #### Get-Template \<any other parameters for this example>  
 > * Note 1
 > * Note 2  
 
-**3. Example 3**  
+**3. \<Description>**  
 > #### Get-Template \<any other parameters for this example>  
 > * Note 1
 > * Note 2  
-
-
 
 
 # Parameters  
