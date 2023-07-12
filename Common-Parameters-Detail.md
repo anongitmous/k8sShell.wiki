@@ -5,7 +5,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |KC                                  |
+|Aliases:                     |kc                                  |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
@@ -19,7 +19,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |CTX                                 |
+|Aliases:                     |ctx                                 |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
@@ -33,7 +33,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |NS                                  |
+|Aliases:                     |ns                                  |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
@@ -47,7 +47,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |CCK                                 |
+|Aliases:                     |cck                                 |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
@@ -62,7 +62,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |FS                                  |
+|Aliases:                     |fs                                  |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
@@ -82,7 +82,7 @@
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |LS                                  |
+|Aliases:                     |ls                                  |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
