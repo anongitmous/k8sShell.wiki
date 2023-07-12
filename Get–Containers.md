@@ -7,7 +7,10 @@ Get containers from a pod.
 > [\<CommonParameters>]  
 
 # Description
-This cmdlet takes either by pipeline or via an explicit argument, one or more pod objects, and for each returns the container objects that the pod encapulates.
+This cmdlet takes either by pipeline or via an explicit argument, one or more pod objects, and for each returns the container objects that the pod encapsulates.  
+
+While the most typical use case will involve piping pod objects from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of a pod is saved with the object, it is quite possible to collect pods from a variety of clusters and pipe them all as a single collection into this cmdlet.  
+
 # Examples
 **1. Get container objects for all pods**
 > #### Get-Pods | Get-Containers
