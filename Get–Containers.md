@@ -26,7 +26,11 @@ This cmdlet takes either by pipeline or via an explicit argument, one or more po
 **4. Only get containers that match a certain build sha**  
 > #### Get-Pods | Get-Containers -Filter "$.item[*].env[?(@.name=='BUILD_SHA' && @.value=='12eeu897')]"  
 > * The collection of container objects will be output in JSON format with those name/value pairs with a null value being skipped.  
-> * See as [[AsJson|Common-Parameters-Detail#-asjson]].  
+> * See as [[AsJson|Common-Parameters-Detail#-asjson]].    
+
+**5. Exec into every matching container**  
+> #### Get-Pods | ? {\<optional pod filter>} | Get-Containers | ? {<optional container filter} | Start-KubectlExec -Shell 'bin/sh'  
+> * This will open a new console window and exec into every container that is passed to the [[Start–KubectlExec]] cmdlet.  
 
 
 # Parameters  
