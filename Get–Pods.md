@@ -24,24 +24,33 @@ The same applies to both Jobs and Service objects.
 ℹ️ If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.
   
 
-**1. Get all of the pods per the currently-defined session variables**
+**1. Get all of the pods per the currently-defined session variables**  
 > #### Get-Pods  
-> * For the currently active cluster configuration, return all pods in the default namespace for the cluster configuration.
-> * If the default namespace is `$null` or `''`, then all pods from all namespaces will be returned.  
+> * For the currently active cluster configuration, return all pods in the default namespace for the cluster configuration.  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp`  
 
-**2. Get all pods that match the given node name and pod status**
+**2. Get all pods that match the given node name and pod status**  
+ℹ️ See [[supported field selectors|Get–Pods#supported field selectors]]  
 > #### Get-Pods -FieldSelector 'spec.nodeName=ip-172-28-34-132.us-west-3.compute.internal,status.phase=Running'  
-> * If the default namespace is `$null` or `''`, then all pods from all namespaces will be returned.  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp -fs 'spec.nodeName=ip-172-28-34-132.us-west-3.compute.internal,status.phase=Running'`  
 
 **3. Get the pod named 'foo'**  
-> #### Get-Pods -FieldSelector 'metadata.name=foo'   
-> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+ℹ️ See [[supported field selectors|Get–Pods#supported field selectors]]  
+> #### Get-Pods -FieldSelector 'metadata.name=foo'  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp -fs 'metadata.name=foo'`  
 
 **4. Get the pod with the label with name 'app' and value of 'contoso'**  
-> #### Get-Pods -LabelSelector 'app=contoso'   
-> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.    
+> #### Get-Pods -LabelSelector 'app=contoso'  
+> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
 
 **5. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
+> #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
+> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+
+**6. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
 > #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
 > * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
 
