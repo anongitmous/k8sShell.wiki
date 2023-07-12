@@ -7,67 +7,57 @@ Get containers from a pod.
 > [\<CommonParameters>]  
 
 # Description
-\<Long description to fill in>.
+This cmdlet takes either by pipeline or via an explicit argument, one or more pod objects, and for each returns the container objects that the pod encapulates.
 # Examples
-**1. Example 1**
-> #### Get-Template  
-> * Note 1
-> * Note 2  
+**1. Get container objects for all pods**
+> #### Get-Pods | Get-Containers  
+> * Will display the container info for every pod returned by Get-Pods.  
 
-**2. Example 2**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Dump container object structure**
+> #### Get-Pods | Get-Containers -ShowStructure  
+> * Dumps the structure of the container object.  
+> * See details for and example output of [[ShowStructure|Common-Parameters-Detail#-showstructure]].  
 
-**3. Example 3**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**3. Get containers as JSON**  
+> #### Get-Pods | Get-Containers -AsJson -NoNulls  
+> * The collection of container objects will be output in JSON format with those name/value pairs with a null value being skipped.  
+> * See as [[AsJson|Common-Parameters-Detail#-asjson]].    
 
-
+**4. Only get containers that match a certain build sha**  
+> #### Get-Pods | Get-Containers -Filter "$.item[*].env[?(@.name=='BUILD_SHA' && @.value=='12eeu897')]"  
+> * The collection of container objects will be output in JSON format with those name/value pairs with a null value being skipped.  
+> * See as [[AsJson|Common-Parameters-Detail#-asjson]].  
 
 
 # Parameters  
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
+**-Pods**  
+* Array of pods for which to show container info.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
-
-
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
-
+|Type:                        |Mtf.Kubernetes.Models.V1K8sPod[]    |
+|Aliases:                     |                                    |
+|Position:                    |0                                   |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |    
 
 # Outputs
-?  
+IList<Mtf.Kubernetes.Models.V1K8sContainer>  
 
-# Supported Field Selectors
-📝 - As of 06/2023  
-* \<List here if any>  
-* <\Otherwise delete this entire section>  
+## Sample Output
+> Running the following:  
+> `Get-Pods | Get-Containers | sort Restarts -Descending | ft`  
+> Returns all matching containers sorted by restart count.  
+
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/1f3aa177-d8c5-44f0-a264-e4da3cdd38b5)
+
 
 # Notes
-K8sShell includes the following alias for **Get-Template**:
-* \<alias?>    
+K8sShell includes the following alias for **Get-Containers**:
+* ksgc    
 
-\<Any additional notes...>
+This cmdlet cannot be run by itself. It must have pod objects as input.
 
 # Related  
-- [[?–?]]  
-- [[?–?]]  
+- [[Get–Pods]]  
