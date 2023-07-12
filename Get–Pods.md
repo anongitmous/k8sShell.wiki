@@ -1,1 +1,81 @@
-todo
+Get pod objects.  
+# Syntax
+
+> #### Get-Pods
+> [-Jobs <Mtf.Kubernetes.Models.V1K8sJob[]>]  
+> [-Nodes <Mtf.Kubernetes.Models.V1K8sNode[]>]  
+> [-Services <Mtf.Kubernetes.Models.V1K8sService[]>]  
+> [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
+> [\<CommonParameters>]  
+
+# Description
+This retrieves pod objects from the cluster.  
+
+It accepts Job, Node, and Service objects as pipelined or command line input and stitches together the objects.  
+
+For example, piping Node objects into this cmdlet will mean that for each node, the corresponding pods on that node will be returned.  
+
+In such a case, the object returned will not only have the pod object, but also the node object, and the default output will show the relationship between the two.  
+
+The same applies to both jobs and services.
+# Examples
+**1. \<Description>**
+> #### Get-Template  
+> * Note 1
+> * Note 2  
+
+**2. \<Description>**
+> #### Get-Template \<any other parameters for this example>  
+> * Note 1
+> * Note 2  
+
+**3. \<Description>**  
+> #### Get-Template \<any other parameters for this example>  
+> * Note 1
+> * Note 2  
+
+
+# Parameters  
+**-\<Parameter1 Name>**  
+* Parameter1 description.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |?                                   |
+|Aliases:                     |?                                   |
+|Position:                    |?                                   |
+|Default value:               |?                                   |
+|Accept pipeline input:       |True/False                          |
+|Accept wildcard characters:  |True/False                          |    
+
+
+**-\<Parameter2 Name>**  
+* Parameter2 description.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |?                                   |
+|Aliases:                     |?                                   |
+|Position:                    |?                                   |
+|Default value:               |?                                   |
+|Accept pipeline input:       |True/False                          |
+|Accept wildcard characters:  |True/False                          |  
+
+
+# Outputs
+?  
+
+# Supported Field Selectors
+📝 - As of 06/2023  
+* \<List here if any>  
+* <\Otherwise delete this entire section>  
+
+# Notes
+K8sShell includes the following alias for **Get-Template**:
+* \<alias?>    
+
+\<Any additional notes...>
+
+# Related  
+- [[?–?]]  
+- [[?–?]]  
