@@ -30,7 +30,7 @@ This cmdlet takes either by pipeline or via an explicit argument, one or more po
 
 **5. Exec into every matching container**  
 > #### Get-Pods | ? {\<optional pod filter>} | Get-Containers | ? {<optional container filter} | Start-KubectlExec -Shell 'bin/sh'  
-> * This will open a new console window and exec into every container that is passed to the [[Start–KubectlExec]] cmdlet.  
+> * This will open a new console window and exec into every container that is pipelined to the [[Start–KubectlExec]] cmdlet.  
 
 
 # Parameters  
