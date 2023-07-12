@@ -14,3 +14,5 @@
       - [[Show–ServicePorts]]
       - [[Show–ServiceSelectors]]
     - [[Workload]]
+      - [[Get–Containers]]
+      - [[Get–Pods]]
