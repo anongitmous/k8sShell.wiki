@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Getting Started]]
 - [[Reference]]
+  - [[Cmdlet Directives]]
   - [[Common Parameters]]
   - [[Common Parameters Detail]]
   - [[Conditions]]
