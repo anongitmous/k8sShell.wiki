@@ -101,6 +101,8 @@ This cmdlet cannot be run by itself. It must have pod objects as input.
 # Related  
 - [[Get–Pods]]  
 - [[Invoke–CopyLocalToRemote]]  
-- [[Invoke–CopyRemoteToLocal]]    
+- [[Invoke–CopyRemoteToLocal]]  
 - [[Invoke–RemoteCommand]]  
-- [[Start–KubectlExec]]
+- [[Save–Logs]]  
+- [[Show–Logs]]  
+- [[Start–KubectlExec]]  
