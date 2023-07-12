@@ -53,16 +53,16 @@ This cmdlet takes either by pipeline or via an explicit argument, one or more po
 **7. Copy all files from C:\src to home/dest on every matching container**  
 > #### Get-Pods | Get-Containers | Invoke-CopyLocalToRemote -Source 'C:\src' -Destination 'home/dest'  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksgc | ksclr -s 'C:\src' -d 'home/dest`  
+    `ksgp | ksgc | ksclr -s C:\src -d home/dest`  
 > * To avoid copying the source files into potentially hundreds of pods/containers, the pod and container objects can make use of arbitrarily complex filtering:  
-      `Get-Pods | ? {\<optional pod filter>} | Get-Containers | ? {<optional container filter} | Invoke-CopyLocalToRemote -Source 'C:\src' -Destination 'home/dest'`    
+      `Get-Pods | ? {<optional pod filter>} | Get-Containers | ? {<optional container filter>} | Invoke-CopyLocalToRemote -Source 'C:\src' -Destination 'home/dest'`    
 
-**8. Copy all files from C:\src to home/dest on every matching container**  
-> #### Get-Pods | Get-Containers | Invoke-CopyLocalToRemote -Source 'C:\src' -Destination 'home/dest'  
+**8. Copy all files from home/src on every matching container to C:\dest**  
+> #### Get-Pods | Get-Containers | Invoke-CopyRemoteToLocal -Destination 'C:\dest' -Source 'home/src'  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksgc | ksclr -Source 'C:\src' -Destination 'home/dest`  
-> * To avoid copying the source files into potentially hundreds of pods/containers, the pod and container objects can make use of arbitrarily complex filtering:  
-      `Get-Pods | ? {\<optional pod filter>} | Get-Containers | ? {<optional container filter} | Invoke-CopyLocalToRemote -Source 'C:\src' -Destination 'home/dest'`  
+    `ksgp | ksgc | kscrl -s home/src -d C:\dest`  
+> * To avoid copying the source files from potentially hundreds of pods/containers, the pod and container objects can make use of arbitrarily complex filtering:  
+      `Get-Pods | ? {<optional pod filter>} | Get-Containers | ? {<optional container filter>} | Invoke-CopyRemoteToLocal -Destination 'C:\dest' -Source 'home/src'`  
 
 
 # Parameters  
