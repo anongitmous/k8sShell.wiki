@@ -17,11 +17,11 @@ For example, piping Node objects into this cmdlet will mean that for each node, 
 
 In such a case, the object returned will not only have the pod object, but also the node object, and the default output will show the relationship between the two.  
 
-The same applies to both jobs and services.
-# Examples
-ℹ️ All of the examples to follow are predicated upon the assumption that a cluster configuration is active (as outlined [[here|Configuration#overview]]). If persisted (JSON) cluster configurations are not being utilized, then for every example below, at the very least, the following command-line parameters will need to be explicitly supplied:
-* [[-KubeConfig|Common-Parameters-Detail#-kubeconfig]]  
-* [[-Context|Common-Parameters-Detail#-context]]  
+The same applies to both Jobs and Service objects.  
+# Examples  
+ℹ️ See [[A Note About the Examples]]  
+
+ℹ️ If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.
   
 
 **1. Get all of the pods per the currently-defined session variables**
@@ -41,52 +41,86 @@ The same applies to both jobs and services.
 > #### Get-Pods -LabelSelector 'app=contoso'   
 > * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.    
 
-**4. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
+**5. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
 > #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
 > * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
 
 
 # Parameters  
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
+**-Jobs**  
+* The output of a call to [[Get–Jobs]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
+|Type:                        |Mtf.Kubernetes.Models.V1K8sJob[]    |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |  
 
-
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
+**-Nodes**  
+* The output of a call to [[Get–Nodes]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
+|Type:                        |Mtf.Kubernetes.Models.V1K8sNode[]   |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |  
+
+**-Services**  
+* The output of a call to [[Get–Svcs]].  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sService[]|
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |    
 
 
-# Outputs
-?  
+# Outputs  
+IList<Mtf.Kubernetes.Models.V1K8sPod>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWatch>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithJob>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithJobWatch>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithNode>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithNodeWatch>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithService>  
+IList<Mtf.Kubernetes.Models.V1K8sPodWithServiceWatch>  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
-* \<List here if any>  
-* <\Otherwise delete this entire section>  
+* metadata.namespace
+* metadata.name
+* spec.nodeName
+* spec.restartPolicy
+* spec.schedulerName
+* spec.serviceAccountName
+* status.phase
+* status.podIP
+* status.nominatedNodeName
 
 # Notes
-K8sShell includes the following alias for **Get-Template**:
-* \<alias?>    
+K8sShell includes the following alias for **Get-Pods**:
+* ksgp    
 
 \<Any additional notes...>
 
 # Related  
-- [[?–?]]  
-- [[?–?]]  
+- [[Get–Containers]]  
+- [[Get–Jobs]]  
+- [[Get–Nodes]]  
+- [[Get–Svcs]]  
+- [[Invoke–CopyLocalToRemote]]  
+- [[Invoke–CopyRemoteToLocal]]  
+- [[Invoke–RemoteCommand]]  
+- [[Save–Logs]]  
+- [[Show–Logs]]  
+- [[Start–KubectlExec]]  
+- [[Start–PortForward]]  
