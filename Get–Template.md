@@ -2,6 +2,7 @@
 # Syntax
 
 > #### Get-Template
+> -SpecificParameter <Type if Any>  
 > [[[\<One of the Groupings Here>|Common Parameters]]]  
 > [\<CommonParameters>]  
 
