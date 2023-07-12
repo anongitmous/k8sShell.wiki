@@ -18,7 +18,11 @@ Displays various k8sShell properties currently active in the PowerShell session,
 ## [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-ClusterConfig**:
-* ksscc
+* ksscc  
+
+When a new ClusterKey is specified, the console title is updated with the key value.  
+  
+In this way, it's easy to see which console is configured for a given cluster.  
 
 
 # Set-Directory  
