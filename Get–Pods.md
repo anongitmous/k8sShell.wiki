@@ -29,15 +29,21 @@ The same applies to both jobs and services.
 > * For the currently active cluster configuration, return all pods in the default namespace for the cluster configuration.
 > * If the default namespace is `$null` or `''`, then all pods from all namespaces will be returned.  
 
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Get all pods that match the given node name and pod status**
+> #### Get-Pods -FieldSelector 'spec.nodeName=ip-172-28-34-132.us-west-3.compute.internal,status.phase=Running'  
+> * If the default namespace is `$null` or `''`, then all pods from all namespaces will be returned.  
 
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**3. Get the pod named 'foo'**  
+> #### Get-Pods -FieldSelector 'metadata.name=foo'   
+> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+
+**4. Get the pod with the label with name 'app' and value of 'contoso'**  
+> #### Get-Pods -LabelSelector 'app=contoso'   
+> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.    
+
+**4. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
+> #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
+> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
 
 
 # Parameters  
