@@ -27,8 +27,8 @@ In this way, it's easy to see which console is configured for a given cluster.
 
 # Set-Directory  
 ## Parameters
-### -Directory \<String>
-* The output directory to use by default. This controls the cluster-agnostic output directory.
+### -Directory \<String>  
+* Allows for overriding the cluster-agnostic output directory loaded by Set-ClusterConfig.  
 * Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `C:\cluster1` while cluster2 could have its output directory be `D:\Temp\cluster2`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
@@ -40,8 +40,9 @@ K8sShell includes the following alias for **Set-Directory**:
 
 # Set-KubectlPath  
 ## Parameters
-### -KubectlPath \<String>
-* Sets the full path to the kubectl executable to be used by the [[Start–KubectlExec]] and [[Start–KubeProxy]] cmdlets.
+### -KubectlPath \<String>  
+* Allows for overriding the cluster-agnostic kubectl executable path loaded by Set-ClusterConfig.  
+* Used by the [[Start–KubectlExec]] and [[Start–KubeProxy]] cmdlets.  
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
 ## [\<CommonParameters>]
@@ -53,8 +54,8 @@ K8sShell includes the following alias for **Set-KubectlPath**:
 # Set-KubectlShell  
 ## Parameters
 ### -Shell \<String>
-* The shell to be used by [[Start–KubectlExec]] by default.
-* This controls the cluster-agnostic shell to use when execing into a pod.
+* The shell to be used by [[Start–KubectlExec]] by default.  
+* Allows for overriding the cluster-agnostic shell loaded by Set-ClusterConfig to be used when execing into a pod.  
 * Each cluster configuration supports having independent shells. e.g. cluster1 could have its shell be `bin/bash` while cluster2 could have its shell be `sh`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
