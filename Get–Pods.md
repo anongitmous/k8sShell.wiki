@@ -19,10 +19,15 @@ In such a case, the object returned will not only have the pod object, but also 
 
 The same applies to both jobs and services.
 # Examples
-**1. \<Description>**
-> #### Get-Template  
-> * Note 1
-> * Note 2  
+ℹ️ All of the examples to follow are predicated upon the assumption that a cluster configuration is active (as outlined [[here|Configuration#overview]]). If persisted (JSON) cluster configurations are not being utilized, then for every example below, at the very least, the following command-line parameters will need to be explicitly supplied:
+* [[-KubeConfig|Common-Parameters-Detail#-kubeconfig]]  
+* [[-Context|Common-Parameters-Detail#-context]]  
+  
+
+**1. Get all of the pods per the currently-defined session variables**
+> #### Get-Pods  
+> * For the currently active cluster configuration, return all pods in the default namespace for the cluster configuration.
+> * If the default namespace is `$null` or `''`, then all pods from all namespaces will be returned.  
 
 **2. \<Description>**
 > #### Get-Template \<any other parameters for this example>  
