@@ -11,7 +11,9 @@ This cmdlet takes either by pipeline or via an explicit argument, one or more po
 
 While the most typical use case will involve piping pod objects from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of a pod is saved with the object, it is quite possible to collect pods from a variety of clusters and pipe them all as a single collection into this cmdlet.  
 
-# Examples
+# Examples  
+ℹ️ See [[A Note About the Examples]]  
+
 **1. Get container objects for all pods**
 > #### Get-Pods | Get-Containers
 > * Will display the container info for every pod returned by Get-Pods.    
