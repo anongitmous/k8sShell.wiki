@@ -74,10 +74,10 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 > * Using aliasing, the above can be shortened to  
 >   `ksgj | ksgp`  
 
-**10. Save the logs for every container that enters the 'running' phase**  
-> #### Get-Pods -Watch Added | ? {$_.Phase -match 'running'} | Save-Logs  
+**10. Save the logs for every container in every pod that enters the 'running' phase**  
+> #### Get-Pods -Watch Added | ? {$_.Phase -match 'running'} | Get-Containers | Save-Logs  
 > * Using aliasing, the above can be shortened to  
->   `ksgp -w Added | ? {$_.Phase -match 'running'} | kssl`  
+>   `ksgp -w Added | ? {$_.Phase -match 'running'} | ksgc | kssl`  
 > * To display rather than save the logs, substitute [[Show–Logs]] for [[Save–Logs]]  
 
 
