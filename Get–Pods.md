@@ -11,7 +11,7 @@ Get pod objects.
 # Description
 This retrieves pod objects from the cluster.  
 
-It accepts Job, Node, and Service objects as pipelined or command line input and stitches together the objects.  
+It accepts Job, Node, and Service objects as pipelined or command line input and the resulting object contains the pipelined object incorporated into the pod object.  
 
 For example, piping Node objects into this cmdlet will mean that for each node, the corresponding pods on that node will be returned.  
 
@@ -64,15 +64,21 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 > * Using aliasing, the above can be shortened to  
 >   `ksgn | ksgp`  
 
-**8. For every service, return the corresponding nodes**  
+**8. For every service, return the corresponding pods**  
 > #### Get-Svcs | Get-Pods  
 > * Using aliasing, the above can be shortened to  
 >   `ksgsvc | ksgp`  
 
-**9. For every job, return the corresponding nodes**  
+**9. For every job, return the corresponding pods**  
 > #### Get-Jobs | Get-Pods  
 > * Using aliasing, the above can be shortened to  
 >   `ksgj | ksgp`  
+
+**10. Save the logs for every container that enters the 'running' phase**  
+> #### Get-Pods -Watch Added | ? {$_.Phase -match 'running'} | Save-Logs  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp -w Added | ? {$_.Phase -match 'running'} | kssl`  
+> * To display rather than save the logs, substitute [[Show–Logs]] for [[Save–Logs]]  
 
 
 # Parameters  
