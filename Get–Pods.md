@@ -18,6 +18,9 @@ For example, piping Node objects into this cmdlet will mean that for each node, 
 In such a case, the object returned will not only have the pod object, but also the node object, and the default output will show the relationship between the two.  
 
 The same applies to both Jobs and Service objects.  
+
+While the most typical use case will involve piping objects (Jobs, Nodes, Services) from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of these objects is saved with the object, it is quite possible to collect objects from a variety of clusters and pipe them all as a single collection into this cmdlet.  
+
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
@@ -55,6 +58,21 @@ The same applies to both Jobs and Service objects.
 **6. Show the logs for every pod with a label key of 'app' and value of 'contoso'**  
 > #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
 > * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+
+**7. For every node, return the pods that are deployed on it**  
+> #### Get-Nodes | Get-Pods  
+> * Using aliasing, the above can be shortened to  
+>   `ksgn | ksgp`  
+
+**8. For every service, return the corresponding nodes**  
+> #### Get-Svcs | Get-Pods  
+> * Using aliasing, the above can be shortened to  
+>   `ksgsvc | ksgp`  
+
+**9. For every job, return the corresponding nodes**  
+> #### Get-Jobs | Get-Pods  
+> * Using aliasing, the above can be shortened to  
+>   `ksgj | ksgp`  
 
 
 # Parameters  
