@@ -8,7 +8,9 @@
 
 # Description
 \<Long description to fill in>.
-# Examples
+# Examples  
+ℹ️ See [[A Note About the Examples]]  
+
 **1. \<Description>**
 > #### Get-Template  
 > * Note 1
