@@ -44,13 +44,15 @@ The same applies to both Jobs and Service objects.
 
 **4. Get the pod with the label with name 'app' and value of 'contoso'**  
 > #### Get-Pods -LabelSelector 'app=contoso'  
-> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp -ls 'app=contoso'`  
 
-**5. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
+**5. Save the logs for every pod with a label key of 'app' and value of 'contoso'**  
 > #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
-> * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
+> * Using aliasing, the above can be shortened to  
+>   `ksgp | ? {$_.LabelKeyMatches('app') -match 'contoso'} | kssl`  
 
-**6. Save the logs for every pod with a key of 'app' and value of 'contoso'**  
+**6. Show the logs for every pod with a label key of 'app' and value of 'contoso'**  
 > #### Get-Pods | Where-Object {$_.LabelKeyMatches('app') -match 'contoso'} | Save-Logs  
 > * If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.  
 
