@@ -24,7 +24,7 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
-ℹ️ If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.
+⚠️ If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.
   
 
 **1. Get all of the pods per the currently-defined session variables**  
@@ -143,9 +143,7 @@ IList<Mtf.Kubernetes.Models.V1K8sPodWithServiceWatch>
 
 # Notes
 K8sShell includes the following alias for **Get-Pods**:
-* ksgp    
-
-\<Any additional notes...>
+* ksgp  
 
 # Related  
 - [[Get–Containers]]  
