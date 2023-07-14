@@ -13,7 +13,7 @@ Removes \<template> resource objects.
 See the [[example output|Remove–Template#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. Delete all \<template> from the currently-active namespace**
 > #### Get-\<template> | Remove-\<template>  
