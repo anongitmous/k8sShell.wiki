@@ -129,6 +129,11 @@ Mtf.Kubernetes.Models.V1K8sPodWithNodeWatch
 Mtf.Kubernetes.Models.V1K8sPodWithService  
 Mtf.Kubernetes.Models.V1K8sPodWithServiceWatch  
 
+## Example  
+(default `Get-Pods` output)  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/bd135153-d655-448b-a823-de34d1c02fa9)
+  
+
 # Supported Field Selectors
 📝 - As of 06/2023  
 * metadata.namespace
