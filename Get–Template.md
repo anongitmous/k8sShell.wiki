@@ -7,7 +7,10 @@
 > [\<CommonParameters>]  
 
 # Description
-\<Long description to fill in>.
+\<Long description to fill in>.  
+
+See the [[example output|Get–Template#example]].  
+
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
@@ -58,7 +61,7 @@
 ?  
 
 ## Example
-\<screenshot or other>
+\<screenshot or other>  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
