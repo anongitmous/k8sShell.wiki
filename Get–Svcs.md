@@ -10,7 +10,7 @@ Gets Service resource object(s).
 
 See the [[example output|Get–Svcs#example]].  
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. Get all services from the currently-active namespace**
 > #### Get-Svcs
