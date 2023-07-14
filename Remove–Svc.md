@@ -8,7 +8,7 @@ Remove the Kubernetes service resource from the cluster.
 > [\<CommonParameters>]
 
 # Description
-Removes Service resource object. This cmdlet is analogous to `kubectl delete svc service_name`.
+Removes Service resource object.  
 # Examples
 **1. Delete all services from the currently-active namespace**
 > #### Get-Svcs | Remove-Svc  
@@ -47,9 +47,16 @@ See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namesp
 # Outputs
 Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
 
+## Example  
+(the [[DryRun|Remove-Parameters#-dryrun]] parameter was used here)  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/169c8652-d769-492f-a289-ced337ab836a)  
+
+
 # Notes
 K8sShell includes the following alias for **Remove-Svcs**:
 * kssvc  
+
+This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
 - [[Get–Svcs]]  
