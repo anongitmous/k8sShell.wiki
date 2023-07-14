@@ -2,7 +2,7 @@ Returns the service selectors.
 # Syntax
 
 > #### Show-ServiceSelectors  
-> -Services Mtf.Kubernetes.Models.V1K8sService[]  
+> -Services <Mtf.Kubernetes.Models.V1K8sService[]>  
 > [\<CommonParameters>]  
 
 # Description
