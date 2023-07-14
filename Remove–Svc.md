@@ -12,7 +12,9 @@ Removes Service resource object.
 
 See the [[example output|Remove–Svc#example]].  
 
-# Examples
+# Examples  
+ℹ️ See [[A Note About the Examples]]  
+
 **1. Delete all services from the currently-active namespace**
 > #### Get-Svcs | Remove-Svc  
 > * The results from [[Get–Svcs]] are piped into Remove-Svc  
