@@ -1,7 +1,7 @@
 \<Short description to fill in>.  
 # Syntax
 
-> #### Get-Template
+> #### Get-Template  
 > -SpecificParameter <Type if Any>  
 > [[[\<K8sShellCommonParameters>|Common Parameters#?]]]  
 > [\<CommonParameters>]  
