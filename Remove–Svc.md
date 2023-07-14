@@ -9,6 +9,9 @@ Remove the Kubernetes service resource from the cluster.
 
 # Description
 Removes Service resource object.  
+
+See the [[example output|Remove–Svc#example]].  
+
 # Examples
 **1. Delete all services from the currently-active namespace**
 > #### Get-Svcs | Remove-Svc  
