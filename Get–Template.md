@@ -12,7 +12,7 @@
 See the [[example output|Get–Template#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. \<Description>**
 > #### Get-Template  
