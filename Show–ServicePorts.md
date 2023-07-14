@@ -2,19 +2,23 @@ Displays complete port information for services.
 # Syntax
 
 > #### Show-ServicePorts
-> -SpecificParameter <Type if Any>  
+> -Services Mtf.Kubernetes.Models.V1K8sService[]  
 > [\<CommonParameters>]  
 
 # Description
-By default, the `Mtf.Kubernetes.ModelsV1K8sService` object returned by the [[Get–Svcs]] cmdlet returns fields that list all ports and protocols concatenated in two fields respectively, but it does not give detail. Piping those objects into this cmdlet gives detailed port information.  
+By default, the `Mtf.Kubernetes.ModelsV1K8sService` object returned by the [[Get–Svcs]] cmdlet returns fields that list the port and target port along with protocols concatenated in two fields respectively, but it does not give detail, nor e.g., the node port. Piping those objects into this cmdlet gives detailed port information.  
+
+This is essentially a utility cmdlet: what it achieves can be achieved via a PowerShell script that makes use of the output of [[Get–Svcs]].  
 
 See the [[example output|Show–ServicePorts#example]].  
 
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
-**1. \<Description>**
-> #### Get-Svcs | Show-ServicePorts    
+**1. Show the service ports for every service in the configured namespace**
+> #### Get-Svcs | Show-ServicePorts  
+> * Using aliasing, the above can be shortened to  
+    `ksgsvc | ksssp`  
 
 
 # Parameters  
