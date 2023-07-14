@@ -13,7 +13,7 @@ This is essentially a utility cmdlet: what it achieves can be achieved via a Pow
 See the [[example output|Show–ServicePorts#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. Show the service ports for every service in the configured namespace**
 > #### Get-Svcs | Show-ServicePorts  
