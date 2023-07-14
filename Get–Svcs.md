@@ -6,7 +6,7 @@ Get the Kubernetes service resource(s) on the cluster.
 > [\<CommonParameters>]  
 
 # Description
-Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.  
+Gets Service resource object(s).  
 
 See the [[example output|Get–Svcs#example]].  
 # Examples
