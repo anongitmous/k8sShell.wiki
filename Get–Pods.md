@@ -83,7 +83,7 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 
 # Parameters  
 **-Jobs**  
-* The output of a call to [[Get–Jobs]].  
+* The output from a call to [[Get–Jobs]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -95,7 +95,7 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 |Accept wildcard characters:  |False                               |  
 
 **-Nodes**  
-* The output of a call to [[Get–Nodes]].  
+* The output from a call to [[Get–Nodes]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -107,7 +107,7 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 |Accept wildcard characters:  |False                               |  
 
 **-Services**  
-* The output of a call to [[Get–Svcs]].  
+* The output from a call to [[Get–Svcs]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
