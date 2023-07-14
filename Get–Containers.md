@@ -16,7 +16,7 @@ This is essentially a utility cmdlet: what it achieves can be achieved via a Pow
 See the [[example output|Get–Containers#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. Get container objects for all pods**
 > #### Get-Pods | Get-Containers
