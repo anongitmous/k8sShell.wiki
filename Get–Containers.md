@@ -84,7 +84,7 @@ While the most typical use case will involve piping pod objects from a single cl
 |Accept wildcard characters:  |False                               |    
 
 # Outputs
-IList<Mtf.Kubernetes.Models.V1K8sContainer>  
+Mtf.Kubernetes.Models.V1K8sContainer  
 
 ## Sample Output
 > Running the following:  
