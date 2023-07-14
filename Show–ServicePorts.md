@@ -2,7 +2,7 @@ Displays complete port information for services.
 # Syntax
 
 > #### Show-ServicePorts
-> -Services Mtf.Kubernetes.Models.V1K8sService[]  
+> -Services <Mtf.Kubernetes.Models.V1K8sService[]>  
 > [\<CommonParameters>]  
 
 # Description
