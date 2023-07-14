@@ -13,7 +13,7 @@ This is essentially a utility cmdlet: what it achieves can be achieved via a Pow
 See the [[example output|Show–ServiceSelectors#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. \<Description>**
 > #### Get-Svcs | Show-ServiceSelectors  
