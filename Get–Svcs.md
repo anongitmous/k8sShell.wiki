@@ -27,7 +27,7 @@ Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
 
 # Outputs
-IList<Mtf.Kubernetes.Services.V1K8sService>
+Mtf.Kubernetes.Services.V1K8sService  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
