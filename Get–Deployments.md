@@ -8,7 +8,7 @@ Get cluster deployment objects.
 # Description
 Get cluster deployment objects.  
 
-See the [[example output|Get–Template#example]].  
+See the [[example output|Get–Deployments#example]].  
 
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
