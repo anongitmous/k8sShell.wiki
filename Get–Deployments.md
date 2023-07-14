@@ -11,7 +11,7 @@ Get cluster deployment objects.
 See the [[example output|Get–Deployments#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 **1. Get the deployments from the current cluster and namespace**
 > #### Get-Deployments  
