@@ -11,6 +11,10 @@ This cmdlet takes either by pipeline or via an explicit argument, one or more po
 
 While the most typical use case will involve piping pod objects from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of a pod is saved with the object, it is quite possible to collect pods from a variety of clusters and pipe them all as a single collection into this cmdlet.  
 
+This is essentially a utility cmdlet: what it achieves can be achieved via a PowerShell script that manipulates the properties and methods of the `Mtf.Kubernetes.Models.V1K8sPod` output of [[Get–Pods]].  
+
+See the [[example output|Get–Containers#example]].  
+
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
@@ -86,7 +90,7 @@ While the most typical use case will involve piping pod objects from a single cl
 # Outputs
 Mtf.Kubernetes.Models.V1K8sContainer  
 
-## Sample Output
+## Example
 > Running the following:  
 > `Get-Pods | Get-Containers | sort Restarts -Descending | ft`  
 > Returns all matching containers sorted by restart count.  
