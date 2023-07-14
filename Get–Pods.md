@@ -21,6 +21,8 @@ The same applies to both Jobs and Service objects.
 
 While the most typical use case will involve piping objects (Jobs, Nodes, Services) from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of these objects is saved with the object, it is quite possible to collect objects from a variety of clusters and pipe them all as a single collection into this cmdlet.  
 
+See the [[example output|Get–Pods#example]].  
+
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
