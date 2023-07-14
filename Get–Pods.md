@@ -120,14 +120,14 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 
 
 # Outputs  
-IList<Mtf.Kubernetes.Models.V1K8sPod>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWatch>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithJob>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithJobWatch>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithNode>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithNodeWatch>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithService>  
-IList<Mtf.Kubernetes.Models.V1K8sPodWithServiceWatch>  
+Mtf.Kubernetes.Models.V1K8sPod  
+Mtf.Kubernetes.Models.V1K8sPodWatch  
+Mtf.Kubernetes.Models.V1K8sPodWithJob  
+Mtf.Kubernetes.Models.V1K8sPodWithJobWatch  
+Mtf.Kubernetes.Models.V1K8sPodWithNode  
+Mtf.Kubernetes.Models.V1K8sPodWithNodeWatch  
+Mtf.Kubernetes.Models.V1K8sPodWithService  
+Mtf.Kubernetes.Models.V1K8sPodWithServiceWatch  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
