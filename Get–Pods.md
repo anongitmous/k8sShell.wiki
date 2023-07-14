@@ -24,7 +24,7 @@ While the most typical use case will involve piping objects (Jobs, Nodes, Servic
 See the [[example output|Get–Pods#example]].  
 
 # Examples  
-ℹ️ See [[A Note About the Examples]]  
+ℹ️ See [[A Note about the Examples]]  
 
 ⚠️ If the default namespace is `$null` or `''`, then all matching pods from all namespaces will be returned.
   
