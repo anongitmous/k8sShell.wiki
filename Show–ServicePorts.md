@@ -6,58 +6,35 @@ Displays complete port information for services.
 > [\<CommonParameters>]  
 
 # Description
-By default, the \<Mtf.Kubernetes.ModelsV1K8sService> object returned by the [[Get–Svcs]] cmdlet returns fields that list all ports and protocols concatenated, but it does not give detail. Piping those objects into this cmdlet gives detailed port information.  
+By default, the `Mtf.Kubernetes.ModelsV1K8sService` object returned by the [[Get–Svcs]] cmdlet returns fields that list all ports and protocols concatenated in two fields respectively, but it does not give detail. Piping those objects into this cmdlet gives detailed port information.  
+
+See the [[example output|Show–ServicePorts#example]].  
 
 # Examples  
 ℹ️ See [[A Note About the Examples]]  
 
 **1. \<Description>**
 > #### Get-Svcs | Show-ServicePorts    
-> * Note 1
-> * Note 2  
-
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
 
 
 # Parameters  
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
+**-Services**  
+* The output from a call to [[Get–Svcs]].  
 
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
-
-
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
+|                             |                                        |
+| --------------------------- | ----------------------------------     |
+|Type:                        |Mtf.Kubernetes.Services.V1K8sService[]  |
+|Aliases:                     |                                        |
+|Position:                    |0                                       |
+|Default value:               |None                                    |
+|Accept pipeline input:       |True                                    |
+|Accept wildcard characters:  |False                                   |    
 
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sServicePort  
 
-## Sample  
+## Example  
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/a9859eb6-3069-4291-98e8-ec2783aebeb5)
 
 
