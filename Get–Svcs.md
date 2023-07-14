@@ -9,7 +9,9 @@ Get the Kubernetes service resource(s) on the cluster.
 Gets Service resource object(s).  
 
 See the [[example output|Get–Svcs#example]].  
-# Examples
+# Examples  
+ℹ️ See [[A Note About the Examples]]  
+
 **1. Get all services from the currently-active namespace**
 > #### Get-Svcs
 **2. Get all services from the 'foo' namespace**
