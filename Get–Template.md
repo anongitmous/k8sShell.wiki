@@ -18,16 +18,22 @@ See the [[example output|Get–Template#example]].
 > #### Get-Template  
 > * Note 1
 > * Note 2  
+> * Using aliasing, the above can be shortened to  
+    `? | ?`  
 
 **2. \<Description>**
 > #### Get-Template \<any other parameters for this example>  
 > * Note 1
 > * Note 2  
+> * Using aliasing, the above can be shortened to  
+    `? | ?`  
 
 **3. \<Description>**  
 > #### Get-Template \<any other parameters for this example>  
 > * Note 1
 > * Note 2  
+> * Using aliasing, the above can be shortened to  
+    `? | ?`  
 
 
 # Parameters  
