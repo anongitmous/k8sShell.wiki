@@ -6,7 +6,9 @@ Get the Kubernetes service resource(s) on the cluster.
 > [\<CommonParameters>]  
 
 # Description
-Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.
+Gets Service resource object(s). This cmdlet is analogous to `kubectl get svc`.  
+
+See the [[example output|Get–Svcs#example]].  
 # Examples
 **1. Get all services from the currently-active namespace**
 > #### Get-Svcs
@@ -28,6 +30,9 @@ See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]
 
 # Outputs
 Mtf.Kubernetes.Services.V1K8sService  
+
+## Example
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/731ff9c8-5c65-442a-8bcc-0bbc9ff471f3)
 
 # Supported Field Selectors
 📝 - As of 06/2023  
