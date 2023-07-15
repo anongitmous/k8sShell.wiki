@@ -13,19 +13,15 @@ See the [[example output|Get–Jobs#example]].
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. \<Description>**
-> #### Get-Template  
-> * Note 1
-> * Note 2  
+**1. Get the jobs from the current cluster and namespace**
+> #### Get-Jobs  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgj`  
 
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Display every container log for new jobs**
+> #### Get-Jobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Show-Logs  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgj -w Added | ? {$_.StatusIs('Active')} | ksgp | ksdl`  
 
 **3. \<Description>**  
 > #### Get-Template \<any other parameters for this example>  
