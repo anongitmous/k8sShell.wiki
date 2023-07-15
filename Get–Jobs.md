@@ -19,17 +19,14 @@ See the [[example output|Get–Jobs#example]].
     `ksgj`  
 
 **2. Display every container log for new jobs**
-> #### Get-Jobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Show-Logs  
+> #### Get-Jobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Get-Containers | Show-Logs  
+> * Start watching for newly added job events  
+> * Filter on those events where the status is Active  
+> * Get the pod object(s) associated with the job  
+> * Get the pod's container(s)  
+> * Display the logs for each container
 > * Using aliasing, the above can be shortened to  
-    `ksgj -w Added | ? {$_.StatusIs('Active')} | ksgp | ksdl`  
-
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-> * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
+    `ksgj -w Added | ? {$_.StatusIs('Active')} | ksgp | ksgc | ksdl`  
 
 # Parameters  
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
