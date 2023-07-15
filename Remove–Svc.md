@@ -46,8 +46,8 @@ See [[Remove Parameters]]
 See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namespaced-core-context]]  
 
 # Inputs
-* Mtf.Kubernetes.Models.V1K8sService  
-  You can pipe a Service object to this cmdlet.  
+* Mtf.Kubernetes.Models.V1K8sService[]  
+  You can pipe service objects to this cmdlet.  
 
 # Outputs
 Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
