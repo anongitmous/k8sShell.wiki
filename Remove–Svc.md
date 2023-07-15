@@ -37,7 +37,7 @@ See the [[example output|Remove–Svc#example]].
 | --------------------------- | ---------------------------------- |
 |Type:                        |Mtf.Kubernetes.Models.V1K8sService[]|
 |Aliases:                     |                                    |
-|Position:                    |Named                               |
+|Position:                    |0                                   |
 |Default value:               |None                                |
 |Accept pipeline input:       |True                                |
 |Accept wildcard characters:  |False                               |  
