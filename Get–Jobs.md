@@ -18,7 +18,7 @@ See the [[example output|Get–Jobs#example]].
 > * Using aliasing, the above can be shortened to  
     `ksgj`  
 
-**2. Display every container log for new jobs**
+**2. Display every container log for newly-created jobs**
 > #### Get-Jobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Get-Containers | Show-Logs  
 > * Start watching for newly added job events  
 > * Filter on those events where the status is Active  
@@ -27,6 +27,7 @@ See the [[example output|Get–Jobs#example]].
 > * Display the logs for each container
 > * Using aliasing, the above can be shortened to  
     `ksgj -w Added | ? {$_.StatusIs('Active')} | ksgp | ksgc | ksdl`  
+> * To save the logs, simply substitute [[Save–Logs]] for [[Show–Logs]] in the above
 
 # Parameters  
 See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  
