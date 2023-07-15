@@ -37,6 +37,8 @@ See the [[example output|Get–Template#example]].
 
 
 # Parameters  
+See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--use only if no parameters  
+
 **-\<Parameter1 Name>**  
 * Parameter1 description.  
 
