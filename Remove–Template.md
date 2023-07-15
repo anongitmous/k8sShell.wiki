@@ -37,7 +37,7 @@ See the [[example output|Remove–Template#example]].
 | --------------------------- | ---------------------------------- |
 |Type:                        |Mtf.Kubernetes.Models.\<template>[] |
 |Aliases:                     |                                    |
-|Position:                    |Named                               |
+|Position:                    |0                                   |
 |Default value:               |None                                |
 |Accept pipeline input:       |True                                |
 |Accept wildcard characters:  |False                               |  
