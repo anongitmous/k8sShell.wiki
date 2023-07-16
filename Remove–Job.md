@@ -31,7 +31,7 @@ See the [[example output|Remove–Job#example]].
 
 # Parameters
 **-Jobs**  
-* Specifies the jobs to delete.  
+* Specifies the job(s) to delete.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
