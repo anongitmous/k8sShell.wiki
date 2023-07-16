@@ -1,0 +1,15 @@
+# Endpoints  
+- [[Get–Endpoints]]  
+- [[Remove–Endpoint]]  
+- [[Show–EndpointDetail]]  
+# Ingress  
+- [[Get–Ingress]]  
+- [[Get–IngressClass]]  
+- [[Show–IngressRule]]  
+- [[Show–IngressTls]]  
+- [[Show–IngressWhitelist]]  
+# Services  
+- [[Get–Svcs]]  
+- [[Remove–Svc]]  
+- [[Show–ServicePorts]]  
+- [[Show–ServiceSelectors]]  
