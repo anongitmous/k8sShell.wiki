@@ -1,4 +1,4 @@
-Remove the Kubernetes \<template> resource from the cluster.
+Remove the Kubernetes \<template> resource(s).
 # Syntax
 
 > #### Remove-\<template>
@@ -8,7 +8,7 @@ Remove the Kubernetes \<template> resource from the cluster.
 > [\<CommonParameters>]  
 
 # Description
-Removes \<template> resource objects.  
+Removes \<template> resource objects from the cluster.  
 
 See the [[example output|Remove–Template#example]].  
 
