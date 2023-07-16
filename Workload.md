@@ -1,8 +1,11 @@
+# Containers  
 [[Get–Containers]]  
+# Deployments  
 [[Get–Deployments]]  
-[[Get–Jobs]]  
-[[Get–Pods]]  
 [[Remove–Deployment]]  
+# Jobs  
+[[Get–Jobs]]  
 [[Remove–Job]]  
+# Pods  
+[[Get–Pods]]  
 [[Remove–Pod]]  
-
