@@ -47,7 +47,7 @@ See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namesp
 
 # Inputs
 * Mtf.Kubernetes.Models.\<template>  
-  You can pipe a \<template> object to this cmdlet.  
+  You can pipe \<template> object(s) to this cmdlet.  
 
 # Outputs
 Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.\<template>>
