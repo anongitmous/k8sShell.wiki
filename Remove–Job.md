@@ -18,7 +18,7 @@ See the [[example output|Remove–Job#example]].
 **1. Delete all jobs from the currently-active namespace**
 > #### Get-Jobs | Remove-Job  
 > * The results from [[Get–Jobs]] are piped into Remove-Job  
-> * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all \<template> from all namespaces.  
+> * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all jobs from all namespaces.  
 
 **2. Delete all jobs from the 'foo' namespace**
 > #### Get-Jobs -Namespace 'foo' | Remove-Job  
@@ -58,7 +58,7 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Job>>
   
 
 # Notes
-K8sShell includes the following alias for **Remove-Template**:
+K8sShell includes the following alias for **Remove-Job**:
 * ksrj  
 
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
