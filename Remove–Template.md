@@ -31,7 +31,7 @@ See the [[example output|Remove–Template#example]].
 
 # Parameters
 **-\<template>**  
-* Specifies the \<template> to delete.  
+* Specifies the \<template>(s) to delete.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
