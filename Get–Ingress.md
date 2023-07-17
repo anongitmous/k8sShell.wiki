@@ -1,87 +1,82 @@
-\<Short description to fill in>.  
+Return ingress rule objects.  
 # Syntax
 
-> #### Get-Template  
-> -SpecificParameter <Type if Any>  
-> [[[\<K8sShellCommonParameters>|Common Parameters#?]]]  
+> #### Get-Ingress  
+> [-Endpoints <Mtf.Kubernetes.Models.V1K8sEndpoint[]>]  
+> [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
 > [\<CommonParameters>]  
 
 # Description
-\<Long description to fill in>.  
+Retrieve the [[ingress|https://kubernetes.io/docs/concepts/services-networking/ingress/]] rule objects from the cluster for the current namespace.  
 
-See the [[example output|Get–Template#example]].  
+See the [[example output|Get–Ingress#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. \<Description>**
-> #### Get-Template  
-> * Note 1
-> * Note 2  
+**1. Return all ingress objects for the currently configured namespace**
+> #### Get-Ingress  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgi`  
 
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Get all ingress rules from the 'foo' namespace**
+> #### Get-Ingress -Namespace 'foo'  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgi -ns 'foo'`  
 
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**3. Show the ingress rules for the currently configured namespace**  
+> #### Get-Ingress | Show-IngressRule  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgi | kssir`  
+
+**4. Show the ingress tls for the currently configured namespace**  
+> #### Get-Ingress | Show-IngressTls  
+> * Using aliasing, the above can be shortened to  
+    `ksgi | kssit`  
+
+**5. Show the ingress whitelist for the currently configured namespace**  
+> #### Get-Ingress | Show-IngressWhitelist  
+> * Using aliasing, the above can be shortened to  
+    `ksgi | kssiw`  
+
+**6. Show the ingress for each of the input endpoint objects retrieved from the currently configured namespace**  
+> #### Get-Endpoints | Get-Ingress  
+> * Using aliasing, the above can be shortened to  
+    `ksgep | ksgi`  
 
 
 # Parameters  
-See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--use only if no parameters  
 
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
+**-Endpoints**  
+* Endpoint objects returned from [[Get–Endpoints]].  
 
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
-
-
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
+|                             |                                       |
+| --------------------------- | ------------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sEndpoint[]  |
+|Aliases:                     |                                       |
+|Position:                    |0                                      |
+|Default value:               |None                                   |
+|Accept pipeline input:       |True                                   |
+|Accept wildcard characters:  |False                                  |    
 
 
 # Outputs
-?  
+Mtf.Kubernetes.Models.V1K8sBetaIngress  
 
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/1c431c9e-4a1a-4479-b80e-3345617d53a2)  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
-* \<List here if any>  
-* <\Otherwise delete this entire section>  
+* metadata.name  
+* metadata.namespace  
 
 # Notes
-K8sShell includes the following alias for **Get-Template**:
-* \<alias?>    
-
-\<Any additional notes...>
+K8sShell includes the following alias for **Get-Ingress**:
+* ksgi    
 
 # Related  
-- [[?–?]]  
-- [[?–?]]  
+- [[Remove–Ingress]]  
+- [[Show–IngressRule]]  
+- [[Show–IngressTls]]  
+- [[Show–IngressWhitelist]]  
