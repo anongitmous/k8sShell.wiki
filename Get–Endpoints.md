@@ -90,5 +90,6 @@ K8sShell includes the following alias for **Get-Endpoints**:
 # Related  
 - [[Remove–Endpoint]]  
 - [[Show–EndpointDetail]]  
+- [[Get–Ingress]]  
 - [[Get–Pods]]  
 - [[Get–Svcs]]  
