@@ -6,6 +6,7 @@
 - [[Get–Ingress]]  
 - [[Get–IngressClass]]  
 - [[Remove–Ingress]]  
+- [[Remove–IngressClass]]  
 - [[Show–IngressRule]]  
 - [[Show–IngressTls]]  
 - [[Show–IngressWhitelist]]  
