@@ -31,17 +31,16 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksske`  
 
-**2. Copy the '/home' directory from every container in every pod**
-> #### Get-Pods | Get-Containers | Start-KubectlExec -Source '/home' -Destination 'C:/Temp' -CreateChildDirectory  
-> * Supplying the `CreateChildDirectory` switch parameter creates child directories of `Destination` based upon pod and container names.  
+**2. Exec into every container in every pod, overriding the remote shell to invoke**
+> #### Get-Pods | Get-Containers | Start-KubectlExec -Shell '/bin/sh'  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksgc | kscrl -s '/home' -d 'C:/Temp' -ccd`  
+    `ksgp | ksgc | ksske -Shell '/bin/sh'`  
 
 
 # Parameters  
 
 **-Containers**  
-* The container(s) to copy from.  
+* The container(s) to exec into.  
 
 |                             |                                       |
 | --------------------------- | ------------------------------------- |
@@ -54,7 +53,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 
 **-Pods**  
-* The pod(s) to copy from.  
+* The pod(s) to exec into.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -63,6 +62,19 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 |Position:                    |0                                   |
 |Default value:               |None                                |
 |Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |    
+
+
+**-ContainerName**  
+* The name of the container to exec into.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |    
 
 
