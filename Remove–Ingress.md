@@ -1,66 +1,66 @@
-Remove the Kubernetes \<template> resource(s).
+Remove the Kubernetes ingress resource(s).
 # Syntax
 
-> #### Remove-\<template>
-> -\<template> <Mtf.Kubernetes.Models.\<template>[]>  
+> #### Remove-Ingress
+> -Ingresses <Mtf.Kubernetes.Models.V1K8sBetaIngress[]>  
 > [[[\<K8sShellRemoveParameters>|Remove Parameters]]]  
 > [[[\<K8sShellCommonCore>|Common Parameters#non-namespaced-core-context]]]  
 > [\<CommonParameters>]  
 
 # Description
-Removes \<template> resource objects from the cluster.  
+Removes ingress resource objects from the cluster.  
 
-See the [[example output|Remove–Template#example]].  
+See the [[example output|Remove–Ingress#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. Delete all \<template> from the currently-active namespace**
-> #### Get-\<template> | Remove-\<template>  
-> * The results from [[Get–\<template>]] are piped into Remove-\<template>  
-> * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all \<template> from all namespaces.  
+**1. Delete all ingress objects from the currently-active namespace**
+> #### Get-Ingress | Remove-Ingress  
+> * The results from [[Get–Ingress]] are piped into Remove-Ingress  
+> * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all ingress objects from all namespaces.  
 
-**2. Delete all \<template> from the 'foo' namespace**
-> #### Get-\<template> -Namespace 'foo' | Remove-\<template>  
+**2. Delete all ingress objects from the 'foo' namespace**
+> #### Get-Ingress -Namespace 'foo' | Remove-Ingress  
   
-**3. Delete the \<template> named 'my_\<template>' in the 'foo' namespace**
-> #### Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template>
+**3. Delete the ingress object named 'my_ingress' in the 'foo' namespace**
+> #### Get-Ingress -Namespace 'foo' | Where-Object {$_.Name -match 'my_ingress'} | Remove-Ingress
 > * To do a trial run, utilize the `-DryRun All` option:  
->   `Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template> -DryRun All`  
+>   `Get-Ingress -Namespace 'foo' | Where-Object {$_.Name -match 'my_ingress'} | Remove-Ingress -DryRun All`  
 
 
 # Parameters
-**-\<template>**  
-* Specifies the \<template>(s) to delete.  
+**-Ingresses**  
+* Specifies the ingress object(s) to delete.  
 
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |Mtf.Kubernetes.Models.\<template>[] |
-|Aliases:                     |                                    |
-|Position:                    |0                                   |
-|Default value:               |None                                |
-|Accept pipeline input:       |True                                |
-|Accept wildcard characters:  |False                               |  
+|                             |                                         |
+| --------------------------- | --------------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sBetaIngress[] |
+|Aliases:                     |                                         |
+|Position:                    |0                                        |
+|Default value:               |None                                     |
+|Accept pipeline input:       |True                                     |
+|Accept wildcard characters:  |False                                    |  
 
 See [[Remove Parameters]]  
 See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namespaced-core-context]]  
 
 # Inputs
-* Mtf.Kubernetes.Models.\<template>  
-  You can pipe \<template> object(s) to this cmdlet.  
+* Mtf.Kubernetes.Models.V1K8sBetaIngress  
+  You can pipe ingress object(s) to this cmdlet.  
 
 # Outputs
-Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.\<template>>
+Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Ingress>
 
 ## Example  
 (the [[DryRun|Remove-Parameters#-dryrun]] parameter was used here)  
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/af39c603-fb65-44c8-9dd8-f6c4a441efd6)
 
 # Notes
-K8sShell includes the following alias for **Remove-Template**:
-* \<template alias>  
+K8sShell includes the following alias for **Remove-Ingress**:
+* ksri  
 
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
-- [[Get–\<template>]]  
+- [[Get–Ingress]]  
