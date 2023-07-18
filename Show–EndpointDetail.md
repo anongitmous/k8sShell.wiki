@@ -1,7 +1,7 @@
 Gives extra details about endpoints.  
 # Syntax
 
-> #### Get-Template  
+> #### Show-EndpointDetail  
 > -Endpoints Mtf.Kubernetes.Models.V1K8sEndpoint[]  
 > [\<CommonParameters>]  
 
