@@ -7,5 +7,6 @@
 [[Get–Jobs]]  
 [[Remove–Job]]  
 # Pods  
+[[Get–PodMetrics]]  
 [[Get–Pods]]  
 [[Remove–Pod]]  
