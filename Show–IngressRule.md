@@ -31,7 +31,7 @@ See the [[example output|Show–IngressRule#example]].
 |Type:                        |Mtf.Kubernetes.Models.V1K8sBetaIngressBase[] |
 |Aliases:                     |                                             |
 |Position:                    |0                                            |
-|Default value:               |?                                            |
+|Default value:               |None                                         |
 |Accept pipeline input:       |True                                         |
 |Accept wildcard characters:  |False                                        |    
 
