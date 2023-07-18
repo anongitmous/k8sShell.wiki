@@ -97,20 +97,21 @@ See the [[example output|Get–Template#example]].
 **-CreateChildDirectory**  
 * Switch parameter that controls whether child directories will be created within Destination.  
 * If pods are the input object, then the child directories will be named according to the 'pod_name'.  
-* If containers are the input object, then the child directories will be named according to the 'pod_name/container_name'.  
+* If containers are the input object, then the child directories will be named according to 'pod_name/container_name'.  
 
-|                             |                                                                                                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
-|Type:                        |[[SwitchParameter|https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.switchparameter]] |
-|Aliases:                     |ccd                                                                                                           |
-|Position:                    |Named                                                                                                         |
-|Default value:               |False                                                                                                         |
-|Accept pipeline input:       |False                                                                                                         |
-|Accept wildcard characters:  |False                                                                                                         |    
+|                             |                |
+| --------------------------- | -------------- |
+|Type:                        |SwitchParameter |
+|Aliases:                     |ccd             |
+|Position:                    |Named           |
+|Default value:               |False           |
+|Accept pipeline input:       |False           |
+|Accept wildcard characters:  |False           |    
 
 
 # Outputs
 ?  
+
 
 ## Example
 \<screenshot or other>  
