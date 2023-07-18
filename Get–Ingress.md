@@ -1,4 +1,4 @@
-Return ingress rule objects.  
+Return ingress objects.  
 # Syntax
 
 > #### Get-Ingress  
@@ -7,7 +7,7 @@ Return ingress rule objects.
 > [\<CommonParameters>]  
 
 # Description
-Retrieve the [[ingress|https://kubernetes.io/docs/concepts/services-networking/ingress/]] rule objects from the cluster for the current namespace.  
+Retrieve the [[ingress|https://kubernetes.io/docs/concepts/services-networking/ingress/]] objects from the cluster for the current namespace.  
 
 See the [[example output|Get–Ingress#example]].  
 
