@@ -68,7 +68,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 
 **-ContainerName**  
-* The name of the container to copy to.  
+* The name of the container to copy from.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
