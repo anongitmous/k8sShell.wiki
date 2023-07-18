@@ -42,7 +42,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 # Parameters  
 
 **-Containers**  
-* The container(s) to copy from.  
+* The container(s) resulting from a call to [[Get–Containers]] to copy from.  
 
 |                             |                                       |
 | --------------------------- | ------------------------------------- |
@@ -55,7 +55,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 
 **-Pods**  
-* The pod(s) to copy from.  
+* The pod(s) resulting from a call to [[Get–Pods]] to copy from.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -69,6 +69,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 **-ContainerName**  
 * The name of the container to copy from.  
+* Specify along with the `-Pods` parameter to specify which container to copy from when the pods have more than a single container.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
