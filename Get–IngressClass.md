@@ -1,87 +1,41 @@
-\<Short description to fill in>.  
+Returns ingress class objects.  
 # Syntax
 
-> #### Get-Template  
-> -SpecificParameter <Type if Any>  
-> [[[\<K8sShellCommonParameters>|Common Parameters#?]]]  
+> #### Get-IngressClass  
+> [[[\<K8sShellCommonParameters>|Common Parameters#non-namespaced-all]]]  
 > [\<CommonParameters>]  
 
 # Description
-\<Long description to fill in>.  
+Retrieve the [[ingress class|https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class]] objects from the cluster.  
 
-See the [[example output|Get–Template#example]].  
+See the [[example output|Get–IngressClass#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. \<Description>**
-> #### Get-Template  
-> * Note 1
-> * Note 2  
+**1. Retrieve the ingress class objects from the cluster**
+> #### Get-IngressClass  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-> * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-> * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgic`  
 
 
 # Parameters  
-See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--use only if no parameters  
-
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
-
-
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
-
+See [[Common Parameters/Namespaced All|Common Parameters#non-namespaced-all]]  
 
 # Outputs
-?  
+Mtf.Kubernetes.Models.V1K8sIngressClass  
 
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/2de2baac-c925-4cd4-ad8c-c3651b873ea2)  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
-* \<List here if any>  
-* <\Otherwise delete this entire section>  
+* metadata.name
+* metadata.namespace  
 
 # Notes
-K8sShell includes the following alias for **Get-Template**:
-* \<alias?>    
-
-\<Any additional notes...>
+K8sShell includes the following alias for **Get-IngressClass**:
+* ksgic    
 
 # Related  
-- [[?–?]]  
-- [[?–?]]  
+- [[Remove–IngressClass]]  
