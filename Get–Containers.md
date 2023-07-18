@@ -76,7 +76,7 @@ See the [[example output|Get–Containers#example]].
 
 # Parameters  
 **-Pods**  
-* The pod(s) for which to container info is to be returned.  
+* The pod(s) for which container info is to be returned.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
