@@ -67,6 +67,19 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 |Accept wildcard characters:  |False                               |    
 
 
+**-ContainerName**  
+* The name of the container to copy to.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
 **-Source**  
 * Full path of the source file or directory on the remote filesystem.  
 
