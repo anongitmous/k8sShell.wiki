@@ -26,14 +26,14 @@ See the [[example output|Get–Template#example]].
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. Copy the home directory from every pod**
-> #### Get-Pods | Invoke-CopyRemoteToLocal  
-> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the copy operation will fail for such a pod.
-> * Note 2  
+**1. Copy the '/home' directory from every pod**
+> #### Get-Pods | Invoke-CopyRemoteToLocal -Source '/home' -Destination 'C:/Temp' -CreateChildDirectory  
+> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the copy operation will fail for that pod.
+> * Supplying the `CreateChildDirectory` switch parameter creates child directories of `Destination` based upon pod names.  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgp | kscrl -s '/home' -d 'C:/Temp' -ccd`  
 
-**2. \<Description>**
+**2. Copy the '/home' directory from every container in every pod**
 > #### Get-Template \<any other parameters for this example>  
 > * Note 1
 > * Note 2  
@@ -90,10 +90,8 @@ See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--us
 
 # Notes
 K8sShell includes the following alias for **Get-Template**:
-* \<alias?>    
-
-\<Any additional notes...>
+* kscrl    
 
 # Related  
-- [[?–?]]  
-- [[?–?]]  
+- [[Get–Containers]]  
+- [[Get–Pods]]  
