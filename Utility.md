@@ -3,4 +3,6 @@
 [[Invoke–RemoteCommand]]  
 [[Save–Logs]]  
 [[Show–Logs]]  
+[[Start–KubectlExec]]  
+[[Start–KubeProxy]]  
 [[Start–PortForward]]  
