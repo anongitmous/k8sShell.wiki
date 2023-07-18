@@ -78,21 +78,21 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 |Accept wildcard characters:  |False                               |    
 
 
-**-Source**  
-* Full path of the source file or directory on the remote filesystem.  
+**-KubectlPath**  
+* The full path (if necessary) of the kubectl executable.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |s                                   |
+|Aliases:                     |                                    |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |    
 
 
-**-Destination**  
-* Full path of the local destination directory to which remote file(s) are to be copied.  
+**-Shell**  
+* The kubectl shell to use (e.g. 'sh' or 'bin/bash'.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -104,15 +104,14 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 |Accept wildcard characters:  |False                               |    
 
 
-**-CreateChildDirectory**  
-* Switch parameter that controls whether child directories will be created within Destination.  
-* If pods are the input object, then the child directories will be named according to the 'pod_name'.  
-* If containers are the input object, then the child directories will be named according to 'pod_name/container_name'.  
+**-NoExit**  
+* Switch parameter for troubleshooting.  
+* If kubectl fails to launch, include this flag to prevent the PowerShell hosting window from exiting so that any errors can be seen.  
 
 |                             |                |
 | --------------------------- | -------------- |
 |Type:                        |SwitchParameter |
-|Aliases:                     |ccd             |
+|Aliases:                     |                |
 |Position:                    |Named           |
 |Default value:               |False           |
 |Accept pipeline input:       |False           |
