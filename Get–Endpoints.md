@@ -2,8 +2,8 @@ Retrieve [[endpoint|https://kubernetes.io/docs/concepts/services-networking/serv
 # Syntax  
 
 > #### Get-Endpoints  
-> [-Pods Mtf.Kubernetes.Models.V1K8sPod[]]  
-> [-Services Mtf.Kubernetes.Models.V1K8sService[]]  
+> [-Pods <Mtf.Kubernetes.Models.V1K8sPod[]>]  
+> [-Services <Mtf.Kubernetes.Models.V1K8sService[]>]  
 > [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
 > [\<CommonParameters>]  
 
