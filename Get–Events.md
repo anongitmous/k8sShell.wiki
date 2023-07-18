@@ -31,12 +31,18 @@ See the [[example output|Get–Events#example]].
 > * Using aliasing, the above can be shortened to  
     `ksge`  
 
-**2. Get all of the cluster-specific events from the 'foo' namespace**
+**2. Get all pod events per the currently-defined session variables**
+> #### Get-Events -FieldSelector 'regarding.kind=Pod'  
+> * For the currently active cluster configuration, return all pod events in the default namespace for the cluster configuration.  
+> * Using aliasing, the above can be shortened to  
+    `ksge -fs 'regarding.kind=Pod'`  
+
+**3. Get all of the cluster-specific events from the 'foo' namespace**
 > #### Get-Nodes | Get-Events -Namespace 'foo'  
 > * Using aliasing, the above can be shortened to  
     `ksgn | ksge -ns 'foo'`  
 
-**3. Get all of the pod-specific events from the 'foo' namespace**  
+**4. Get all of the pod-specific events from the 'foo' namespace**  
 > #### Get-Pods -Namespace 'foo' | Get-Events  
 > * Using aliasing, the above can be shortened to  
     `ksgp -ns 'foo' | ksge`  
