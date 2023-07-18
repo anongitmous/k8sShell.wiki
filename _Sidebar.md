@@ -19,6 +19,8 @@
       - [[Ingress|Services and Networking#ingress]]  
       - [[Services|Services and Networking#services]]  
     - [[Storage]]  
+      - [[Persistent Volumes|Storage#persistent-volumes]]  
+      - [[Persistent Volume Claims|Storage#persistent-volume-claims]]  
     - [[Utility]]  
       - [[Copy to Remote|Invoke–CopyLocalToRemote]]  
       - [[Copy from Remote|Invoke–CopyRemoteToLocal]]  
