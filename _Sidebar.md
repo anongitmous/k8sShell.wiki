@@ -12,6 +12,7 @@
       - [[Events|Cluster Resources#events]]  
       - [[Nodes|Cluster Resources#nodes]]  
     - [[Config]]  
+      - [[Secrets|Config#secrets]]  
     - [[K8sShell Configuration]]  
     - [[Services and Networking]]  
       - [[Endpoints|Services and Networking#endpoints]]  
