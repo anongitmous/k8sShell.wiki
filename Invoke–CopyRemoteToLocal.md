@@ -34,11 +34,10 @@ See the [[example output|Get–Template#example]].
     `ksgp | kscrl -s '/home' -d 'C:/Temp' -ccd`  
 
 **2. Copy the '/home' directory from every container in every pod**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+> #### Get-Pods | Get-Containers | Invoke-CopyRemoteToLocal -Source '/home' -Destination 'C:/Temp' -CreateChildDirectory  
+> * Supplying the `CreateChildDirectory` switch parameter creates child directories of `Destination` based upon pod and container names.  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgp | ksgc | kscrl -s '/home' -d 'C:/Temp' -ccd`  
 
 **3. \<Description>**  
 > #### Get-Template \<any other parameters for this example>  
