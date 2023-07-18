@@ -3,4 +3,5 @@
 
 # Nodes  
 [[Get–Nodes]]  
+[[Get–NodeMetrics]]  
 [[Remove–Node]]  
