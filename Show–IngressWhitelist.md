@@ -10,7 +10,6 @@ By default, the Mtf.Kubernetes.V1K8sBetaIngress object returned by the [[Get–I
 
 This is essentially a utility cmdlet: what it achieves can be achieved via a PowerShell script that makes use of the output of [[Get–Ingress]].  
 
-See the [[example output|Show–IngressWhitelist#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
