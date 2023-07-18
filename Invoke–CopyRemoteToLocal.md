@@ -21,7 +21,6 @@ Copy files and directories from remote pods (containers) to a local destination.
 # Description
 For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, the remote file or directory indicated by `Source` will be copied to the local directory indicated by `Destination`.  
 
-See the [[example output|Get–Template#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
@@ -109,21 +108,10 @@ See the [[example output|Get–Template#example]].
 |Accept wildcard characters:  |False           |    
 
 
-# Outputs
-?  
-
-
-## Example
-\<screenshot or other>  
-
-# Supported Field Selectors
-📝 - As of 06/2023  
-* \<List here if any>  
-* <\Otherwise delete this entire section>  
-
 # Notes
-K8sShell includes the following alias for **Get-Template**:
-* kscrl    
+K8sShell includes the following alias for **Invoke-CopyRemoteToLocal**:
+* kscrl  
+
 
 # Related  
 - [[Get–Containers]]  
