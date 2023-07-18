@@ -2,7 +2,7 @@ A PowerShell module that is intended to simplify and potentially help in automat
 
 In particular, what is implemented within this module is primarily the 'R' and 'D' from CRUD: Read and Delete.  
 
-This is **not* a replacement for kubectl.  The cmdlets that have been implemented are those that I found myself wanting to automate and/or being used with a fair amount of regularity as I monitored and troubleshot various clusters.  
+This is _not_ a replacement for kubectl.  The cmdlets that have been implemented are those that I found myself wanting to automate and/or being used with a fair amount of regularity as I monitored and troubleshot various clusters.  
 
 The genesis of this was that I was managing a team of engineers and data scientists in a Kubernetes environment and wanted to be able run reports, submit bug reports, monitor performance, etc. Although I have written my fair share of DOS bat files over the years, I am far more comfortable with PowerShell than I am with DOS, and I consider the kubectl utility, while amazingly powerful, more akin to a DOS-like utility and I was faced with a choice: write a bunch of .bat files to help me to automate the use of kubectl, or use PowerShell where the mantra is 'objects not text,' and that is the path I originally took.  
 
