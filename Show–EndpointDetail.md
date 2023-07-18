@@ -2,7 +2,7 @@ Gives extra details about endpoints.
 # Syntax
 
 > #### Show-EndpointDetail  
-> -Endpoints Mtf.Kubernetes.Models.V1K8sEndpoint[]  
+> -Endpoints <Mtf.Kubernetes.Models.V1K8sEndpoint[]>  
 > [\<CommonParameters>]  
 
 # Description
