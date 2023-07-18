@@ -1,3 +1,6 @@
 [[Invoke–CopyLocalToRemote]]  
 [[Invoke–CopyRemoteToLocal]]  
 [[Invoke–RemoteCommand]]  
+[[Save–Logs]]  
+[[Show–Logs]]  
+[[Start–PortForward]]  
