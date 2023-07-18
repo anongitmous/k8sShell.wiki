@@ -39,8 +39,8 @@ See the [[example output|Show–IngressTls#example]].
 # Outputs
 Mtf.Kubernetes.Models.V1K8sBetaIngressTls  
 
-## Example
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/dd2a5eb9-edd6-4806-b4ba-4604d75a0169)  
+## Example  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/0cf85bd2-888a-4d40-a2c1-dde4da47ebed)  
 
 
 # Notes
