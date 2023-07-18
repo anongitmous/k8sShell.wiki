@@ -39,41 +39,74 @@ See the [[example output|Get–Template#example]].
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | kscrl -s '/home' -d 'C:/Temp' -ccd`  
 
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-> * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
 
 # Parameters  
-See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--use only if no parameters  
 
-**-\<Parameter1 Name>**  
-* Parameter1 description.  
+**-Containers**  
+* The container(s) to copy from.  
+
+|                             |                                       |
+| --------------------------- | ------------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sContainer[] |
+|Aliases:                     |                                       |
+|Position:                    |0                                      |
+|Default value:               |None                                   |
+|Accept pipeline input:       |True                                   |
+|Accept wildcard characters:  |False                                  |    
+
+
+**-Pods**  
+* The pod(s) to copy from.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |    
+|Type:                        |Mtf.Kubernetes.Models.V1K8sPod[]    |
+|Aliases:                     |                                    |
+|Position:                    |0                                   |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |    
 
 
-**-\<Parameter2 Name>**  
-* Parameter2 description.  
+**-Source**  
+* Full path of the source file or directory on the remote filesystem.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |?                                   |
-|Aliases:                     |?                                   |
-|Position:                    |?                                   |
-|Default value:               |?                                   |
-|Accept pipeline input:       |True/False                          |
-|Accept wildcard characters:  |True/False                          |  
+|Type:                        |String                              |
+|Aliases:                     |s                                   |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-Destination**  
+* Full path of the local destination directory to which remote file(s) are to be copied.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |d                                   |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-CreateChildDirectory**  
+* Switch parameter that controls whether child directories will be created within Destination.  
+* If pods are the input object, then the child directories will be named according to the 'pod_name'.  
+* If containers are the input object, then the child directories will be named according to the 'pod_name/container_name'.  
+
+|                             |                                                                                                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+|Type:                        |[[SwitchParameter|https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.switchparameter]] |
+|Aliases:                     |ccd                                                                                                           |
+|Position:                    |Named                                                                                                         |
+|Default value:               |False                                                                                                         |
+|Accept pipeline input:       |False                                                                                                         |
+|Accept wildcard characters:  |False                                                                                                         |    
 
 
 # Outputs
