@@ -16,11 +16,11 @@ For example, piping node objects into this cmdlet will mean that for each node, 
 
 In such a case, the object returned will not only have the event object, but also the node object, and the default output will show the relationship between the two.  
 
-The same applies to both pod objects.  
+The same applies to pod objects.  
 
 While the most typical use case will involve piping objects (nodes and pods) from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of these objects is saved with the object, it is quite possible to collect objects from a variety of clusters and pipe them all as a single collection into this cmdlet.
 
-See the [[example output|Get–Template#example]].  
+See the [[example output|Get–Events#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
@@ -31,19 +31,15 @@ See the [[example output|Get–Template#example]].
 > * Using aliasing, the above can be shortened to  
     `ksge`  
 
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Get all of the cluster-specific events from the 'foo' namespace**
+> #### Get-Nodes | Get-Events -Namespace 'foo'  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgn | ksge -ns 'foo'`  
 
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**3. Get all of the pod-specific events from the 'foo' namespace**  
+> #### Get-Pods -Namespace 'foo' | Get-Events  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgp -ns 'foo' | ksge`  
 
 
 # Parameters  
