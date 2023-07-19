@@ -134,8 +134,9 @@ The alternate values would only be in effect for that cmdlet's invocation.
     b. If not, then the value specified in `local-port` is used as-is, and the value is stored. 
   4. The remote port(s) to be used are set to the value(s) specified by `remote-ports`.  
 * The above is neither intended to be nor in reality fullproof. If one were to forward ports to hundreds of pods at a time, then there could be collisions.  
+  * For most use cases, the above algorithm is quite simple and reliable.  
   * The author has had a dozen or more ports forwarded to pods with no issues.  
-  * If it turns out that users are regularly forwarding ports to hundreds of pods, then the above algorithm can be changed.
+  * If it turns out that users are regularly forwarding ports to hundreds of pods where the increment of the local port for one pod label/key match runs into the starting local port for another pod's label/key match, then the above algorithm will need to be changed.  
 
 # Pipeline Particulars
 * Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result either of the active cluster configuration or what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
