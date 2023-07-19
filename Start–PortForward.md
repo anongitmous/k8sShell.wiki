@@ -7,12 +7,11 @@ Forward one or more local ports to a pod.
 > [-LocalPort \<Int32>]  
 > [-RemotePorts <Int32[]>]  
 > [-Timeout \<Int32>]  
-> [[[\<K8sShellCommonParameters>|Common Parameters#?]]]  
+> [[[\<K8sShellCommonParameters>|Common Parameters#non-namespaced-core-context]]]  
 > [\<CommonParameters>]  
 
 # Description  
 For each pod in `-Pods`, forward to the implicit port if using a cluster configuration, or, if necessary, prompt for the port info.  
-
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
@@ -20,27 +19,16 @@ For each pod in `-Pods`, forward to the implicit port if using a cluster configu
 **1. Forward to every pod returned by Get-Pods**
 > #### Get-Pods | Start-PortForward  
 > * As long as the active cluster config's `kube-port-forwarding` value is configured properly, then all ports should be seamlessly forwarded. 
-> * Note 2  
+>   * If this is not the case, then you will be prompted for every pod's port configuration.
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
+    `ksgp | ksspf`  
 
-**2. \<Description>**
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
+**2. Port forward to the pod named 'mysql'**
+> #### Get-Pods | Where-Object {$_.Name -eq 'mysql'} | Start-PortForward  
 > * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
-**3. \<Description>**  
-> #### Get-Template \<any other parameters for this example>  
-> * Note 1
-> * Note 2  
-> * Using aliasing, the above can be shortened to  
-    `? | ?`  
-
+    `ksgp | ? {$_.Name -eq 'mysql'} | ksspf`  
 
 # Parameters  
-
 
 **-Pods**  
 * The pod(s) resulting from a call to [[Get–Pods]] to port forward to.  
