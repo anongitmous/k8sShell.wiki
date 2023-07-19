@@ -40,7 +40,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 # Parameters  
 
 **-Containers**  
-* The container(s) to exec into.  
+* The container(s) resulting from a call to [[Get–Containers]] to exec into.  
 
 |                             |                                       |
 | --------------------------- | ------------------------------------- |
@@ -53,7 +53,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 
 **-Pods**  
-* The pod(s) to exec into.  
+* The pod(s) resulting from a call to [[Get–Pods]] to exec into.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -67,6 +67,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 **-ContainerName**  
 * The name of the container to exec into.  
+* Specify along with the `-Pods` parameter to specify which container to exec into when the pods have more than a single container.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
