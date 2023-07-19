@@ -123,11 +123,23 @@ The alternate values would only be in effect for that cmdlet's invocation.
    a. When a cluster config from a loaded configuration file is active, this is the output directory that will be used.  
    b. Hence, a cmdlet like [[Save–Logs]] can be run without providing the `-Directory` parameter.  
 
-
+# Port Forwarding Particulars  
+* The kube-port-forwarding name/value in the cluster configuration value offers the ability to match pods with local and remote port settings.
+* It depends upon the existence of pod label keys and values.  
+* Looking at the sample [[config.json|Configuration#example]] at the bottom of this page in the `kube-port-forwarding` section, we see e.g. a dictionary key of `redis`. This would be resolved as follows:  
+  1. A pod's labels would be examined as to whether there exists a label with a key that matches in a case-insensitive way the value for the key `label-key`. In this case, the value would be `app`.  
+  2. Check whether the value for the pod label `app` is a regex match for the dictionary key of `redis`. e.g. if the pod had a label named `app` with a value of `redis-0`, then there would be a match.  
+  3. Upon finding a match, a check is made as to whether a port forwarding has already occurred for a pod that regex matches e.g. `redis`.  
+    a. If so, then the value specified in `local-port` is incremented, and that value is used as the local port.  
+    b. If not, then the value specified in `local-port` is used as-is, and the value is stored. 
+  4. The remote port(s) to be used are set to the value(s) specified by `remote-ports`.  
+* The above is neither intended to be nor in reality fullproof. If one were to forward ports to hundreds of pods at a time, then there could be collisions.  
+  * The author has had a dozen or more ports forwarded to pods with no issues.  
+  * If it turns out that users are regularly forwarding ports to hundreds of pods, then the above algorithm can be changed.
 
 # Pipeline Particulars
-* Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result of what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
-* In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the object, take precedence over what is passed to the cmdlet taking the pipelined input.
+* Each time a cmdlet is invoked, an `InvocationConfig` is created which is particular to that cmdlet's invocation which is a result either of the active cluster configuration or what is passed to a cmdlet on the command line, such as a kube config file, kube context, or namespace.
+* In the case of cmdlets which accept pipelined objects, the kube config file, kube context, and where applicable, the namespace of the pipelined object, take precedence over what is passed to the cmdlet taking the pipelined input.  
     * Hence, if you pipe a node object into a pod object where the kube config files are different (e.g. `Get-Nodes -KubeConfig 'foo.cfg' | Get-Pods -KubeConfig 'bar.cfg'`), the kube config file specified for `Get-Nodes` would take priority in the invocation of `Get-Pods`.  
 
 # Example
