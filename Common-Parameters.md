@@ -25,6 +25,12 @@
 >[[[-ShowStructure|Common Parameters Detail#-showstructure]]]  
 >[[[-Filter \<String[]>|Common Parameters Detail#-filter]]]  
 
+# Namespaced Core Context
+>[[[-KubeConfig \<String>|Common Parameters Detail#-kubeconfig]]]  
+>[[[-Context \<String>|Common Parameters Detail#-context]]]  
+>[[[-Namespace \<String>|Common Parameters Detail#-namespace]]]  
+>[[[-ClusterConfigKey \<String>|Common Parameters Detail#-clusterconfigkey]]]  
+
 # Non-Namespaced Core Context
 >[[[-KubeConfig \<String>|Common Parameters Detail#-kubeconfig]]]  
 >[[[-Context \<String>|Common Parameters Detail#-context]]]  
