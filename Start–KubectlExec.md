@@ -23,7 +23,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
-⚠️ While the above note about the examples does address this, it cannot be stressed enough that if the below examples are run without making use of any server-side filtering (via field and label selectors) or client-side filtering, depending upon the cluster size and active namespace, there could be many console windows opened.  
+⚠️ While the above note about the examples does address this, it cannot be stressed enough that if the below examples are run without making use of any server-side filtering (via field and label selectors) or client-side filtering (via e.g. use of PowerShell's Where-Object), depending upon the cluster size and active namespace, there could be many console windows opened.  
 
 **1. Exec into every pod**
 > #### Get-Pods | Start-KubectlExec  
