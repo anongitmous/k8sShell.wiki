@@ -15,6 +15,7 @@ For each pod in `-Pods`, forward to the implicit port if using a cluster configu
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
+ℹ️ See [[port forwarding particulars|configuration#port-forwarding-particulars]]  
 
 **1. Forward to every pod returned by Get-Pods**
 > #### Get-Pods | Start-PortForward  
@@ -72,11 +73,23 @@ For each pod in `-Pods`, forward to the implicit port if using a cluster configu
 |Accept wildcard characters:  |False                               |  
 
 
+**-RemotePorts**  
+* The remote port(s) to forward to.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32[]                             |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
+
+
 # Notes
 K8sShell includes the following alias for **Start-PortForward**:
 * ksspf    
 
-\<Any additional notes...>
 
 # Related  
 - [[Get–Pods]]  
