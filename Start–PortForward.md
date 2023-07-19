@@ -86,6 +86,19 @@ For each pod in `-Pods`, forward to the implicit port if using a cluster configu
 |Accept wildcard characters:  |False                               |  
 
 
+**-Timeout**  
+* Time in seconds after which port forwarding will stop. Leave unset or 0 for no time limit..  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32                               |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |0                                   |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
+
+
 # Notes
 K8sShell includes the following alias for **Start-PortForward**:
 * ksspf    
