@@ -141,7 +141,7 @@ The default behavior is to save the entirety of the logs. This can be modified v
   * 10m - 10 minutes  
   * 1h - 1 hour  
   * 1d - 1 day  
-* Only one of `Since` or `SinceTime` may be specified.  
+* Only one of `-Since` or `-SinceTime` may be specified.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -156,7 +156,7 @@ The default behavior is to save the entirety of the logs. This can be modified v
 **-SinceTime**  
 * Only return logs after a specific date (RFC3339).
 * Defaults to all logs.  
-* Only one of `SinceTime` or `Since` may be used.  
+* Only one of `-SinceTime` or `-Since` may be used.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -170,7 +170,7 @@ The default behavior is to save the entirety of the logs. This can be modified v
 
 **-TailLines**  
 * The number of lines from the end of the logs to show.  
-* If not specified, logs are shown from the creation of the container or `Since` or `SinceTime`.  
+* If not specified, logs are shown from the creation of the container or `-Since` or `-SinceTime`.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
