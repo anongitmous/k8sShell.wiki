@@ -61,7 +61,7 @@ If there is only a pod, then the pattern is:
 # Parameters  
 
 **-Containers**  
-* The container(s) resulting from a call to [[Get–Containers]] from which to save logs.  
+* The container(s) resulting from a call to [[Get–Containers]] from which to display logs.  
 
 |                             |                                       |
 | --------------------------- | ------------------------------------- |
@@ -74,7 +74,7 @@ If there is only a pod, then the pattern is:
 
 
 **-Pods**  
-* The pod(s) resulting from a call to [[Get–Pods]] from which to save logs.  
+* The pod(s) resulting from a call to [[Get–Pods]] from which to display logs.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -87,8 +87,8 @@ If there is only a pod, then the pattern is:
 
 
 **-ContainerName**  
-* The name of the container from which to save logs.  
-* Specify along with the `-Pods` parameter to specify which container from which to save logs when the pods have more than a single container.  
+* The name of the container from which to display logs.  
+* Specify along with the `-Pods` parameter to specify which container from which to display logs when the pods have more than a single container.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
