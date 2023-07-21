@@ -32,7 +32,7 @@ Save pod and container logs.
 
 
 # Description
-For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, save the logs. The logs that are output are named according to the following pattern (if only a pod is specified, then there would be no container name):  
+For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, save the logs. The log files that are output are named according to the following pattern (if only a pod is specified, then there would be no container name):  
 `YYYY-MM-DDTHH-mm-ss--PODNAME_CONTAINERNAME.log`  
 If there is only a pod, then the pattern is:  
 `YYYY-MM-DDTHH-mm-ss--PODNAME.log`
