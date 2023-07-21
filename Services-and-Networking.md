@@ -3,6 +3,7 @@
 - [[Remove–Endpoint]]  
 - [[Show–EndpointDetail]]  
 # Ingress  
+- [[Edit–IngressWhitelist]]  
 - [[Get–Ingress]]  
 - [[Get–IngressClass]]  
 - [[Remove–Ingress]]  
