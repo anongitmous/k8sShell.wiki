@@ -135,6 +135,12 @@ If there is only a pod, then the pattern is:
 * The relative time in seconds before the current time from which to show logs.  
 * If this value precedes the time a pod was started, only logs since the pod start will be returned.  
 * If this value is in the future, no logs will be returned.  
+* Input format:  
+  * Integer - e.g. 60. Will be interpreted as seconds.  
+  * s - e.g. 60s would be 60 seconds  
+  * m - e.g. 60m would be 60 minutes  
+  * h - e.g. 1h would be 1 hour  
+  * d - e.g. 1d would be 1 day  
 * Only one of `Since` or `SinceTime` may be specified.  
 
 |                             |                                    |
