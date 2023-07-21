@@ -133,8 +133,8 @@ The default behavior is to save the entirety of the logs. This can be modified v
 
 **-Since**  
 * The relative time in seconds before the current time from which to show logs.  
-* If this value precedes the time a pod was started, only logs since the pod start will be returned.  
-* If this value is in the future, no logs will be returned.  
+* If this value precedes the time a pod was started, the entire log will be returned.  
+* If this value is in the future, no log lines will be returned.  
 * Input format:  
   * 60 - 60 seconds. integers are interpreted as seconds.  
   * 60s - 60 seconds  
