@@ -10,7 +10,6 @@ Save pod and container logs.
 > [-TailLines \<Int32>]  
 > [-DoNotCreateDirectories]  
 > [-Follow]  
-> [-NoPrefix]  
 > [-Previous]  
 > [-SkipTlsVerify]  
 > [-Timestamps]  
@@ -26,7 +25,6 @@ Save pod and container logs.
 > [-TailLines \<Int32>]  
 > [-DoNotCreateDirectories]  
 > [-Follow]  
-> [-NoPrefix]  
 > [-Previous]  
 > [-SkipTlsVerify]  
 > [-Timestamps]  
@@ -198,20 +196,6 @@ If there is only a pod, then the pattern is:
 
 **-Follow**  
 * If specified, the logs will be saved to a file until stopped via Ctrl-C, the container exits, or the connection is dropped.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |SwitchParameter                     |
-|Aliases:                     |                                    |
-|Position:                    |Named                               |
-|Default value:               |False                               |
-|Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
-
-
-**-NoPrefix**  
-* By default, each log line displays the pod and/or container name.  
-* Specify this to remove the source pod and/or container name from each log line.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
