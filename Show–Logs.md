@@ -1,17 +1,15 @@
-Save pod and container logs.  
+Display pod and container logs.  
 # Syntax
 
 > #### Save-Logs  
 > [-Containers] <Mtf.Kubernetes.Models.V1K8sContainer[]>  
 > [-BytesLimit \<Int32>]  
-> [-Directory \<String>]  
 > [-Since \<String>]  
 > [-SinceTime \<DateTime>]  
 > [-TailLines \<Int32>]  
-> [-DoNotCreateDirectories]  
-> [-Follow]  
+> [-DoNotRetryDroppedConnections]  
 > [-NoPrefix]  
-> [-Previous]  
+> [-SelectString]  
 > [-SkipTlsVerify]  
 > [-Timestamps]  
 > [\<CommonParameters>]  
@@ -20,14 +18,12 @@ Save pod and container logs.
 > [-Pods] <Mtf.Kubernetes.Models.V1K8sPod[]>  
 > [-ContainerName \<String>]  
 > [-BytesLimit \<Int32>]  
-> [-Directory \<String>]  
 > [-Since \<String>]  
 > [-SinceTime \<DateTime>]  
 > [-TailLines \<Int32>]  
-> [-DoNotCreateDirectories]  
-> [-Follow]  
+> [-DoNotRetryDroppedConnections]  
 > [-NoPrefix]  
-> [-Previous]  
+> [-SelectString]  
 > [-SkipTlsVerify]  
 > [-Timestamps]  
 > [\<CommonParameters>]  
