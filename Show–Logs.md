@@ -30,7 +30,9 @@ Stream pod and container logs to the console.
 
 
 # Description
-For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, stream the logs to the console. If there are more than a single container's logs being streamed, then each log line emitted is prefixed with the pod name, and if necessary, the container name as well.  This can be disabled via the use of the `-NoPrefix` argument.  
+For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, stream the logs to the console.  
+
+If there are more than a single container's logs being streamed, then each log line emitted is prefixed with the pod name, and if necessary, the container name as well.  This can be disabled via the use of the `-NoPrefix` argument.  
 
 The default behavior is to stream the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.  
 
