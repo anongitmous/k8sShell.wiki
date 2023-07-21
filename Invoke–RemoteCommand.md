@@ -162,7 +162,9 @@ Runs the command specified by the `-Command` parameter on each pod or container 
 K8sShell includes the following alias for **Invoke-RemoteCommand**:
 * ksirc  
 
-Which commands can work without specifying the `-Shell` and/or `-ShellFlags` arguments is unknown to the author.  
+>Which commands can work without specifying the `-Shell` and/or `-ShellFlags` arguments is unknown to the author.  
+>Commands such as `printenv` work without specifying either the `-Shell` or `-ShellFlags` arguments.  
+>If a command doesn't work, then typically supplying one of `/bin/bash` or `/bin/sh` to `-Shell` along with `-ShellFlags -c` works.  
 
 # Related  
 - [[Get–Containers]]  
