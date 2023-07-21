@@ -3,7 +3,17 @@ Save pod and container logs.
 
 > #### Save-Logs  
 > [-Containers] <Mtf.Kubernetes.Models.V1K8sContainer[]>  
-> [-NoExit]  
+> [-BytesLimit \<Int32>]  
+> [-Directory \<String>]  
+> [-Since \<String>]  
+> [-SinceTime \<DateTime>]  
+> [-TailLines \<Int32>]  
+> [-DoNotCreateDirectories]  
+> [-Follow]  
+> [-NoPrefix]  
+> [-Previous]  
+> [-SkipTlsVerify]  
+> [-Timestamps]  
 > [\<CommonParameters>]  
 
 > #### Save-Logs  
@@ -24,23 +34,26 @@ Save pod and container logs.
 
 
 # Description
-For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, a console will be opened and the pod will be exec'd into with the console's title set to 'namespace/pod name', or if containers are being used, 'namespace/container name'.  
+For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, save the logs. The logs that are output are named according to the following pattern (if only a pod is specified, then there would be no container name):  
+`YYYY-MM-DDTHH-mm-ss--PODNAME_CONTAINERNAME.log`  
+If there is only a pod, then the pattern is:  
+`YYYY-MM-DDTHH-mm-ss--PODNAME.log`
 
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
-⚠️ While the above note about the examples does address this, it cannot be stressed enough that if the below examples are run without making use of any server-side filtering (via field and label selectors) or client-side filtering (via e.g. use of PowerShell's Where-Object), depending upon the cluster size and active namespace, there could be many console windows opened.  
 
-**1. Exec into every pod**
+
+**1. Download the logs from every pod**
 > #### Get-Pods | Save-Logs  
-> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the exec operation will fail for that pod.
+> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksske`  
+    `ksgp | kssl`  
 
-**2. Exec into every container in every pod, overriding the remote shell to invoke**
-> #### Get-Pods | Get-Containers | Save-Logs -Shell '/bin/sh'  
+**2. Download the logs from every container in every pod**  
+> #### Get-Pods | Get-Containers | Save-Logs  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksgc | ksske -Shell '/bin/sh'`  
+    `ksgp | ksgc | kssl`  
 
 
 # Parameters  
@@ -127,7 +140,7 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 
 # Notes
 K8sShell includes the following alias for **Save-Logs**:
-* ksske  
+* kssl  
 
 
 # Related  
