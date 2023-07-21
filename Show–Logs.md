@@ -4,12 +4,12 @@ Display pod and container logs.
 > #### Show-Logs  
 > [-Containers] <Mtf.Kubernetes.Models.V1K8sContainer[]>  
 > [-BytesLimit \<Int32>]  
+> [-SelectString \<String>]  
 > [-Since \<String>]  
 > [-SinceTime \<DateTime>]  
 > [-TailLines \<Int32>]  
 > [-DoNotRetryDroppedConnections]  
-> [-NoPrefix]  
-> [-SelectString]  
+> [-NoPrefix]
 > [-SkipTlsVerify]  
 > [-Timestamps]  
 > [\<CommonParameters>]  
@@ -18,19 +18,19 @@ Display pod and container logs.
 > [-Pods] <Mtf.Kubernetes.Models.V1K8sPod[]>  
 > [-ContainerName \<String>]  
 > [-BytesLimit \<Int32>]  
+> [-SelectString \<String>]  
 > [-Since \<String>]  
 > [-SinceTime \<DateTime>]  
 > [-TailLines \<Int32>]  
 > [-DoNotRetryDroppedConnections]  
-> [-NoPrefix]  
-> [-SelectString]  
+> [-NoPrefix]
 > [-SkipTlsVerify]  
 > [-Timestamps]  
 > [\<CommonParameters>]  
 
 
 # Description
-For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, display the logs. If there is more than a single container's logs being streamed, then each log line emitted is prefixed with the pod name, and if necessary, the container name as well.  This can be disabled via the use of the `-NoPrefix` argument.  
+For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, display the logs. If there are more than a single container's logs being streamed, then each log line emitted is prefixed with the pod name, and if necessary, the container name as well.  This can be disabled via the use of the `-NoPrefix` argument.  
 
 The default behavior is to display the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.  
 
@@ -39,22 +39,27 @@ The default behavior is to display the entirety of the logs. This can be modifie
 ℹ️ See [[A Note about the Examples]]  
 
 
-**1. Download the logs from every pod according to the currently active cluster configuration**
+**1. Stream the logs from every pod according to the currently active cluster configuration**
 > #### Get-Pods | Show-Logs  
-> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
+> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log streaming operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksdl`  
 
-**2. Download the logs from every container in every pod according to the currently active cluster configuration**  
+**2. Stream the logs from every container in every pod according to the currently active cluster configuration**  
 > #### Get-Pods | Get-Containers | Show-Logs  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | ksdl`  
 
-**3. Download the most recent five minutes of logs from every pod according to the currently active cluster configuration**
+**3. Stream the most recent five minutes of logs from every pod according to the currently active cluster configuration**
 > #### Get-Pods | Show-Logs -Since 5m
-> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
+> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log streaming operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksdl -Since 5m`  
+
+**4. Stream the logs from every container in every pod according to the currently active cluster configuration, only displaying matches for the `-SelectString` argument**
+> #### Get-Pods | Get-Containers | Show-Logs -SelectString 'to_match'
+> * Using aliasing, the above can be shortened to  
+    `ksgp | ksdl -SelectString 'to_match'`  
 
 
 # Parameters  
@@ -109,6 +114,19 @@ The default behavior is to display the entirety of the logs. This can be modifie
 |Aliases:                     |                                    |
 |Position:                    |Named                               |
 |Default value:               |No Limit                            |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-SelectString**  
+* A regular expression that will result in only matching log lines being displayed in the console.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |String                              |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |    
 
@@ -207,6 +225,7 @@ The default behavior is to display the entirety of the logs. This can be modifie
 # Notes
 K8sShell includes the following alias for **Show-Logs**:
 * ksdl  
+  * Because `kssl` is already used by [[Save–Logs]], the 'dl' here is for 'display logs'  
 
 
 # Related  
