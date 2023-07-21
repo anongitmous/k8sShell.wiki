@@ -15,7 +15,7 @@ For each pod in `-Pods`, forward to the implicit port if using a cluster configu
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
-ℹ️ See [[port forwarding particulars|configuration#port-forwarding-particulars]]  
+ℹ️ See [[Port Forwarding Particulars|configuration#port-forwarding-particulars]]  
 
 **1. Forward to every pod returned by Get-Pods**
 > #### Get-Pods | Start-PortForward  
