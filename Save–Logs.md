@@ -55,11 +55,17 @@ If there is only a pod, then the pattern is:
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | kssl`  
 
+**3. Download the most recent five minutes of logs from every pod**
+> #### Get-Pods | Save-Logs -Since 5m
+> * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
+> * Using aliasing, the above can be shortened to  
+    `ksgp | kssl -Since 5m`  
+
 
 # Parameters  
 
 **-Containers**  
-* The container(s) resulting from a call to [[Get–Containers]] to exec into.  
+* The container(s) resulting from a call to [[Get–Containers]] from which to save logs.  
 
 |                             |                                       |
 | --------------------------- | ------------------------------------- |
@@ -72,7 +78,7 @@ If there is only a pod, then the pattern is:
 
 
 **-Pods**  
-* The pod(s) resulting from a call to [[Get–Pods]] to exec into.  
+* The pod(s) resulting from a call to [[Get–Pods]] from which to save logs.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -85,8 +91,8 @@ If there is only a pod, then the pattern is:
 
 
 **-ContainerName**  
-* The name of the container to exec into.  
-* Specify along with the `-Pods` parameter to specify which container to exec into when the pods have more than a single container.  
+* The name of the container from which to save logs.  
+* Specify along with the `-Pods` parameter to specify which container from which to save logs when the pods have more than a single container.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -98,8 +104,22 @@ If there is only a pod, then the pattern is:
 |Accept wildcard characters:  |False                               |    
 
 
-**-KubectlPath**  
-* The full path (if necessary) of the kubectl executable.  
+**-BytesLimit**  
+* The maximum bytes of a log to return.  
+* Defaults to no limit.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32                               |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |No Limit                            |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-Directory**  
+* The output directory to use.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -111,31 +131,129 @@ If there is only a pod, then the pattern is:
 |Accept wildcard characters:  |False                               |    
 
 
-**-Shell**  
-* The kubectl shell to use (e.g. 'sh' or 'bin/bash'.  
+**-Since**  
+* The relative time in seconds before the current time from which to show logs.  
+* If this value precedes the time a pod was started, only logs since the pod start will be returned.  
+* If this value is in the future, no logs will be returned.  
+* Only one of `Since` or `SinceTime` may be specified.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
 |Type:                        |String                              |
-|Aliases:                     |d                                   |
+|Aliases:                     |                                    |
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |    
 
 
-**-NoExit**  
-* Switch parameter for troubleshooting.  
-* If kubectl fails to launch, include this flag to prevent the PowerShell hosting window from exiting so that any errors can be seen.  
+**-SinceTime**  
+* Only return logs after a specific date (RFC3339).
+* Defaults to all logs.  
+* Only one of `SinceTime` or `Since` may be used.  
 
-|                             |                |
-| --------------------------- | -------------- |
-|Type:                        |SwitchParameter |
-|Aliases:                     |                |
-|Position:                    |Named           |
-|Default value:               |False           |
-|Accept pipeline input:       |False           |
-|Accept wildcard characters:  |False           |    
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |DateTime                            |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-TailLines**  
+* The number of lines from the end of the logs to show.  
+* If not specified, logs are shown from the creation of the container or `Since` or `SinceTime`.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Int32                               |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |No Limit                            |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-DoNotCreateDirectories**  
+* By default, output directories are created.  
+* Specify this to have the save operation fail if the output directory does not exist.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-Follow**  
+* If specified, the logs will be saved to a file until stopped via Ctrl-C, the container exits, or the connection is dropped.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-NoPrefix**  
+* By default, each log line displays the pod and/or container name.  
+* Specify this to remove the source pod and/or container name from each log line.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-Previous**  
+* Print the logs for the previous instance of the container in a pod if it exists.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-SkipTlsVerify**  
+* Skip verifying the identity of the kubelet from which logs are requested.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
+
+
+**-Timestamps**  
+* Add timestamps to each line of log output.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |    
 
 
 # Notes
