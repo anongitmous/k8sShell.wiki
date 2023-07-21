@@ -30,10 +30,9 @@ Display pod and container logs.
 
 
 # Description
-For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, save the logs. The logs that are output are named according to the following pattern (if only a pod is specified, then there would be no container name):  
-`YYYY-MM-DDTHH-mm-ss--PODNAME_CONTAINERNAME.log`  
-If there is only a pod, then the pattern is:  
-`YYYY-MM-DDTHH-mm-ss--PODNAME.log`
+For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdlet, display the logs. If there is more than a single container's logs being streamed, then each log line emitted is prefixed with the pod name, and if necessary, the container name as well.  This can be disabled via the use of the `-NoPrefix` argument.  
+
+The default behavior is to display the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.  
 
 
 # Examples  
@@ -44,18 +43,18 @@ If there is only a pod, then the pattern is:
 > #### Get-Pods | Show-Logs  
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | kssl`  
+    `ksgp | ksdl`  
 
 **2. Download the logs from every container in every pod according to the currently active cluster configuration**  
 > #### Get-Pods | Get-Containers | Show-Logs  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | ksgc | kssl`  
+    `ksgp | ksgc | ksdl`  
 
 **3. Download the most recent five minutes of logs from every pod according to the currently active cluster configuration**
 > #### Get-Pods | Show-Logs -Since 5m
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
-    `ksgp | kssl -Since 5m`  
+    `ksgp | ksdl -Since 5m`  
 
 
 # Parameters  
@@ -114,30 +113,17 @@ If there is only a pod, then the pattern is:
 |Accept wildcard characters:  |False                               |    
 
 
-**-Directory**  
-* The output directory to use.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |String                              |
-|Aliases:                     |                                    |
-|Position:                    |Named                               |
-|Default value:               |None                                |
-|Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
-
-
 **-Since**  
-* The relative time in seconds before the current time from which to show logs.  
-* If this value precedes the time a pod was started, only logs since the pod start will be returned.  
-* If this value is in the future, no logs will be returned.  
+* The relative time in seconds before the current time from which to display logs.  
+* If this value precedes the time a pod was started, all log lines will be returned.  
+* If this value is in the future, no log lines will be returned.  
 * Input format:  
   * 60 - 60 seconds. integers are interpreted as seconds.  
   * 60s - 60 seconds  
   * 10m - 10 minutes  
   * 1h - 1 hour  
   * 1d - 1 day  
-* Only one of `Since` or `SinceTime` may be specified.  
+* Only one of `-Since` or `-SinceTime` may be specified.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -152,7 +138,7 @@ If there is only a pod, then the pattern is:
 **-SinceTime**  
 * Only return logs after a specific date (RFC3339).
 * Defaults to all logs.  
-* Only one of `SinceTime` or `Since` may be used.  
+* Only one of `-SinceTime` or `-Since` may be used.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -166,7 +152,7 @@ If there is only a pod, then the pattern is:
 
 **-TailLines**  
 * The number of lines from the end of the logs to show.  
-* If not specified, logs are shown from the creation of the container or `Since` or `SinceTime`.  
+* If not specified, logs are shown from the creation of the container or `-Since` or `-SinceTime`.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -178,49 +164,9 @@ If there is only a pod, then the pattern is:
 |Accept wildcard characters:  |False                               |    
 
 
-**-DoNotCreateDirectories**  
-* By default, output directories are created.  
-* Specify this to have the save operation fail if the output directory does not exist.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |SwitchParameter                     |
-|Aliases:                     |                                    |
-|Position:                    |Named                               |
-|Default value:               |False                               |
-|Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
-
-
-**-Follow**  
-* If specified, the logs will be saved to a file until stopped via Ctrl-C, the container exits, or the connection is dropped.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |SwitchParameter                     |
-|Aliases:                     |                                    |
-|Position:                    |Named                               |
-|Default value:               |False                               |
-|Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
-
-
 **-NoPrefix**  
 * By default, each log line displays the pod and/or container name.  
 * Specify this to remove the source pod and/or container name from each log line.  
-
-|                             |                                    |
-| --------------------------- | ---------------------------------- |
-|Type:                        |SwitchParameter                     |
-|Aliases:                     |                                    |
-|Position:                    |Named                               |
-|Default value:               |False                               |
-|Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
-
-
-**-Previous**  
-* Print the logs for the previous instance of the container in a pod if it exists.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
