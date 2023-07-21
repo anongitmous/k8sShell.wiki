@@ -1,7 +1,7 @@
 Display pod and container logs.  
 # Syntax
 
-> #### Save-Logs  
+> #### Show-Logs  
 > [-Containers] <Mtf.Kubernetes.Models.V1K8sContainer[]>  
 > [-BytesLimit \<Int32>]  
 > [-Since \<String>]  
@@ -14,7 +14,7 @@ Display pod and container logs.
 > [-Timestamps]  
 > [\<CommonParameters>]  
 
-> #### Save-Logs  
+> #### Show-Logs  
 > [-Pods] <Mtf.Kubernetes.Models.V1K8sPod[]>  
 > [-ContainerName \<String>]  
 > [-BytesLimit \<Int32>]  
@@ -41,18 +41,18 @@ If there is only a pod, then the pattern is:
 
 
 **1. Download the logs from every pod according to the currently active cluster configuration**
-> #### Get-Pods | Save-Logs  
+> #### Get-Pods | Show-Logs  
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
     `ksgp | kssl`  
 
 **2. Download the logs from every container in every pod according to the currently active cluster configuration**  
-> #### Get-Pods | Get-Containers | Save-Logs  
+> #### Get-Pods | Get-Containers | Show-Logs  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | kssl`  
 
 **3. Download the most recent five minutes of logs from every pod according to the currently active cluster configuration**
-> #### Get-Pods | Save-Logs -Since 5m
+> #### Get-Pods | Show-Logs -Since 5m
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
     `ksgp | kssl -Since 5m`  
@@ -259,8 +259,8 @@ If there is only a pod, then the pattern is:
 
 
 # Notes
-K8sShell includes the following alias for **Save-Logs**:
-* kssl  
+K8sShell includes the following alias for **Show-Logs**:
+* ksdl  
 
 
 # Related  
