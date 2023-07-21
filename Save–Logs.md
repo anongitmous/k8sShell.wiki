@@ -44,18 +44,18 @@ If there is only a pod, then the pattern is:
 ℹ️ See [[A Note about the Examples]]  
 
 
-**1. Download the logs from every pod**
+**1. Download the logs from every pod according to the currently active cluster configuration**
 > #### Get-Pods | Save-Logs  
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
     `ksgp | kssl`  
 
-**2. Download the logs from every container in every pod**  
+**2. Download the logs from every container in every pod according to the currently active cluster configuration**  
 > #### Get-Pods | Get-Containers | Save-Logs  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | kssl`  
 
-**3. Download the most recent five minutes of logs from every pod**
+**3. Download the most recent five minutes of logs from every pod according to the currently active cluster configuration**
 > #### Get-Pods | Save-Logs -Since 5m
 > * If the `ContainerName` argument is not supplied, then the source pods in this example must have a single container. If not, then the log saving operation will fail for that pod.  
 > * Using aliasing, the above can be shortened to  
