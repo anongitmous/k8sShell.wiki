@@ -54,7 +54,7 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Node>
 
 ## Example  
 (the [[DryRun|Remove-Parameters#-dryrun]] parameter was used here)  
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/5a9b46da-49c9-43e5-a68c-d11409bfe505)  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/4b140ae5-d3a8-4f59-9863-773782151c1b)  
 
 
 # Notes
