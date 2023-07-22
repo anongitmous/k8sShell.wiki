@@ -21,7 +21,7 @@ See the [[example output|Remove–Node#example]].
 > * Using aliasing, the above can be shortened to  
     `ksgn | ksrn`  
   
-**2. Delete the node named 'my_node'**
+**2. Delete the node named 'my_node' from the currently active cluster**
 > #### Get-Nodes | Where-Object {$_.Name -match 'my_node'} | Remove-Node
 > * To do a trial run, utilize the `-DryRun All` option:  
 >   `Get-Nodes | Where-Object {$_.Name -match 'my_node'} | Remove-Node -DryRun All`  
