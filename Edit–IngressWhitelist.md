@@ -42,10 +42,10 @@ The resultant ingress is written back to the pipeline.
 > * Using aliasing, the above can be shortened to  
     `ksgi | kseiwl -CidrsAdd 10.0.0.0/24 -CidrsRemove 192.168.1.1/24`  
 
-**4. Perform a 'what if' removal of the specified CIDR from every ingress that has a whitelist**  
-> #### Get-Ingress | Edit-IngressWhitelist -CidrsRemove 192.168.1.1/24 -WhatIf
+**4. Perform a 'what if' removal of the specified CIDR from every ingress that has a whitelist and examine the resultant whitelist**  
+> #### Get-Ingress | Edit-IngressWhitelist -CidrsRemove 192.168.1.1/24 -WhatIf | Show-IngressWhitelist
 > * Using aliasing, the above can be shortened to  
-    `ksgi | kseiwl -CidrsRemove 10.0.0.0/24 -WhatIf`  
+    `ksgi | kseiwl -CidrsRemove 10.0.0.0/24 -WhatIf | kssiw`  
 
 
 # Parameters  
