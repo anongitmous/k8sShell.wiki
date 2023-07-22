@@ -20,19 +20,21 @@ See the [[example output|Remove–Template#example]].
 > * The results from [[Get–\<template>]] are piped into Remove-\<template>  
 > * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all \<template> from all namespaces.  
 > * Using aliasing, the above can be shortened to  
-    `\<template>`  
+    `ks\<template> | ksr\<template>`  
+
 
 **2. Delete all \<template> from the 'foo' namespace**
 > #### Get-\<template> -Namespace 'foo' | Remove-\<template>  
 > * Using aliasing, the above can be shortened to  
-    `\<template>`  
-  
+    `ks\<template> -ns 'foo' | ksr\<template>`  
+
+
 **3. Delete the \<template> named 'my_\<template>' in the 'foo' namespace**
 > #### Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template>
 > * To do a trial run, utilize the `-DryRun All` option:  
 >   `Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template> -DryRun All`  
-> * Using aliasing, the above can be shortened to  
-    `\<template>`  
+> * Using aliasing, the previous can be shortened to  
+    `ks\<template> | ? {$_.Name -match 'my_\<template>'} | ksr\<template> -DryRun All`  
 
 
 # Parameters
