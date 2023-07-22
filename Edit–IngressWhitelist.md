@@ -42,7 +42,7 @@ The resultant ingress is written back to the pipeline.
 > * Using aliasing, the above can be shortened to  
     `ksgi | kseiwl -CidrsAdd 10.0.0.0/24 -CidrsRemove 192.168.1.1/24`  
 
-**2. Perform a 'what if' removal of the specified CIDR from every ingress that has a whitelist**  
+**4. Perform a 'what if' removal of the specified CIDR from every ingress that has a whitelist**  
 > #### Get-Ingress | Edit-IngressWhitelist -CidrsRemove 192.168.1.1/24 -WhatIf
 > * Using aliasing, the above can be shortened to  
     `ksgi | kseiwl -CidrsRemove 10.0.0.0/24 -WhatIf`  
@@ -104,9 +104,6 @@ The resultant ingress is written back to the pipeline.
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sBetaIngress  
-
-## Example
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/1c431c9e-4a1a-4479-b80e-3345617d53a2)  
 
 
 # Notes
