@@ -1,13 +1,28 @@
-Return ingress objects.  
-# Syntax
+Add and remove CIDRs to/from ingress whitelists.  
+# Syntax  
 
-> #### Get-Ingress  
-> [-Endpoints <Mtf.Kubernetes.Models.V1K8sEndpoint[]>]  
-> [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
+> #### Edit-IngressWhitelist  
+> [-Ingress] <Mtf.Kubernetes.Models.V1K8sBetaIngress[]>  
+> [-CidrsAdd <String[]>]  
+> [-CidrsRemove <String[]>]  
+> [-WhatIf]  
+> [[[\<K8sShellCoreParameters>|Common Parameters#namespaced-core-context]]]  
+> [[[\<K8sShellShowParameters>|Common Parameters#filter-and-show]]]  
 > [\<CommonParameters>]  
 
 # Description
-Retrieve the [[ingress|https://kubernetes.io/docs/concepts/services-networking/ingress/]] objects from the cluster for the current namespace.  
+For each ingress received from the output of [[Get–Ingress]], add or remove the CIDRs specified via the `-CidrsAdd` and `-CidrsRemove` arguments.  
+
+This cmdlet does not validate whether it has been given valid CIDRs. What it does do is the following:  
+* Check whether the IP portion of the supplied CIDR exists already.  
+  * If it does, determine whether the mask portion matches.  
+    * If it does, do nothing but put the ingress object that was given back into the pipeline (emitting a debug msg)  
+    * If it doesn't, remove the existing CIDR and patch the new one
+  * If it doesn't, patch the new CIDR  
+
+
+
+
 
 See the [[example output|Get–Ingress#example]].  
 
