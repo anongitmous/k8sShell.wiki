@@ -14,6 +14,7 @@ Add and remove CIDRs to/from ingress whitelists.
 For each ingress received from the output of [[Get–Ingress]], add or remove the CIDRs specified via the `-CidrsAdd` and `-CidrsRemove` arguments.  
 
 This cmdlet does not validate whether it has been given valid CIDRs. What it does do is the following:  
+* Validate that the mask portion is a number.  
 * Check whether the IP portion of the supplied CIDR exists already.  
   * If it does, determine whether the mask portion matches.  
     * If it does, do nothing but put the ingress object that was given back into the pipeline (emitting a debug msg)  
@@ -23,40 +24,28 @@ This cmdlet does not validate whether it has been given valid CIDRs. What it doe
 The resultant ingress is written back to the pipeline.  
 
 
-See the [[example output|Get–Ingress#example]].  
-
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. Return all ingress objects for the currently configured namespace**
-> #### Get-Ingress  
+**1. Add the specified CIDR to every ingress that has a whitelist**  
+> #### Get-Ingress | Edit-IngressWhitelist -CidrsAdd 10.0.0.0/24  
 > * Using aliasing, the above can be shortened to  
-    `ksgi`  
+    `ksgi | kseiwl -CidrsAdd 10.0.0.0/24`  
 
-**2. Get all ingress rules from the 'foo' namespace**
-> #### Get-Ingress -Namespace 'foo'  
+**2. Remove the specified CIDR from every ingress that has a whitelist**  
+> #### Get-Ingress | Edit-IngressWhitelist -CidrsRemove 192.168.1.1/24
 > * Using aliasing, the above can be shortened to  
-    `ksgi -ns 'foo'`  
+    `ksgi | kseiwl -CidrsRemove 10.0.0.0/24`  
 
-**3. Show the ingress rules for the currently configured namespace**  
-> #### Get-Ingress | Show-IngressRule  
+**3. Add and remove the specified CIDRs from every ingress that has a whitelist**  
+> #### Get-Ingress | Edit-IngressWhitelist -CidrsAdd 10.0.0.0/24 -CidrsRemove 192.168.1.1/24  
 > * Using aliasing, the above can be shortened to  
-    `ksgi | kssir`  
+    `ksgi | kseiwl -CidrsAdd 10.0.0.0/24 -CidrsRemove 192.168.1.1/24`  
 
-**4. Show the ingress tls for the currently configured namespace**  
-> #### Get-Ingress | Show-IngressTls  
+**2. Perform a 'what if' removal of the specified CIDR from every ingress that has a whitelist**  
+> #### Get-Ingress | Edit-IngressWhitelist -CidrsRemove 192.168.1.1/24 -WhatIf
 > * Using aliasing, the above can be shortened to  
-    `ksgi | kssit`  
-
-**5. Show the ingress whitelist for the currently configured namespace**  
-> #### Get-Ingress | Show-IngressWhitelist  
-> * Using aliasing, the above can be shortened to  
-    `ksgi | kssiw`  
-
-**6. Show the ingress for each of the input endpoint objects retrieved from the currently configured namespace**  
-> #### Get-Endpoints | Get-Ingress  
-> * Using aliasing, the above can be shortened to  
-    `ksgep | ksgi`  
+    `ksgi | kseiwl -CidrsRemove 10.0.0.0/24 -WhatIf`  
 
 
 # Parameters  
