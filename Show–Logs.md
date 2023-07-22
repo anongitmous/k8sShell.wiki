@@ -76,7 +76,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |0                                      |
 |Default value:               |None                                   |
 |Accept pipeline input:       |True                                   |
-|Accept wildcard characters:  |False                                  |    
+|Accept wildcard characters:  |False                                  |  
 
 
 **-Pods**  
@@ -89,7 +89,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |0                                   |
 |Default value:               |None                                |
 |Accept pipeline input:       |True                                |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-ContainerName**  
@@ -103,7 +103,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-BytesLimit**  
@@ -117,7 +117,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |No Limit                            |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-SelectString**  
@@ -130,7 +130,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-Since**  
@@ -152,7 +152,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-SinceTime**  
@@ -167,7 +167,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |None                                |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-TailLines**  
@@ -181,7 +181,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |No Limit                            |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-NoPrefix**  
@@ -195,7 +195,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |False                               |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-SkipTlsVerify**  
@@ -208,7 +208,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |False                               |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 **-Timestamps**  
@@ -221,7 +221,7 @@ The default behavior is to stream the entirety of the logs. This can be modified
 |Position:                    |Named                               |
 |Default value:               |False                               |
 |Accept pipeline input:       |False                               |
-|Accept wildcard characters:  |False                               |    
+|Accept wildcard characters:  |False                               |  
 
 
 # Notes
