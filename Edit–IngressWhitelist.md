@@ -20,8 +20,7 @@ This cmdlet does not validate whether it has been given valid CIDRs. What it doe
     * If it doesn't, remove the existing CIDR and patch the new one
   * If it doesn't, patch the new CIDR  
 
-
-
+The resultant ingress is written back to the pipeline.  
 
 
 See the [[example output|Get–Ingress#example]].  
@@ -62,17 +61,56 @@ See the [[example output|Get–Ingress#example]].
 
 # Parameters  
 
-**-Endpoints**  
-* Endpoint objects returned from [[Get–Endpoints]].  
+**-Ingress**  
+* Ingress objects returned from [[Get–Ingress]].  
 
-|                             |                                       |
-| --------------------------- | ------------------------------------- |
-|Type:                        |Mtf.Kubernetes.Models.V1K8sEndpoint[]  |
-|Aliases:                     |                                       |
-|Position:                    |0                                      |
-|Default value:               |None                                   |
-|Accept pipeline input:       |True                                   |
-|Accept wildcard characters:  |False                                  |    
+|                             |                                          |
+| --------------------------- | ---------------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sBetaIngress[]  |
+|Aliases:                     |                                          |
+|Position:                    |0                                         |
+|Default value:               |None                                      |
+|Accept pipeline input:       |True                                      |
+|Accept wildcard characters:  |False                                     |  
+
+
+**-CidrsAdd**  
+* The CIDRs to add to the whitelist.  
+
+|                             |                                          |
+| --------------------------- | ---------------------------------------- |
+|Type:                        |\<String>[]                               |
+|Aliases:                     |                                          |
+|Position:                    |Named                                     |
+|Default value:               |None                                      |
+|Accept pipeline input:       |False                                     |
+|Accept wildcard characters:  |False                                     |  
+
+
+**-CidrsRemove**  
+* The CIDRs to remove from the whitelist.  
+
+|                             |                                          |
+| --------------------------- | ---------------------------------------- |
+|Type:                        |\<String>[]                               |
+|Aliases:                     |                                          |
+|Position:                    |Named                                     |
+|Default value:               |None                                      |
+|Accept pipeline input:       |False                                     |
+|Accept wildcard characters:  |False                                     |  
+
+
+**-WhatIf**  
+* If set, will not change the whitelist setting for the ingress, but will return an object indicating what it would look like.  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |SwitchParameter                     |
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |False                               |
+|Accept pipeline input:       |False                               |
+|Accept wildcard characters:  |False                               |  
 
 
 # Outputs
@@ -81,17 +119,11 @@ Mtf.Kubernetes.Models.V1K8sBetaIngress
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/1c431c9e-4a1a-4479-b80e-3345617d53a2)  
 
-# Supported Field Selectors
-📝 - As of 06/2023  
-* metadata.name  
-* metadata.namespace  
 
 # Notes
-K8sShell includes the following alias for **Get-Ingress**:
-* ksgi    
+K8sShell includes the following alias for **Edit-IngressWhitelist**:
+* kseiwl  
 
 # Related  
-- [[Remove–Ingress]]  
-- [[Show–IngressRule]]  
-- [[Show–IngressTls]]  
+- [[Get–Ingress]]  
 - [[Show–IngressWhitelist]]  
