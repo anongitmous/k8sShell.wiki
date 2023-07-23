@@ -80,7 +80,7 @@ See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]  <--us
 K8sShell includes the following alias for **Get-Template**:
 * \<alias?>    
 
-\<Any additional notes...>
+\<template for any additional notes...>
 
 # Related  
 - [[?–?]]  
