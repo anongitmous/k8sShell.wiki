@@ -13,6 +13,11 @@ Forward one or more local ports to a pod.
 # Description  
 For each pod in `-Pods`, forward to the implicit port if using a cluster configuration, or, if necessary, prompt for the port info.  
 
+The invoking console is used to forward the ports irrespective of how many pods are piped in.  
+
+This means that if e.g. you want to forward ports to mysql, redis, and 'webapp', it could be accomplished via:  
+  `Get-Pods | ? {$_.Name -match 'mysql|redis|webap'} | Start-PortForward`  
+
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 ℹ️ See [[Port Forwarding Particulars|configuration#port-forwarding-particulars]]  
