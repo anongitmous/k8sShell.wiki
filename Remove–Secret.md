@@ -23,27 +23,27 @@ See the [[example output|Remove–Secret#example]].
     `ksgs | ksrs`  
 
 
-**2. Delete all \<template> from the 'foo' namespace**
-> #### Get-\<template> -Namespace 'foo' | Remove-\<template>  
+**2. Delete all secrets from the 'foo' namespace**
+> #### Get-Secrets -Namespace 'foo' | Remove-Secret  
 > * Using aliasing, the above can be shortened to  
-    `ks\<template> -ns 'foo' | ksr\<template>`  
+    `ksgs -ns 'foo' | ksrs`  
 
 
-**3. Delete the \<template> named 'my_\<template>' in the 'foo' namespace**
-> #### Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template>
+**3. Delete the secret named 'my_secret' in the 'foo' namespace**
+> #### Get-Secrets -Namespace 'foo' | Where-Object {$_.Name -match 'my_secret'} | Remove-Secret
 > * To do a trial run, utilize the `-DryRun All` option:  
->   `Get-\<template> -Namespace 'foo' | Where-Object {$_.Name -match 'my_\<template>'} | Remove-\<template> -DryRun All`  
+>   `Get-Secrets -Namespace 'foo' | Where-Object {$_.Name -match 'my_secret'} | Remove-Secret -DryRun All`  
 > * Using aliasing, the previous can be shortened to  
-    `ks\<template> | ? {$_.Name -match 'my_\<template>'} | ksr\<template> -DryRun All`  
+    `ksgs | ? {$_.Name -match 'my_secret'} | ksrs -DryRun All`  
 
 
 # Parameters
-**-\<template>**  
-* Specifies the \<template>(s) to delete.  
+**-Secrets**  
+* Specifies the secret(s) to delete.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
-|Type:                        |Mtf.Kubernetes.Models.\<template>[] |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sSecret[] |
 |Aliases:                     |                                    |
 |Position:                    |0                                   |
 |Default value:               |None                                |
@@ -54,21 +54,21 @@ See [[Remove Parameters]]
 See [[Common Parameters/Non-namespaced Core Context|Common Parameters#non-namespaced-core-context]]  
 
 # Inputs
-* Mtf.Kubernetes.Models.\<template>  
-  You can pipe \<template> object(s) to this cmdlet.  
+* Mtf.Kubernetes.Models.V1K8sSecret  
+  You can pipe secret object(s) to this cmdlet.  
 
 # Outputs
-Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.\<template>>
+Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Secret>  
 
 ## Example  
 (the [[DryRun|Remove-Parameters#-dryrun]] parameter was used here)  
-\<template image>  
+  
 
 # Notes
-K8sShell includes the following alias for **Remove-Template**:
-* \<template alias>  
+K8sShell includes the following alias for **Remove-Secret**:
+* ksrs 
 
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
-- [[Get–\<template>]]  
+- [[Get–Secrets]]  
