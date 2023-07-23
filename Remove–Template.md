@@ -2,7 +2,7 @@ Remove the Kubernetes \<template> resource(s).
 # Syntax
 
 > #### Remove-\<template>
-> -\<template> <Mtf.Kubernetes.Models.\<template>[]>  
+> [-\<template>] <Mtf.Kubernetes.Models.\<template>[]>  
 > [[[\<K8sShellRemoveParameters>|Remove Parameters]]]  
 > [[[\<K8sShellCommonCore>|Common Parameters#non-namespaced-core-context]]]  
 > [\<CommonParameters>]  
