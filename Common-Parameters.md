@@ -25,6 +25,17 @@
 >[[[-ShowStructure|Common Parameters Detail#-showstructure]]]  
 >[[[-Filter \<String[]>|Common Parameters Detail#-filter]]]  
 
+# Namespaced Non-Watch Non-Selectors
+>[[[-KubeConfig \<String>|Common Parameters Detail#-kubeconfig]]]  
+>[[[-Context \<String>|Common Parameters Detail#-context]]]  
+>[[[-Namespace \<String>|Common Parameters Detail#-namespace]]]  
+>[[[-ClusterConfigKey \<String>|Common Parameters Detail#-clusterconfigkey]]]  
+>[[[-ResultSize \<Int32>|Common Parameters Detail#-resultsize]]]  
+>[[[-AsJson|Common Parameters Detail#-asjson]]]  
+>[[[-NoNulls|Common Parameters Detail#-nonulls]]]  
+>[[[-ShowStructure|Common Parameters Detail#-showstructure]]]  
+>[[[-Filter \<String[]>|Common Parameters Detail#-filter]]]  
+
 # Non-Namespaced Non-Watch Non-Selectors
 >[[[-KubeConfig \<String>|Common Parameters Detail#-kubeconfig]]]  
 >[[[-Context \<String>|Common Parameters Detail#-context]]]  
