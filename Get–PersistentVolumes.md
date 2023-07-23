@@ -23,7 +23,7 @@ See the [[example output|Get–PersistentVolumes#example]].
 > * Using aliasing, the above can be shortened to  
     `ksgpv -fs 'metadata.name=my_volume'`  
 
-**3. List the persistent volume for the currently active cluster configuration that are in any of 'us-east-2a', 'us-east-2b', or 'us-east-2c'**  
+**3. List the persistent volume(s) for the currently active cluster configuration that are in any of 'us-east-2a', 'us-east-2b', or 'us-east-2c'**  
 > #### Get-PersistentVolumes -LabelSelector 'topology.kubernetes.io/zone in (us-east-2a, us-east-2b, us-east-2c)'  
 > * Using aliasing, the above can be shortened to  
     `ksgpv -ls 'topology.kubernetes.io/zone in (us-east-2a, us-east-2b, us-east-2c)'`  
