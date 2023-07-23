@@ -62,7 +62,8 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Secret>
 
 ## Example  
 (the [[DryRun|Remove-Parameters#-dryrun]] parameter was used here)  
-  
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/f45499d8-c98c-4333-88f5-c7e69d46eafc)  
+
 
 # Notes
 K8sShell includes the following alias for **Remove-Secret**:
