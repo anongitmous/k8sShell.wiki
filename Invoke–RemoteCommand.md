@@ -46,11 +46,17 @@ Runs the command specified by the `-Command` parameter on each pod or container 
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | ksirc -Command 'printenv' -Separator`  
 
-**2. Print the contents of the /home directory on every pod according to the active cluster configuration with a separator between each**
+**2. Print the contents of the /home directory on every container in every pod according to the active cluster configuration with a separator between each**
 > #### Get-Pods | Get-Containers | Invoke-RemoteCommand -Shell '/bin/sh' -ShellFlags '-c' -Command "ls -R /home" -Separator  
 > * If the target containers don't have the Bourne shell on them, then the command will fail  
 > * Using aliasing, the above can be shortened to  
     `ksgp | ksgc | ksirc -Command 'pwd' -Shell '/bin/sh' -ShellFlags '-c' -Command "ls -R /home" -Separator`  
+
+**3. Print the disk space usage on every container in every pod according to the active cluster configuration with a separator between each**
+> #### Get-Pods | Get-Containers | Invoke-RemoteCommand -Shell '/bin/sh' -ShellFlags '-c' -Command 'df -h' -Separator  
+> * If the target containers don't have the Bourne shell on them, then the command will fail  
+> * Using aliasing, the above can be shortened to  
+    `ksgp | ksgc | ksirc -Shell '/bin/sh' -ShellFlags '-c' -Command 'df -h' -Separator`  
 
 
 # Parameters  
