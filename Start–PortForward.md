@@ -65,8 +65,9 @@ This means that if e.g. you want to forward ports to mysql, redis, and 'webapp',
 **-LocalPort**  
 * The local port to connect to.  
 * Priority is given to this value, meaning if this is explicitly specified, then even if there's an active cluster config, the local port used will be this one.  
-  * This can cause a problem if more than a single pod is being piped in to this cmdlet.  
+  * This can cause a problem if more than a single pod is being piped into this cmdlet.  
   * The remedy is don't use this parameter if there's more than a single pod being piped in.  
+* If there are multiple matches within the `kube-port-forwarding` section of the cluster configuration file, then the first match will use the local port as defined, and then subsequent matches will increment that port by one for each match.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
