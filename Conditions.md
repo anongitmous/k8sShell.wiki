@@ -21,7 +21,7 @@ What this means is that all objects (and any objects derived from them) returned
 
 ## Display All Conditions for All Pods  
 
-> `Get-Pods | % {$_.GetAllConditions() | ft`  
+> `Get-Pods | % {$_.GetAllConditions()} | ft`  
 
 Will display output similar to the following (truncated)
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/a2d167d5-a99c-4445-8429-6f4f9d520c2d)  
