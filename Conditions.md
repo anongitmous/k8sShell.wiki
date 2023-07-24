@@ -1,6 +1,7 @@
 Many Kubernetes objects expose status objects, and of those, certain ones have conditions which can be queried. For example, pod objects have an array of [[PodConditions|https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions]]. Of the objects currently surfaced by K8sShell, the objects returned by the following have conditions associated with their status:
 * [[Get–Deployments]]
 * [[Get–Jobs]]
+* [[Get–Namespaces]]
 * [[Get–Nodes]]
 * [[Get–PersistentVolumeClaims]]
 * [[Get–Pods]]
