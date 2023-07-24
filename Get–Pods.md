@@ -160,6 +160,7 @@ K8sShell includes the following alias for **Get-Pods**:
 - [[Invoke–CopyLocalToRemote]]  
 - [[Invoke–CopyRemoteToLocal]]  
 - [[Invoke–RemoteCommand]]  
+- [[Remove–Pod]]  
 - [[Save–Logs]]  
 - [[Show–Logs]]  
 - [[Start–KubectlExec]]  
