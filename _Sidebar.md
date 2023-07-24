@@ -10,6 +10,7 @@
   - [[Cmdlets]]  
     - [[Cluster Resources]]  
       - [[Events|Cluster Resources#events]]  
+      - [[Namespaces|Cluster Resources#namespaces]]  
       - [[Nodes|Cluster Resources#nodes]]  
     - [[Config]]  
       - [[Secrets|Config#secrets]]  
