@@ -35,16 +35,17 @@ See [[Common Parameters/Namespaced All|Common Parameters#namespaced-all]]
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sJob  
+Mtf.Kubernetes.Models.V1K8sJobWatch  
 
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/c6fb2ad3-f945-49c3-ae6f-bfe1524dbf24)  
 
 # Supported Field Selectors
 📝 - As of 06/2023  
-* metadata.namespace
-* metadata.name
+* metadata.name  
+* metadata.namespace  
 * status.successful
-  
+
 
 # Notes
 K8sShell includes the following alias for **Get-Jobs**:
