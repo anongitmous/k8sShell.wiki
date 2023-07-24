@@ -15,7 +15,7 @@ See the [[example output|Show–ServiceSelectors#example]].
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. \<Description>**
+**1. Display the service selectors for every service in the cluster per the active cluster configuration**
 > #### Get-Svcs | Show-ServiceSelectors  
 > * Using aliasing, the above can be shortened to  
     `ksgsvc | kssss`  
