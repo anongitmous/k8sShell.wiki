@@ -32,6 +32,7 @@
       - [[Show Logs|Show–Logs]]
     - [[Workload]]  
       - [[Containers|Workload#containers]]
+      - [[Cron Jobs|Workload#cron-jobs]]
       - [[Deployments|Workload#deployments]]
       - [[Jobs|Workload#jobs]]  
       - [[Pods|Workload#pods]]  
