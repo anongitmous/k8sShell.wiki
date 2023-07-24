@@ -64,7 +64,6 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Namespace>
 K8sShell includes the following alias for **Remove-Namespace**:
 * ksrns  
 
-This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
 - [[Get–Namespaces]]  
