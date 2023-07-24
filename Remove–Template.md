@@ -15,7 +15,7 @@ See the [[example output|Remove–Template#example]].
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. Delete all \<template> from the currently-active namespace**
+**1. Delete all \<template> from the currently active namespace**
 > #### Get-\<template> | Remove-\<template>  
 > * The results from [[Get–\<template>]] are piped into Remove-\<template>  
 > * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all \<template> from all namespaces.  
