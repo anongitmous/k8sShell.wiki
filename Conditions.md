@@ -17,7 +17,7 @@ What this means is that all objects (and any objects derived from them) returned
 
 # Examples
  ℹ️   In all of the examples below, `GetAllConditions` is used. Any of `GetConditionsByAny`, `GetConditionsByMessage`, `GetConditionsByReason`, `GetConditionsByType`, `GetMostRecentCondition`, `GetMostRecentConditionByAny`, `GetMostRecentConditionByMessage`, `GetMostRecentConditionByReason`, `GetMostRecentConditionByType` may be substituted.  
- ℹ️   Analogously, [[Get–Deployments]], [[Get–Jobs]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]] in the below examples.  
+ ℹ️   Analogously, [[Get–Deployments]], [[Get–Jobs]], [[Get–Namespaces]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]] in the below examples.  
 
 ## Display All Conditions for All Pods  
 
