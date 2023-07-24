@@ -1,5 +1,8 @@
 # Containers  
 [[Get–Containers]]  
+# Cron Jobs  
+[[Get–CronJobs]]  
+[[Remove–CronJob]]  
 # Deployments  
 [[Get–Deployments]]  
 [[Remove–Deployment]]  
