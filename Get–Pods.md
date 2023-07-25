@@ -2,6 +2,7 @@ Get pod objects.
 # Syntax
 
 > #### Get-Pods  
+> [-CronJobs <Mtf.Kubernetes.Models.V1K8sCronJob[]>]  
 > [-Jobs <Mtf.Kubernetes.Models.V1K8sJob[]>]  
 > [-Nodes <Mtf.Kubernetes.Models.V1K8sNode[]>]  
 > [-Services <Mtf.Kubernetes.Models.V1K8sService[]>]  
@@ -11,15 +12,15 @@ Get pod objects.
 # Description
 This retrieves [[pod|https://kubernetes.io/docs/concepts/workloads/pods/]] objects from the cluster.  
 
-It accepts [[job|https://kubernetes.io/docs/concepts/workloads/controllers/job/]], [[node|https://kubernetes.io/docs/concepts/architecture/nodes/]], and [[service|https://kubernetes.io/docs/concepts/services-networking/service/]] objects as pipelined or command line input and the resulting object contains the input object incorporated into the pod object.  
+It accepts [[cron job|https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/]], [[job|https://kubernetes.io/docs/concepts/workloads/controllers/job/]], [[node|https://kubernetes.io/docs/concepts/architecture/nodes/]], and [[service|https://kubernetes.io/docs/concepts/services-networking/service/]] objects as pipelined or command line input and the resulting object contains the input object incorporated into the pod object.  
 
 For example, piping node objects into this cmdlet will mean that for each node, the corresponding pods on that node will be returned.  
 
 In such a case, the object returned will not only have the pod object, but also the node object, and the default output will show the relationship between the two.  
 
-The same applies to both job and service objects.  
+The same applies additionally to cron job, job, and service objects.  
 
-While the most typical use case will involve piping objects (jobs, nodes, services) from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of these objects is saved with the object, it is quite possible to collect objects from a variety of clusters and pipe them all as a single collection into this cmdlet.  
+While the most typical use case will involve piping objects (cron jobs, jobs, nodes, services) from a single cluster into this cmdlet, because the invocation configuration that was active during retrieval of these objects is saved with the object, it is quite possible to collect objects from a variety of clusters and pipe them all as a single collection into this cmdlet.  
 
 See the [[example output|Get–Pods#example]].  
 
@@ -84,6 +85,19 @@ See the [[example output|Get–Pods#example]].
 
 
 # Parameters  
+
+**-CronJobs**  
+* The output from a call to [[Get–CronJobs]].  
+
+|                             |                                    |
+| --------------------------- | ---------------------------------- |
+|Type:                        |Mtf.Kubernetes.Models.V1K8sCronJob[]|
+|Aliases:                     |                                    |
+|Position:                    |Named                               |
+|Default value:               |None                                |
+|Accept pipeline input:       |True                                |
+|Accept wildcard characters:  |False                               |  
+
 **-Jobs**  
 * The output from a call to [[Get–Jobs]].  
 
@@ -124,6 +138,8 @@ See the [[example output|Get–Pods#example]].
 # Outputs  
 Mtf.Kubernetes.Models.V1K8sPod  
 Mtf.Kubernetes.Models.V1K8sPodWatch  
+Mtf.Kubernetes.Models.V1K8sPodWithCronJob  
+Mtf.Kubernetes.Models.V1K8sPodWithCronJobWatch  
 Mtf.Kubernetes.Models.V1K8sPodWithJob  
 Mtf.Kubernetes.Models.V1K8sPodWithJobWatch  
 Mtf.Kubernetes.Models.V1K8sPodWithNode  
@@ -154,6 +170,7 @@ K8sShell includes the following alias for **Get-Pods**:
 
 # Related  
 - [[Get–Containers]]  
+- [[Get–CronJobs]]  
 - [[Get–Jobs]]  
 - [[Get–Nodes]]  
 - [[Get–Svcs]]  
