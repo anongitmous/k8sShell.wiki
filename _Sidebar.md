@@ -8,6 +8,8 @@
   - [[Conditions]]  
   - [[Configuration]]  
   - [[Cmdlets]]  
+    - [[Authentication Resources]]  
+      - [[Service Accounts|Authentication Resources#service-accounts]]  
     - [[Cluster Resources]]  
       - [[Events|Cluster Resources#events]]  
       - [[Namespaces|Cluster Resources#namespaces]]  
