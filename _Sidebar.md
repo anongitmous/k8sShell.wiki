@@ -23,6 +23,7 @@
     - [[Cluster Storage]]  
       - [[Persistent Volumes|Cluster Storage#persistent-volumes]]  
       - [[Persistent Volume Claims|Cluster Storage#persistent-volume-claims]]  
+    - [[K8sShell Configuration]]  
     - [[Utility]]  
       - [[Copy to Remote|Invoke–CopyLocalToRemote]]  
       - [[Copy from Remote|Invoke–CopyRemoteToLocal]]  
