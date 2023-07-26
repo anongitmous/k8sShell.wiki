@@ -10,6 +10,10 @@ Load cluster configuration settings into the current PowerShell session.
 # Description
 Load cluster configuration settings into the current PowerShell session, optionally loading a new persisted configuration file as well.  
 
+When a new ClusterKey is specified, the console title is updated with the key value.  
+
+In this way, it's easy to see which console is configured for a given cluster.  
+
 See the [[example output|Set–ClusterConfig#example]].  
 
 # Examples  
