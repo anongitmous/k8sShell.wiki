@@ -6,7 +6,7 @@ Set the cluster-agnostic output directory.
 > [\<CommonParameters>]  
 
 # Description
-Set the cluster-agnostic output directory (displays as 'GlobalOutputDirectory' in the output if `-PassThru` is specified).  
+Set the cluster-agnostic (i.e. global) output directory (displays as 'GlobalOutputDirectory' in the output if `-PassThru` is specified).  
 
 For each cluster configuration, there is an option to specify an output directory to be used for that cluster alone.
 
