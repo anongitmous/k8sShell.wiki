@@ -41,7 +41,7 @@ See the [[example output|Set–KubectlPath#example]].
 |Type:                        |\<String>                           |
 |Aliases:                     |                                    |
 |Position:                    |0                                   |
-|Default value:               |?                                   |
+|Default value:               |None                                |
 |Accept pipeline input:       |False                               |
 |Accept wildcard characters:  |False                               |    
 
