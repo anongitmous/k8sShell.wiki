@@ -3,18 +3,18 @@
 
 # Overview
 * Each time a cmdlet is invoked, an attempt is made to resolve the kube config file, the kube context, and for those cmdlets that are namespaced, the namespace. These values can be configured in a variety of ways, which are hierarchical.
-* The most flexible way is via the persisted configuration path which involves a json file named whatever you choose that is passed to the `Set-ClusterConfig` cmdlet, e.g.:  
+* The most flexible way is via the persisted configuration path which involves a json file named whatever you choose that is passed to the [[Set–ClusterConfig]] cmdlet, e.g.:  
 `Set-ClusterConfig config_file_key -PersistedConfig .\config.json`  
 * In the previous, the value of `config_file_key` will be used as an index into the cluster-configs element within `config.json` and will result in the values of various runtime settings such as the kubernetes configuration file to use, the context, default namespace, etc. being loaded into memory.
-* Once a cluster config for a specific cluster has been loaded, then the kube config, kube context, and namespace arguments will not need to be supplied to any cmdlets invoked subsequent to the call to `Set-ClusterConfig`.
+* Once a cluster config for a specific cluster has been loaded, then the kube config, kube context, and namespace arguments will not need to be supplied to any cmdlets invoked subsequent to the call to [[Set–ClusterConfig]].
 * Any of the kube config, kube context, and namespace values can be overridden on an individual cmdlet basis via `-KubeConfig` (alias `kc`), `-Context` (alias `ctx`), and `-Namespace` (alias `ns`), respectively. e.g.
-    * If `Set-ClusterConfig` had been called specifying a key of 'Ex1' and the config file had valid values for kube config, kube context, and namespace, then a call to [[Get–Pods]] could be made without the need to supply any of those values explicitly.  
+    * If [[Set–ClusterConfig]] had been called specifying a key of 'Ex1' and the config file had valid values for kube config, kube context, and namespace, then a call to [[Get–Pods]] could be made without the need to supply any of those values explicitly.  
     * However, any of those values could be overridden for a given invocation of that cmdlet:  
 `Get-Pods -KubeConfig 'altCfg' -Context 'altCtx' -Namespace 'altNs'`.  
 The alternate values would only be in effect for that cmdlet's invocation.
 * Additionally, an entirely different cluster configuration can be loaded for a particular cmdlet's invocation via the `-ClusterConfigKey` (alias `cck`) parameter. e.g.  
-    * If `Set-ClusterConfig` had been called to load the kube config, kube context, and namespace values for cluster 'Ex1', then a call to [[Get–Pods]] could be made without the need to supply any of those values.  
-    * However, all of those values could be overridden (along with other cluster-specific runtime settings) by calling [[Get–Pods]] with the `-ClusterConfigKey` parameter and a valid key into the cluster configuration dictionary loaded into memory via `Set-ClusterConfig`:  
+    * If [[Set–ClusterConfig]] had been called to load the kube config, kube context, and namespace values for cluster 'Ex1', then a call to [[Get–Pods]] could be made without the need to supply any of those values.  
+    * However, all of those values could be overridden (along with other cluster-specific runtime settings) by calling [[Get–Pods]] with the `-ClusterConfigKey` parameter and a valid key into the cluster configuration dictionary loaded into memory via [[Set–ClusterConfig]]:  
 `Get-Pods -ClusterConfigKey 'Ex2'`.  
 The alternate values would only be in effect for that cmdlet's invocation.
 
