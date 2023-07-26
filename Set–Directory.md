@@ -10,7 +10,7 @@ Set the cluster-agnostic output directory (displays as 'GlobalOutputDirectory' i
 
 For each cluster configuration, there is an option to specify an output directory to be used for that cluster alone.
 
-If one is not specified, then the value specified by the `-Directory` argument will be used.  
+If a cluster config does not define an output directory, then the value specified by the `-Directory` argument to this cmdlet will be used.  
 
 
 See the [[example output|Set–Directory#example]].  
@@ -70,3 +70,4 @@ K8sShell includes the following alias for **Set-Directory**:
 - [[Set–ClusterConfig]]  
 - [[Set–KubectlPath]]  
 - [[Set–KubectlShell]]  
+- [[Save–Logs]]  
