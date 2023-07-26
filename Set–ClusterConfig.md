@@ -85,7 +85,7 @@ K8sShell includes the following alias for **Set-ClusterConfig**:
 
 
 # Related  
-- [[Get–ClusterConfig]]  
+- [[Get–RuntimeConfig]]  
 - [[Set–Directory]]  
 - [[Set–KubectlPath]]  
 - [[Set–KubectlShell]]  
