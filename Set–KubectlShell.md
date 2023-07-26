@@ -6,7 +6,11 @@ Set or change the value of the default shell to use.
 > [\<CommonParameters>]  
 
 # Description
-Set or change the value of the default shell to use.  
+Set the cluster-agnostic (i.e. global) shell to use (displays as 'KubectlShell' in the output if `-PassThru` is specified).  
+
+For each cluster configuration, there is an option to specify the shell to be used for that cluster alone.  
+
+If a cluster config does not define a shell, then the value specified by the `-KubectlShell` argument to this cmdlet will be used.  
 
 There are two cmdlets that can make use of this value:  
 * [[Start–KubectlExec]]  
@@ -28,7 +32,7 @@ See the [[example output|Set–KubectlShell#example]].
 # Parameters  
 
 **-KubectlShell**  
-* The shell which e.g. [[Start–KubectlExec]] will use by default.  
+* The shell which e.g. [[Start–KubectlExec]] will use if one is not defined for the active cluster config and is not specified explicitly to the cmdlet.  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
