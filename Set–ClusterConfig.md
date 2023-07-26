@@ -46,7 +46,7 @@ See the [[example output|Set–ClusterConfig#example]].
 
 **-PersistedConfig**  
 * The file that contains per-cluster configurations and other runtime values.  
-* The values will be loaded into memory and utilized by the K8sShell API to control runtime functionality such as the current kube config, kube context, default namespace, [[port-forwarding|Configuration#port-forwarding-particulars]] mappings, [[cmdlet directives|Cmdlet Directives]], etc.
+* The values will be loaded into memory and utilized by the K8sShell API to control runtime functionality such as the current [[kube config|configuration#how-the-kube-config-file-is-resolved]], [[kube context|configuration#how-the-kube-context-is-resolved]], default [[namespace|configuration#how-the-namespace-is-resolved]], [[port-forwarding|Configuration#port-forwarding-particulars]] mappings, [[cmdlet directives|Cmdlet Directives]], etc.
 * See the example [[config.json|Configuration#example]].  
 
 |                             |                                    |
