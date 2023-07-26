@@ -8,6 +8,8 @@ Set or change the value of the default shell to use.
 # Description
 Set the cluster-agnostic (i.e. global) shell to use (displays as 'KubectlShell' in the output if `-PassThru` is specified).  
 
+This will override any value already extant in the current session.  
+
 Each cluster configuration supports having independent default shells to use. e.g. cluster1 could have its default shell be `'/bin/sh'` while cluster2 could have its default shell be `'/bin/bash'`.  
 
 If it is neither the case that a given cluster config defines a default shell nor that an explicit shell is passed to a cmdlet that accepts a shell argument, then the value specified by the `-KubectlShell` argument to this cmdlet will be used.  
