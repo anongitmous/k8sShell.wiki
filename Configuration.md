@@ -15,7 +15,7 @@ Displays various k8sShell properties currently active in the PowerShell session,
 * See the example [[config.json|Configuration#example]] at the bottom of this page.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
-## [\<CommonParameters>]
+### [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-ClusterConfig**:
 * ksscc  
@@ -32,7 +32,7 @@ In this way, it's easy to see which console is configured for a given cluster.
 * Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `C:\cluster1` while cluster2 could have its output directory be `D:\Temp\cluster2`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
-## [\<CommonParameters>]
+### [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-Directory**:
 * kssd
@@ -45,7 +45,7 @@ K8sShell includes the following alias for **Set-Directory**:
 * Used by the [[Start–KubectlExec]] and [[Start–KubeProxy]] cmdlets.  
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
-## [\<CommonParameters>]
+### [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-KubectlPath**:
 * ksskpth
@@ -59,7 +59,7 @@ K8sShell includes the following alias for **Set-KubectlPath**:
 * Each cluster configuration supports having independent shells. e.g. cluster1 could have its shell be `bin/bash` while cluster2 could have its shell be `sh`.
 ### [-PassThru]
 * Will generate an output object that contains the updated runtime configuration.
-## [\<CommonParameters>]
+### [\<CommonParameters>]
 ## Notes
 K8sShell includes the following alias for **Set-KubectlShell**:
 * kssks
