@@ -7,6 +7,8 @@
   - [[Common Parameters Detail]]  
   - [[Conditions]]  
   - [[Configuration]]  
+  - [[Working with the Cmdlets]]  
+  - [[Working with Cmdlet Output]]  
   - [[Cmdlets]]  
     - [[Authentication Resources]]  
       - [[Service Accounts|Authentication Resources#service-accounts]]  
