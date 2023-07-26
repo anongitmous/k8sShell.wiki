@@ -8,6 +8,8 @@ Set or change the value for the path to the kubectl executable.
 # Description
 Set or change the value for the path to the kubectl executable.  
 
+This will override any value already extant in the current session.  
+
 The full exe name must be specified:  
 e.g. 'C:\Kube\kubectl.exe'  
 not 'C:\Kube\kubectl'  
