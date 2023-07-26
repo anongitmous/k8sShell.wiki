@@ -8,6 +8,8 @@ Set the cluster-agnostic output directory.
 # Description
 Set the cluster-agnostic (i.e. global) output directory (displays as 'GlobalOutputDirectory' in the output if `-PassThru` is specified).  
 
+This will override any value already extant in the current session.  
+
 Each cluster configuration supports having independent output directories. e.g. cluster1 could have its output directory be `'C:\cluster1'` while cluster2 could have its output directory be `'D:\Temp\cluster2'`.  
 
 If it is neither the case that a given cluster config defines an output directory nor that an explicit output directory is passed to a cmdlet that accepts an output directory argument, then the value specified by the `-Directory` argument to this cmdlet will be used.  
