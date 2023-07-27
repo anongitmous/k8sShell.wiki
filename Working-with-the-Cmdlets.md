@@ -1,23 +1,31 @@
 
 ![Cmdlets Colored](https://github.com/anongitmous/k8sShell/assets/25258587/c613a17e-6d69-4251-af8a-dfef783ca37d)  
 
-It will be helpful to open the above image in a new tab in order to follow along.
+The above graphic should serve as a rough road map as to the organization of the various cmdlets implemented in K8sShell. Open the image in a new window to see more detail.  
 
-Most of the K8sShell cmdlets share common functionality, parameters, behaviors, etc.  
+Boxes that are outlined in red are not cmdlets, but rather serve to provide common functionality to the cmdlets which follow them in the graphic. As one moves down through the graphic, the effect of these is cumulative in that boxes below add capabilities and functionality that does not exist in those above.  
 
-Referring to the above diagram, all of the boxes that are colored are cmdlets exported by the K8sShell module.  
+Cmdlets that are of the same color have certain core parameters in common. E.g. Comparing the output of `Get-Help Get-Pods -Detailed` with `Get-Help Get-Jobs -Detailed`, it is readily seen that they shared the following parameters:
+* -AsJson  
+* -ClusterConfigKey  
+* -Context  
+* -FieldSelector  
+* -Filter  
+* -KubeConfig  
+* -LabelSelector  
+* -Namespace  
+* -NoNulls  
+* -ResultSize  
+* -ShowStructure  
+* -TimeOut  
+* -Watch  
 
-Those boxes which are only outlined (in red), provide functionality to the cmdlets that are below them in the graphic. This is cumulative.  
+It is no coincidence that that set of parameters has been grouped together in the reference as [['Namespaced All'|Common-Parameters#namespaced-all]].  This is a pattern which will appear over and over again.  
 
-Hence, looking at the graphic, we see at the top a box entitled 'CmdletBase'. Whatever functionality that provides exists all the way down to the very bottom and furthermost right box entitled 'GetCronJobsCmdlet'.  
-* The [[Get–CronJobs]] cmdlet not only gets that functionality, but the functionality of every red-outlined box above it that can be traced back to the very top of the diagram, CmdletBase.  
+Similarly, comparing the outputs of `Get-Help Remove-Ingress -Detailed` and `Get-Help Remove-Job -Detailed`, one is led to [[remove parameters|remove-parameters]] and [[non-namespaced core parameters|Common-Parameters#non-namespaced-core-context]].  
 
-Depending upon what the underlying Kubernetes Client API exposes, some cmdlets have more functionality, and some have less.  
+While different cmdlets can certainly have different parameters, those which are of the same color in the above graphic will share a common set of parameters which can be depended upon as one moves amongst cmdlets within a group.  
 
-The easiest way to discover what functionality is available to a cmdlet it so simply call [[Get-Help|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help]] and pass it the name of the K8sShell cmdlet of interest along with the -Detailed switch, like so:
-`Get-Help Get-Pods -Detailed`  
-
-The output of that will appear thusly:
 
 
 
