@@ -26,6 +26,4 @@ Similarly, comparing the outputs of `Get-Help Remove-Ingress -Detailed` and `Get
 
 While different cmdlets can certainly have different parameters, those which are of the same color in the above graphic will share a common set of parameters which can be depended upon as one moves amongst cmdlets within a group.  
 
-
-
-
+Color schemes for which there is only a single cmdlet merely indicate that the cmdlet in question has no other cmdlets with which it shares functionality at the same level.  
