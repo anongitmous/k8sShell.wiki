@@ -7,6 +7,7 @@
   - [[Common Parameters Detail]]  
   - [[Conditions]]  
   - [[Configuration]]  
+  - [[Remove Parameters]]  
   - [[Working with the Cmdlets]]  
   - [[Working with Cmdlet Output]]  
   - [[Cmdlets]]  
