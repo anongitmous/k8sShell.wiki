@@ -5,8 +5,11 @@ The above graphic serves as a rough road map as to the organization of the vario
 
 Boxes that are outlined in red are not cmdlets, but rather serve to provide common functionality to the cmdlets which follow them in the graphic.  
 
+The below table maps the color groups to the common parameters which are available when executing any cmdlet within a given group.  
 
 ℹ️ 'N/A' in the below does not mean that there aren't any parameters in common for the cmdlet(s) in a group. What it means is that the cmdlet(s) don't make use of any of the global or cluster runtime configuration-based parameters as detailed [[here|common parameters detail]].  
+ℹ️ Color schemes for which there is only a single cmdlet merely indicate that the cmdlet in question has no other cmdlets with which it shares functionality at the same level.  
+
 
 |Cmdlet Group                                                                                           |Parameter Set                                                                                                                                                                                                                 |
 | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -20,9 +23,13 @@ Boxes that are outlined in red are not cmdlets, but rather serve to provide comm
 |![image](https://github.com/anongitmous/k8sShell/assets/25258587/4bac4857-d90b-4879-89a8-a19bea0bf543) | [Non-Namespaced Core Context](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters#non-namespaced-core-context), [Filter and Show](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters#filter-and-show) |
 |![image](https://github.com/anongitmous/k8sShell/assets/25258587/d80f2a24-6c18-48c6-8b49-7956283e448d) | [Non-Namespaced/Watch/Selectors](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters#namespaced-non-watch-non-selectors)                                                                                          |
 |![image](https://github.com/anongitmous/k8sShell/assets/25258587/c381ceff-5011-428d-886d-060b596bb082) | N/A                                                                                                                                                                                                                          |
-|![image](https://github.com/anongitmous/k8sShell/assets/25258587/9b203ba5-0045-43d5-bebb-2f25d59deafa) | N/A                                                                                                                                                                                                                          |
+|![image](https://github.com/anongitmous/k8sShell/assets/25258587/9b203ba5-0045-43d5-bebb-2f25d59deafa) | N/A                                                                                                                                                                                                                          |  
 
-Cmdlets that are of the same color have certain core parameters in common. E.g. Comparing the output of `Get-Help Get-Pods -Detailed` with `Get-Help Get-Jobs -Detailed`, it is readily seen that they share the following parameters:
+
+From the command line, the easiest way to see which common parameters (if any) are supported by a cmdlet, is to pass the cmdlet in question to the [[Get-Help|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help]] cmdlet.
+
+
+E.g. Looking at ![image](https://github.com/anongitmous/k8sShell/assets/25258587/41cd90a2-e9cf-4d7c-8bea-e9b14de459d2) and comparing the output of `Get-Help Get-Pods -Detailed` with `Get-Help Get-Jobs -Detailed`, it is readily seen that they share the following parameters:
 * -AsJson  
 * -ClusterConfigKey  
 * -Context  
@@ -37,13 +44,10 @@ Cmdlets that are of the same color have certain core parameters in common. E.g. 
 * -TimeOut  
 * -Watch  
 
-It is no coincidence that that set of parameters has been grouped together in the reference as [['Namespaced All'|Common-Parameters#namespaced-all]].  This is a pattern which will appear over and over again.  
+It is no coincidence that that set of parameters has been grouped together in the reference as [['Namespaced All'|Common-Parameters#namespaced-all]].  
 
-Similarly, comparing the outputs of `Get-Help Remove-Ingress -Detailed` and `Get-Help Remove-Job -Detailed`, one is led to [[remove parameters|remove-parameters]] and [[non-namespaced core parameters|Common-Parameters#non-namespaced-core-context]].  
 
-While different cmdlets can certainly have different parameters, those which are of the same color in the above graphic will share a common set of parameters which can be depended upon as one moves amongst cmdlets within a group.  
 
-Color schemes for which there is only a single cmdlet merely indicate that the cmdlet in question has no other cmdlets with which it shares functionality at the same level.  
 
 
 
