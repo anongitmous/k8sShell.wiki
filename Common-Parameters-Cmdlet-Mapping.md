@@ -29,7 +29,7 @@ The below table maps the color groups to the common parameters which are availab
 From the command line, the easiest way to see which common parameters (if any) are supported by a cmdlet, is to pass the cmdlet in question to the [[Get-Help|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/get-help]] cmdlet.
 
 
-E.g. Looking at ![image](https://github.com/anongitmous/k8sShell/assets/25258587/41cd90a2-e9cf-4d7c-8bea-e9b14de459d2) and comparing the output of `Get-Help Get-Pods -Detailed` with `Get-Help Get-Jobs -Detailed`, it is readily seen that they share the following parameters:
+E.g. Looking at the cmdlet color group ![image](https://github.com/anongitmous/k8sShell/assets/25258587/41cd90a2-e9cf-4d7c-8bea-e9b14de459d2) and comparing the output of `Get-Help Get-Pods -Detailed` with `Get-Help Get-Jobs -Detailed`, it is readily seen that they share the following parameters:
 * -AsJson  
 * -ClusterConfigKey  
 * -Context  
@@ -44,7 +44,7 @@ E.g. Looking at ![image](https://github.com/anongitmous/k8sShell/assets/25258587
 * -TimeOut  
 * -Watch  
 
-It is no coincidence that that set of parameters has been grouped together in the reference as [['Namespaced All'|Common-Parameters#namespaced-all]].  
+Per the table entry for the cmdlet color group ![image](https://github.com/anongitmous/k8sShell/assets/25258587/41cd90a2-e9cf-4d7c-8bea-e9b14de459d2) we find that the listed parameters comprise those found in [['Namespaced All'|Common-Parameters#namespaced-all]] as expected.  
 
 
 
