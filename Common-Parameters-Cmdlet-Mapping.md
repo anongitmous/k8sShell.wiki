@@ -3,9 +3,11 @@
 
 The above graphic serves as a rough road map as to the organization of the various cmdlets implemented in K8sShell. Open the image in a new window to see more detail.  
 
+Solid-colored boxes are cmdlets exported by K8sShell.  
+
 Boxes that are outlined in red are not cmdlets, but rather serve to provide common functionality to the cmdlets which follow them in the graphic.  
 
-The below table maps the color groups to the common parameters which are available when executing any cmdlet within a given group.  
+The below table maps the cmdlet color groups to the common parameters which are available when executing any cmdlet within a given group.  
 
 ℹ️ 'N/A' in the below does not mean that there aren't any parameters in common for the cmdlet(s) in a group. What it means is that the cmdlet(s) don't make use of any of the global or cluster runtime configuration-based parameters as detailed [[here|common parameters detail]].  
 ℹ️ Color schemes for which there is only a single cmdlet merely indicate that the cmdlet in question has no other cmdlets with which it shares functionality at the same level.  
