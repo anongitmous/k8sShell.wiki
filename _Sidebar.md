@@ -5,7 +5,7 @@
   - [[Cmdlet Directives]]  
   - [[Common Parameters]]  
   - [[Common Parameters Detail]]  
-  - [[Common Parameters Cmdlet Mapping]]  
+  - [[Common Parameters Mapping|Common Parameters Cmdlet Mapping]]  
   - [[Conditions]]  
   - [[Configuration]]  
   - [[Remove Parameters]]  
