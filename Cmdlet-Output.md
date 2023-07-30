@@ -8,7 +8,7 @@ Referring to the above graphic (if necessary, open it in a new tab or window to 
 The amount of common functionality available to the output objects for any given color group is dictated by its place in the above hierarchy: those outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic. Hence,  
 * The documentation for [[Get–Containers]] shows its most basic output to be of the type Mtf.Kubernetes.Models.V1K8sContainer. This object is in the yellow group.  
 * The documentation of [[Get–NodeMetrics]] shows that it outputs the type Mtf.Kubernetes.Models.V1K8sNodeMetricsPercentage. This object is also in the yellow group.  
-* We can therefore concluded that [[Get–Containers]] and [[Get–NodeMetrics]] have certain core functionality and further, that because the yellow group is the highest, it has less common functionality than do the other color groups in the graphic.  
+* We can therefore conclude that [[Get–Containers]] and [[Get–NodeMetrics]] have certain core functionality and further, that because the yellow group is the highest, it has less common functionality than do the other color groups in the graphic.  
 
 
 
