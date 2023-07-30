@@ -1,5 +1,4 @@
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/23069eba-e7bb-4e91-a183-2b91e34a4242)
-
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/12ff5290-b434-486c-902a-91b1d3d9a69c)
 
 All of the cmdlets exported by K8sShell which return objects and are not utility cmdlets (e.g. [[Show-ServiceSelectors|Show–ServiceSelectors]]) implement common functionality.
 
