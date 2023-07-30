@@ -44,6 +44,7 @@ See the [[example output|Get–NodeMetrics#example]].
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sNodeMetricsUse  
+Mtf.Kubernetes.Models.V1K8sNodeMetricsPercentage  
 
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/97d5f3c9-cb6b-4424-866c-128f8d323076)  
