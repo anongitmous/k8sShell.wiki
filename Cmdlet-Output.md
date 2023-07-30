@@ -17,12 +17,8 @@ In all of the following, the functionality of each is cumulative, i.e. the
 |![image](https://github.com/anongitmous/k8sShell/assets/25258587/5de65984-bd08-409f-9d3c-933fbcc9e95a) |                                                                                                                                                       |
 | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 |GetK8s()                                                                                               | Get the underlying Kubernetes API object. See [-ShowStructure](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-showstructure)  |
-|AsJson(bool noNulls = false)                                                                           | Display the object in JSON format. See [-AsJson](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-AsJson)                       |
-|                                                                                                       |                                                                                                                                                       |
-|                                                                                                       |                                                                                                                                                       |
-|                                                                                                       |                                                                                                                                                       |
-|                                                                                                       |                                                                                                                                                       |
-|                                                                                                       |                                                                                                                                                       |
+|AsJson(bool noNulls = false)                                                                           | Display the object in JSON format. See [-AsJson](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-AsJson)                       |  
+
 
 
 |![image](https://github.com/anongitmous/k8sShell/assets/25258587/0ca94f39-87e0-41ad-adb5-9ebb1cd529f6) |                                                                                                                                                       |
@@ -58,6 +54,32 @@ In all of the following, the functionality of each is cumulative, i.e. the
 |                                                                                                       |                                                                                                                                                       |
 |                                                                                                       |                                                                                                                                                       |
 |                                                                                                       |                                                                                                                                                       |
+
+
+
+|![image](https://github.com/anongitmous/k8sShell/assets/25258587/5bd8a57b-1ac6-48a7-ac6a-433196f8d256) |                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+|public S GetSpec()                                                                                     |                                                                                                                                                       |  
+
+
+
+|![image](https://github.com/anongitmous/k8sShell/assets/25258587/c8a6ee76-c2a8-4d2e-88af-460c8df3315b) |                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+|public IList<C> GetAllConditions()                                                                     |                                                                                                                                                       |
+|public List<C> GetConditionsByAny(string text)                                                         |                                                                                                                                                       |
+|public List<C> GetConditionsByMessage(string message)                                                  |                                                                                                                                                       |
+|public List<C> GetConditionsByReason(string reason)                                                    |                                                                                                                                                       |
+|public List<C> GetConditionsByType(string type)                                                        |                                                                                                                                                       |
+|public C GetMostRecentConditionByAny(string text)                                                      |                                                                                                                                                       |
+|public C GetMostRecentConditionByMessage(string message)                                               |                                                                                                                                                       |
+|public C GetMostRecentConditionByReason(string reason)                                                 |                                                                                                                                                       |
+|public C GetMostRecentConditionByType(string type)                                                     |                                                                                                                                                       |
+|protected C GetMostRecentCondition()                                                                   |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+
 
 
 
