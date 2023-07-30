@@ -11,13 +11,13 @@ In all of the following, the functionality of each is cumulative, i.e. the
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/077f02a8-2efe-416f-8353-9dbe843d7209) which means that it has the functionality of both.
 
 
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/c0f4d085-8103-4727-82b6-09f3968ad9a2)
 
 
-|                                                                                                       |                                                                                                                                                       |
+
+|![image](https://github.com/anongitmous/k8sShell/assets/25258587/5de65984-bd08-409f-9d3c-933fbcc9e95a) |                                                                                                                                                       |
 | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-|`GetK8s()`                                                                                             | Get the underlying Kubernetes API object. See [-ShowStructure](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-showstructure)  |
-|`AsJson(bool noNulls = false)`                                                                         | Display the object in JSON format. See [-AsJson](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-AsJson)                       |
+|GetK8s()                                                                                               | Get the underlying Kubernetes API object. See [-ShowStructure](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-showstructure)  |
+|AsJson(bool noNulls = false)                                                                           | Display the object in JSON format. See [-AsJson](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-AsJson)                       |
 |                                                                                                       |                                                                                                                                                       |
 |                                                                                                       |                                                                                                                                                       |
 |                                                                                                       |                                                                                                                                                       |
@@ -25,7 +25,41 @@ In all of the following, the functionality of each is cumulative, i.e. the
 |                                                                                                       |                                                                                                                                                       |
 
 
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/43322254-4df0-4cd2-809e-0074ec44a1aa)
+|![image](https://github.com/anongitmous/k8sShell/assets/25258587/0ca94f39-87e0-41ad-adb5-9ebb1cd529f6) |                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+|public IDictionary<string, string> Annotations                                                         |                                                                                                                                                       |
+|public IList<string> AnnotationKeyMatches(string key)                                                  |                                                                                                                                                       |
+|public bool AnnotationKeyExists(string key)                                                            |                                                                                                                                                       |
+|public bool AnnotationValueExists(string value)                                                        |                                                                                                                                                       |
+|public IDictionary<string, string> AnnotationKeyValueMatches(string key, string value)                 |                                                                                                                                                       |
+|public bool AnnotationKeyValueExists(string key, string value)                                         |                                                                                                                                                       |
+|public TimeSpan? ElapsedSinceCreated()                                                                 |                                                                                                                                                       |
+|public uint? ElapsedSecondsSinceCreated()                                                              |                                                                                                                                                       |
+|public uint? ElapsedMinutesSinceCreated()                                                              |                                                                                                                                                       |
+|public uint? ElapsedHoursSinceCreated()                                                                |                                                                                                                                                       |
+|public uint? ElapsedDaysSinceCreated()                                                                 |                                                                                                                                                       |
+|public DateTime? CreateTime()                                                                          |                                                                                                                                                       |
+|public DateTime? DeleteTime()                                                                          |                                                                                                                                                       |
+|public bool CreatedAfter(DateTime dt)                                                                  |                                                                                                                                                       |
+|public bool CreatedBefore(DateTime dt)                                                                 |                                                                                                                                                       |
+|public bool CreatedWithin(string s)                                                                    |                                                                                                                                                       |
+|public bool DeletedWithin(string s)                                                                    |                                                                                                                                                       |
+|public string GetName()                                                                                |                                                                                                                                                       |
+|public string GetNamespace()                                                                           |                                                                                                                                                       |
+|public IDictionary<string, string> Labels                                                              |                                                                                                                                                       |
+|public IList<string> LabelKeyMatches(string key)                                                       |                                                                                                                                                       |
+|public bool LabelKeyExists(string key)                                                                 |                                                                                                                                                       |
+|public bool LabelValueExists(string value)                                                             |                                                                                                                                                       |
+|public IDictionary<string, string> LabelKeyValueMatches(string key, string value)                      |                                                                                                                                                       |
+|public bool LabelKeyValueExists(string key, string value)                                              |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+|                                                                                                       |                                                                                                                                                       |
+
+
 
 
 
