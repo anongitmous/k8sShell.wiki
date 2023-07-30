@@ -1,12 +1,20 @@
-![Models Colored](https://github.com/anongitmous/k8sShell/assets/25258587/36a92cea-e17e-437c-ad77-80b3cc22938f)
+![image](https://github.com/anongitmous/k8sShell/assets/25258587/23069eba-e7bb-4e91-a183-2b91e34a4242)
 
-All of the cmdlets exported by K8sShell which return objects and are not pure utility cmdlets implement common functionality.
 
-The amount of common functionality available to any output object is dictated by its place in the above hierarchy (if necessary, open the above graphic in a new tab or window to see more detail): the outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic.  
+All of the cmdlets exported by K8sShell which return objects and are not utility cmdlets (e.g. [[Show-ServiceSelectors|Show–ServiceSelectors]]) implement common functionality.
+
+Referring to the above graphic (if necessary, open it in a new tab or window to see more detail), all cmdlets which are of the same color implement common functionality with all of the other cmdlets in the same color group.
+
+The amount of common functionality available to the output objects for any given color group is dictated by its place in the above hierarchy: those outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic. Hence,  
+* The documentation for [[Get–Containers]] shows its most basic output to be of the type Mtf.Kubernetes.Models.V1K8sContainer. This object is in the yellow group.  
+* The documentation of [[Get–NodeMetrics]] shows that it outputs the type Mtf.Kubernetes.Models.V1K8sNodeMetricsPercentage. This object is also in the yellow group.  
+* We can therefore concluded that [[Get–Containers]] and [[Get–NodeMetrics]] have certain core functionality and further, that because the yellow group is the highest, it has less common functionality than do the other color groups in the graphic.  
+
+
 
 An example of this common functionality is exemplified by [[conditions]].  
 
-The following table is illustrative not exhaustive, serving to highlight the larger groupings.
+The following table is illustrative not exhaustive, serving to highlight the larger groupings.  
 
 
 
@@ -40,4 +48,4 @@ The following table is illustrative not exhaustive, serving to highlight the lar
 
 ℹ️ In general, for any cmdlet, to display an output object's properties and methods, pipe the cmdlet's output into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
 
-
+  
