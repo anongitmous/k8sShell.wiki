@@ -89,6 +89,9 @@ See the [[example output|Get–Containers#example]].
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sContainer  
+Mtf.Kubernetes.Models.V1K8sContainerWithJob  
+Mtf.Kubernetes.Models.V1K8sContainerWithNode  
+Mtf.Kubernetes.Models.V1K8sContainerWithService  
 
 ## Example
 > Running the following:  
