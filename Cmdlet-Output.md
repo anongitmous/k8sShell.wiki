@@ -4,21 +4,23 @@ All of the cmdlets exported by K8sShell which return objects and are not utility
 
 Referring to the above graphic (if necessary, open it in a new tab or window to see more detail), all cmdlets which are of the same color implement common functionality with all of the other cmdlets in the same color group.
 
-The amount of common functionality available to the output objects for any given color group is dictated by its place in the above hierarchy: those outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic.  
+The level of common functionality available to the output objects for any given color group is dictated by its place in the above hierarchy: those outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic.  
 
-In all of the following, the functionality of each is cumulative, i.e. the 
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/959533b6-723d-4e05-b830-2c2407aae4df) follows the 
-![image](https://github.com/anongitmous/k8sShell/assets/25258587/077f02a8-2efe-416f-8353-9dbe843d7209) which means that it has the functionality of both.
+* In the following tables, those fields that have a type of Property are available on every object and those that have a type of Method are optional.  
+* While all of the output object color groups expose identical common functionality, that does not mean that each cmdlet's output does not have its own methods and properties which are not in common with other cmdlet outputs in the same color group.
+* Cmdlet outputs that do not belong to any color group do not necessarily share no common methods or properties with other cmdlet outputs, only that the common fields are not identical.
+* The graphic above and tables below are to serve as general guidelines to discovering which cmdlets share common functionality:
+* ℹ️ In general, to discover a cmdlet's output object properties and methods, pipe the cmdlet's output into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
 
 
+# ![image](https://github.com/anongitmous/k8sShell/assets/25258587/60bd8d9c-bc55-4e51-a0ee-9470d6ed572d) Group  
 |Field                        |Type   |Description                                                                                                                                            |
 | --------------------------- | ------| ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 |GetK8s()                     |Method | Get the underlying Kubernetes API object. See [-ShowStructure](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-showstructure)  |
 |AsJson(bool noNulls = false) |Method | Display the object in JSON format. See [-AsJson](https://github.com/anongitmous/k8sShell/wiki/Common-Parameters-Detail#-AsJson)                       |
 
 
-
-
+# ![image](https://github.com/anongitmous/k8sShell/assets/25258587/8946e701-c5d9-4dc6-a591-bc0a78f87d18) Group  
 |Field                                                                                           | Type    | Description                                                                                                                                                                   |
 | -----------------------------------------------------------------------------------------------| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |IDictionary<string, string> Annotations                                                         |Property | [See](https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/)                                                                                         |
@@ -47,14 +49,12 @@ In all of the following, the functionality of each is cumulative, i.e. the
 |IDictionary<string, string> LabelKeyValueMatches(string key, string value)                      |Method   | Get all label key/value pairs that match both the `key` and `value` regexes.                                                                                                  |
 |bool LabelKeyValueExists(string key, string value)                                              |Method   | Return `true` if any of the annotation key/value pairs match both the `key` and `value` regexes.                                                                              |
 
-
-
+# ![image](https://github.com/anongitmous/k8sShell/assets/25258587/f65fa649-b5f1-4c1d-8215-5f82fe89d49d) Group  
 |Field       |Type     |Description                                                                                                                                                                                                                                                                                                                                                    |
 | -----------| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 |S GetSpec() |Method   | `S` is a Kubernetes object's 'spec,' e.g. [PodSpec](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#PodSpec), [NodeSpec](https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/node-v1/#NodeSpec), [ServiceSpec](https://kubernetes.io/docs/reference/kubernetes-api/service-resources/service-v1/#ServiceSpec)|  
 
-
-
+# ![image](https://github.com/anongitmous/k8sShell/assets/25258587/c1e9a3da-b48f-42f0-9914-3106e45f18b1) Group  
 |Field                                             |Type     |Description  [See](https://github.com/anongitmous/k8sShell/wiki/Conditions)   |
 | -------------------------------------------------| ------- | ---------------------------------------------------------------------------- |
 |List<C> GetAllConditions()                        |Method   | Get all of the conditions for the object.                                    |
@@ -68,11 +68,3 @@ In all of the following, the functionality of each is cumulative, i.e. the
 |C GetMostRecentConditionByType(string type)       |Method   | Get the most recent condition where the type matches the regex `type`.       |
 |C GetMostRecentCondition()                        |Method   | Get the most recent condition.                                               |
 
-
-
-
-
-
-ℹ️ In general, for any cmdlet, to display an output object's properties and methods, pipe the cmdlet's output into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
-
-  
