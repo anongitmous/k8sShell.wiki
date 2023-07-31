@@ -6,11 +6,11 @@ Referring to the above graphic (if necessary, open it in a new tab or window to 
 
 The level of common functionality available to the output objects for any given color group is dictated by its place in the above hierarchy: those outputs higher in the graphic have less common functionality than do the outputs that are lower in the graphic.  
 
-* In the following tables, those fields that have a type of Property are available on every object and those that have a type of Method are optional.  
+* In the following tables, those fields that have a type of Property are available on every object and those that have a type of Method are optionally queryable.  
 * While all of the output object color groups expose identical common functionality, that does not mean that each cmdlet's output does not have its own methods and properties which are not in common with other cmdlet outputs in the same color group.
 * Cmdlet outputs that do not belong to any color group do not necessarily share no common methods or properties with other cmdlet outputs, only that the common fields are not identical.
-* The graphic above and tables below are to serve as general guidelines to discovering which cmdlets share common functionality:
-* ℹ️ In general, to discover a cmdlet's output object properties and methods, pipe the cmdlet's output into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
+* The graphic above and tables below are to serve as general guidelines to discovering which cmdlets share common functionality. Hence:  
+  ℹ️ in general, to discover a cmdlet's output object properties and methods, pipe the cmdlet's output into [[Get-Member|https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-member]], e.g. `Get-Pods | Get-Member`.  
 
 
 # ![image](https://github.com/anongitmous/k8sShell/assets/25258587/60bd8d9c-bc55-4e51-a0ee-9470d6ed572d) Group  
