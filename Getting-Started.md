@@ -1,5 +1,5 @@
 # Requirements
-* Latest PowerShell (7.3.4 as of this writing)  
+* Latest PowerShell (7.3.3 as of this writing)  
 
 # Installing  
 * `Install-Module -Name K8sShell`  
@@ -52,7 +52,7 @@
             "Remove-PersistentVolume",
             "Remove-Pod",
             "Remove-Secret",
-            "Remove-Svc"
+            "Remove-K8sService"
           ]
         },
         "kube-config-file": "<path_to_kubecfg>",
