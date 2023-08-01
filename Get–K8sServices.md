@@ -45,7 +45,7 @@ Mtf.Kubernetes.Services.V1K8sService
 K8sShell includes the following alias for **Get-K8sServices**:
 * ksgsvc  
 
-This cmdlet was originally named 'Get-Services' but that name is too close to the pre-existing Windows 'Get-Service' cmdlet, and therefore, would have been prone to cause confusion.
+📝 Due potential confusion with Microsoft's built-in 'Get-Service' cmdlet, this cmdlet's name was changed to 'Get-K8sServices'.  
 
 # Related
 - [[Remove–K8sService]]
