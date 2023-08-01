@@ -33,7 +33,7 @@ See the [[example output|Get–Endpoints#example]].
     `ksgep | ? {[string]::IsNullOrWhiteSpace($_.NotReadyIPs) -ne $true}`  
 
 **4. Display the endpoints for service objects**  
-> #### Get-Svcs | Get-Endpoints  
+> #### Get-K8sServices | Get-Endpoints  
 > * Using aliasing, the above can be shortened to  
     `ksgsvc | ksgep`  
 
@@ -59,7 +59,7 @@ See the [[example output|Get–Endpoints#example]].
 
 
 **-Services**  
-* Sevice objects returned from [[Get–Svcs]].  
+* Sevice objects returned from [[Get–K8sServices]].  
 
 |                             |                                     |
 | --------------------------- | ----------------------------------- |
@@ -92,4 +92,4 @@ K8sShell includes the following alias for **Get-Endpoints**:
 - [[Show–EndpointDetail]]  
 - [[Get–Ingress]]  
 - [[Get–Pods]]  
-- [[Get–Svcs]]  
+- [[Get–K8sServices]]  
