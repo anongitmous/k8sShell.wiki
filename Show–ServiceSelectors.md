@@ -8,7 +8,7 @@ Returns the service selectors.
 # Description
 For each service, returns a record that contains the selector keys and selector values.  
 
-This is essentially a utility cmdlet: what it achieves can be achieved via a PowerShell script that makes use of the output of [[Get–Svcs]].  
+This is essentially a utility cmdlet: what it achieves can be achieved via a PowerShell script that makes use of the output of [[Get–K8sServices]].  
 
 See the [[example output|Show–ServiceSelectors#example]].  
 
@@ -16,13 +16,13 @@ See the [[example output|Show–ServiceSelectors#example]].
 ℹ️ See [[A Note about the Examples]]  
 
 **1. Display the service selectors for every service in the cluster per the active cluster configuration**
-> #### Get-Svcs | Show-ServiceSelectors  
+> #### Get-K8sServices | Show-ServiceSelectors  
 > * Using aliasing, the above can be shortened to  
     `ksgsvc | kssss`  
 
 # Parameters  
 **-Services**  
-* The output from a call to [[Get–Svcs]].  
+* The output from a call to [[Get–K8sServices]].  
 
 |                             |                                        |
 | --------------------------- | ----------------------------------     |
@@ -47,4 +47,4 @@ K8sShell includes the following alias for **Get-Template**:
 
 
 # Related  
-- [[Get–Svcs]]  
+- [[Get–K8sServices]]  
