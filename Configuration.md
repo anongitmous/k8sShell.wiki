@@ -143,7 +143,7 @@ The alternate values would only be in effect for that cmdlet's invocation.
           "Remove-PersistentVolume",
           "Remove-Pod",
           "Remove-Secret",
-          "Remove-Svc"
+          "Remove-K8sService"
         ]
       },
       "kube-context": "us-east-14:12345678:cluster/dev-us-east-2a",
