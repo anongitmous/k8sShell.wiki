@@ -26,6 +26,7 @@
 * Load the persisted configuration (using full path to the configuration file and changing the name if necessary) and set the current cluster  
   `Set-ClusterConfig cluster -PersistedConfig .\config.json`  
 * Try running a cmdlet, e.g. `Get-Pods`  
+* If you experience any issues with running the K8sShell cmdlets, consult the [[debugging & troubleshooting|debugging]] page.
 
 
 # Example
