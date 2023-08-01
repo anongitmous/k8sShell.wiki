@@ -103,7 +103,7 @@ The alternate values would only be in effect for that cmdlet's invocation.
           "Remove-PersistentVolume",
           "Remove-Pod",
           "Remove-Secret",
-          "Remove-Svc"
+          "Remove-K8sService"
         ]
       },
       "kube-config-file": "c:/kube/productioncfg",
