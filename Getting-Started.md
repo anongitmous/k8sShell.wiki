@@ -2,7 +2,7 @@
 * Latest PowerShell (7.3.3 as of this writing)  
 
 # Installing  
-* `Install-Module -Name K8sShell`  
+* `Install-Module -Name Mtf.K8sShell`  
 
 
 # Configuring  
@@ -21,8 +21,8 @@
     * output-directory  
       * If `$null` or `''`, the global value will be used.  
 
-* Import the K8sShell module (using the full path to the dll file if necessary)  
-  `Import-Module .\K8sShell.dll`  
+* Import the K8sShell module  
+  `Import-Module Mtf.K8sShell`  
 * Load the persisted configuration (using full path to the configuration file and changing the name if necessary) and set the current cluster  
   `Set-ClusterConfig cluster -PersistedConfig .\config.json`  
 * Try running a cmdlet, e.g. `Get-Pods`  
