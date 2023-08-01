@@ -68,12 +68,12 @@ See the [[example output|Get–Pods#example]].
 >   `ksgn | ksgp`  
 
 **8. For every service, return the corresponding pods**  
-> #### Get-Svcs | Get-Pods  
+> #### Get-K8sServices | Get-Pods  
 > * Using aliasing, the above can be shortened to  
 >   `ksgsvc | ksgp`  
 
 **9. For every job, return the corresponding pods**  
-> #### Get-Jobs | Get-Pods  
+> #### Get-K8sJobs | Get-Pods  
 > * Using aliasing, the above can be shortened to  
 >   `ksgj | ksgp`  
 
@@ -99,7 +99,7 @@ See the [[example output|Get–Pods#example]].
 |Accept wildcard characters:  |False                               |  
 
 **-Jobs**  
-* The output from a call to [[Get–Jobs]].  
+* The output from a call to [[Get–K8sJobs]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -123,7 +123,7 @@ See the [[example output|Get–Pods#example]].
 |Accept wildcard characters:  |False                               |  
 
 **-Services**  
-* The output from a call to [[Get–Svcs]].  
+* The output from a call to [[Get–K8sServices]].  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
@@ -171,9 +171,9 @@ K8sShell includes the following alias for **Get-Pods**:
 # Related  
 - [[Get–Containers]]  
 - [[Get–CronJobs]]  
-- [[Get–Jobs]]  
+- [[Get–K8sJobs]]  
 - [[Get–Nodes]]  
-- [[Get–Svcs]]  
+- [[Get–K8sServices]]  
 - [[Invoke–CopyLocalToRemote]]  
 - [[Invoke–CopyRemoteToLocal]]  
 - [[Invoke–RemoteCommand]]  
