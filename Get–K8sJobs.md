@@ -1,25 +1,25 @@
 Get job objects.  
 # Syntax
 
-> #### Get-Jobs
+> #### Get-K8sJobs
 > [[[\<K8sShellCommonParameters>|Common Parameters#namespaced-all]]]  
 > [\<CommonParameters>]  
 
 # Description
 Get job objects.  
 
-See the [[example output|Get–Jobs#example]].  
+See the [[example output|Get–K8sJobs#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
 **1. Get the jobs from the current cluster and namespace**
-> #### Get-Jobs  
+> #### Get-K8sJobs  
 > * Using aliasing, the above can be shortened to  
     `ksgj`  
 
 **2. Display every container log for newly-created jobs**
-> #### Get-Jobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Get-Containers | Show-Logs  
+> #### Get-K8sJobs -Watch Added | ? {$_.StatusIs('Active')} | Get-Pods | Get-Containers | Show-Logs  
 > * Start watching for newly added job events  
 > * Filter on those events where the status is Active  
 > * Get the pod object(s) associated with the job  
@@ -48,8 +48,9 @@ Mtf.Kubernetes.Models.V1K8sJobWatch
 
 
 # Notes
-K8sShell includes the following alias for **Get-Jobs**:
+K8sShell includes the following alias for **Get-K8sJobs**:
 * ksgj    
 
 # Related  
+- [[Remove–K8sJob]]  
 - [[Get–Pods]]  
