@@ -1,11 +1,11 @@
 Many Kubernetes objects expose status objects, and of those, certain ones have conditions which can be queried. For example, pod objects have an array of [[PodConditions|https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-conditions]]. Of the objects currently surfaced by K8sShell, the objects returned by the following have conditions associated with their status:
 * [[Get–Deployments]]
-* [[Get–Jobs]]
+* [[Get–K8sJobs]]
 * [[Get–Namespaces]]
 * [[Get–Nodes]]
 * [[Get–PersistentVolumeClaims]]
 * [[Get–Pods]]
-* [[Get–Svcs]]
+* [[Get–K8sServices]]
 
 The functionality for enumerating and querying these conditions is consistent across the board, and is exposed by an interface which conforms to the following:  
 ![V1K8sConditionMetaSpecObject](https://github.com/anongitmous/k8sShell/assets/25258587/bb94edf9-ac3b-4eb8-9e6d-f7990470da13)  
@@ -17,7 +17,7 @@ What this means is that all objects (and any objects derived from them) returned
 
 # Examples
  ℹ️   In all of the examples below, `GetAllConditions` is used. Any of `GetConditionsByAny`, `GetConditionsByMessage`, `GetConditionsByReason`, `GetConditionsByType`, `GetMostRecentCondition`, `GetMostRecentConditionByAny`, `GetMostRecentConditionByMessage`, `GetMostRecentConditionByReason`, `GetMostRecentConditionByType` may be substituted.  
- ℹ️   Analogously, [[Get–Deployments]], [[Get–Jobs]], [[Get–Namespaces]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–Svcs]] can be substituted for [[Get–Pods]] in the below examples.  
+ ℹ️   Analogously, [[Get–Deployments]], [[Get–K8sJobs]], [[Get–Namespaces]], [[Get–Nodes]], [[Get–PersistentVolumeClaims]], or [[Get–K8sServices]] can be substituted for [[Get–Pods]] in the below examples.  
 
 ## Display All Conditions for All Pods  
 
@@ -46,7 +46,7 @@ A slightly shorter pipeline with a more compact form, but essentially the same i
 The following heavily truncated output gives an idea of what the output of the above might look like for [[Get–Pods]] (for all of the following example outputs, the uniquely identifying portions have been removed):
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/6672e02a-0a4d-4365-9cc5-5dcdf5122ec8)
 
-For [[Get–Jobs]]  
+For [[Get–K8sJobs]]  
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/e274aba7-75fb-4fcb-9921-717fed89fdeb)  
 
 For [[Get–Nodes]]  
