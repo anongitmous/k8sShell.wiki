@@ -1,7 +1,7 @@
 Remove Kubernetes job resources.
 # Syntax
 
-> #### Remove-Job
+> #### Remove-K8sJob
 > -Jobs <Mtf.Kubernetes.Models.V1K8sJob[]>  
 > [[[\<K8sShellRemoveParameters>|Remove Parameters]]]  
 > [[[\<K8sShellCommonCore>|Common Parameters#non-namespaced-core-context]]]  
@@ -10,23 +10,23 @@ Remove Kubernetes job resources.
 # Description
 Removes job resource objects from the cluster.  
 
-See the [[example output|Remove–Job#example]].  
+See the [[example output|Remove–K8sJob#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
 **1. Delete all jobs from the currently-active namespace**
-> #### Get-Jobs | Remove-Job  
-> * The results from [[Get–Jobs]] are piped into Remove-Job  
+> #### Get-K8sJobs | Remove-K8sJob  
+> * The results from [[Get–K8sJobs]] are piped into Remove-K8sJob  
 > * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all jobs from all namespaces.  
 
 **2. Delete all jobs from the 'foo' namespace**
-> #### Get-Jobs -Namespace 'foo' | Remove-Job  
+> #### Get-K8sJobs -Namespace 'foo' | Remove-K8sJob  
   
 **3. Delete the job named 'my_job' in the 'foo' namespace**
-> #### Get-Job -Namespace 'foo' | Where-Object {$_.Name -match 'my_job'} | Remove-Job
+> #### Get-K8sJob -Namespace 'foo' | Where-Object {$_.Name -match 'my_job'} | Remove-K8sJob
 > * To do a trial run, utilize the `-DryRun All` option:  
->   `Get-Job -Namespace 'foo' | Where-Object {$_.Name -match 'my_job'} | Remove-Job -DryRun All`  
+>   `Get-K8sJob -Namespace 'foo' | Where-Object {$_.Name -match 'my_job'} | Remove-K8sJob -DryRun All`  
 
 
 # Parameters
@@ -58,10 +58,10 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Job>>
   
 
 # Notes
-K8sShell includes the following alias for **Remove-Job**:
+K8sShell includes the following alias for **Remove-K8sJob**:
 * ksrj  
 
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
-- [[Get–Jobs]]  
+- [[Get–K8sJobs]]  
