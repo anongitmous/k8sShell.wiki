@@ -1,7 +1,7 @@
 Remove the Kubernetes service resource from the cluster.
 # Syntax
 
-> #### Remove-Svc
+> #### Remove-K8sService
 > -Services <Mtf.Kubernetes.Models.V1K8sService[]>  
 > [[[\<K8sShellRemoveParameters>|Remove Parameters]]]  
 > [[[\<K8sShellCommonCore>|Common Parameters#non-namespaced-core-context]]]  
@@ -10,23 +10,23 @@ Remove the Kubernetes service resource from the cluster.
 # Description
 Removes Service resource object.  
 
-See the [[example output|Remove–Svc#example]].  
+See the [[example output|Remove–K8sService#example]].  
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
 **1. Delete all services from the currently-active namespace**
-> #### Get-Svcs | Remove-Svc  
-> * The results from [[Get–Svcs]] are piped into Remove-Svc  
+> #### Get-K8sServices | Remove-K8sService  
+> * The results from [[Get–K8sServices]] are piped into Remove-K8sService  
 > * If there is no currently active namespace (i.e. namespace is `$null` or an empty string `''`), then this would delete all services from all namespaces.  
 
 **2. Delete all services from the 'foo' namespace**
-> #### Get-Svcs -Namespace 'foo' | Remove-Svc  
+> #### Get-K8sServices -Namespace 'foo' | Remove-K8sService  
   
-**3. Delete the svc named 'my_service' in the 'foo' namespace**
-> #### Get-Svcs -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-Svc
+**3. Delete the service named 'my_service' in the 'foo' namespace**
+> #### Get-K8sServices -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-K8sService
 > * To do a trial run, utilize the `-DryRun All` option:  
->   `Get-Svcs -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-Svc -DryRun All`  
+>   `Get-K8sServices -Namespace 'foo' | Where-Object {$_.Name -match 'my_service'} | Remove-K8sService -DryRun All`  
 
 
 # Parameters
@@ -58,10 +58,10 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Service>
 
 
 # Notes
-K8sShell includes the following alias for **Remove-Svcs**:
+K8sShell includes the following alias for **Remove-K8sService**:
 * kssvc  
 
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
-- [[Get–Svcs]]  
+- [[Get–K8sServices]]  
