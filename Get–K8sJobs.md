@@ -49,7 +49,9 @@ Mtf.Kubernetes.Models.V1K8sJobWatch
 
 # Notes
 K8sShell includes the following alias for **Get-K8sJobs**:
-* ksgj    
+* ksgj  
+
+📝 Due to a conflict with Microsoft's built-in 'Get-Job' cmdlet, this cmdlet's name was changed to 'Get-K8sJobs'.
 
 # Related  
 - [[Remove–K8sJob]]  
