@@ -61,6 +61,8 @@ Mtf.Kubernetes.K8sWrapperCommon.K8sObjectDeleterResponse<k8s.Models.V1Job>>
 K8sShell includes the following alias for **Remove-K8sJob**:
 * ksrj  
 
+📝 Due to a conflict with Microsoft's built-in 'Get-Job' cmdlet, this cmdlet's name was changed to 'Remove-K8sJob' to be consistent with [[Get–K8sJobs]].  
+
 This cmdlet does not have a namespace parameter because the service objects processed by it are self-contained in that they carry with them the [[InvocationConfig|Configuration#pipeline-particulars]] active at their creation.
 
 # Related
