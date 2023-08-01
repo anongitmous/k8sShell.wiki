@@ -7,8 +7,8 @@
 [[Get–Deployments]]  
 [[Remove–Deployment]]  
 # Jobs  
-[[Get–Jobs]]  
-[[Remove–Job]]  
+[[Get–K8sJobs]]  
+[[Remove–K8sJob]]  
 # Pods  
 [[Get–PodMetrics]]  
 [[Get–Pods]]  
