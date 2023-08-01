@@ -93,7 +93,7 @@ The alternate values would only be in effect for that cmdlet's invocation.
     "production": {
       "cmdlet-directives": {
         "override-required": [
-          "Remove-Job"
+          "Remove-K8sJob"
         ],
         "forbidden": [
           "Remove-Deployment",
@@ -133,7 +133,7 @@ The alternate values would only be in effect for that cmdlet's invocation.
     "staging": {
       "cmdlet-directives": {
         "override-required": [
-          "Remove-Job"
+          "Remove-K8sJob"
         ],
         "forbidden": [
           "Remove-Deployment",
