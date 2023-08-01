@@ -12,7 +12,7 @@
 - [[Show–IngressTls]]  
 - [[Show–IngressWhitelist]]  
 # Services  
-- [[Get–Svcs]]  
-- [[Remove–Svc]]  
+- [[Get–K8sServices]]  
+- [[Remove–K8sService]]  
 - [[Show–ServicePorts]]  
 - [[Show–ServiceSelectors]]  
