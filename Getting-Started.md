@@ -42,7 +42,7 @@
       "production": {
         "cmdlet-directives": {
           "override-required": [
-            "Remove-Job"
+            "Remove-K8sJob"
           ],
           "forbidden": [
             "Remove-Deployment",
