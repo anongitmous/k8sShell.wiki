@@ -62,6 +62,9 @@ See the [[example output|Get–Ingress#example]].
 
 # Outputs
 Mtf.Kubernetes.Models.V1K8sBetaIngress  
+Mtf.Kubernetes.Models.V1K8sBetaIngressWatch  
+Mtf.Kubernetes.Models.V1K8sBetaIngressWithEndpoint  
+Mtf.Kubernetes.Models.V1K8sBetaIngressWithEndpointWatch  
 
 ## Example
 ![image](https://github.com/anongitmous/k8sShell/assets/25258587/1c431c9e-4a1a-4479-b80e-3345617d53a2)  
