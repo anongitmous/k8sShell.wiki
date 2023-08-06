@@ -97,6 +97,7 @@ See the [[example output|Get–Pods#example]].
 * ⚠️ This is an experimental feature which has not been fully tested and depends upon the following heuristic:  
   * Validate that metadata.name of the pod starts with the metadata.name of the cronjob  
   * Validate that there is a label with a key of 'job-name' and a value that starts with the metadata.name of the cronjob  
+  * Validate that there is an owner reference for the pod of kind 'job'  
   * Validate that there is an owner reference with a name that starts with the metadata.name of the cronjob  
   * Validate that the number of containers in the pod spec is the same as the number of containers in the cronjob's spec.jobtemplate.spec.template.spec.containers  
   * Validate that the image for each container in the pod spec is the same as the image in the cronjob spec.jobtemplate.spec.template.spec.containers
