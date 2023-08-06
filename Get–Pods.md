@@ -100,7 +100,8 @@ See the [[example output|Get–Pods#example]].
   * Validate that there is an owner reference for the pod of kind 'job'  
   * Validate that there is an owner reference with a name that starts with the metadata.name of the cronjob  
   * Validate that the number of containers in the pod spec is the same as the number of containers in the cronjob's spec.jobtemplate.spec.template.spec.containers  
-  * Validate that the image for each container in the pod spec is the same as the image in the cronjob spec.jobtemplate.spec.template.spec.containers
+  * Validate that the image for each container in the pod spec is the same as the image in the cronjob spec.jobtemplate.spec.template.spec.containers  
+  * Validate that the name of each container in the pod spec is the same as the name in the cronjob spec.jobtemplate.spec.template.spec.containers  
 
 |                             |                                    |
 | --------------------------- | ---------------------------------- |
