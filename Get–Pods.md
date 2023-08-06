@@ -84,11 +84,11 @@ See the [[example output|Get–Pods#example]].
 > * To display rather than save the logs, substitute [[Show–Logs]] for [[Save–Logs]]  
 
 **11. Save the logs for every container for every job that starts and reaches the running phase**  
-> #### Get-Pods -LabelSelector 'job-name' -Watch All | ? {$_.Condition -match 'Ready:False:PodCompleted' -and $\_.Phase -match 'running'} | Get-Containers | Save-Logs  
+> #### Get-Pods -LabelSelector 'job-name' -Watch Modified | ? {$_.Condition -match 'Ready:False:PodCompleted' -and $\_.Phase -match 'running'} | Get-Containers | Save-Logs  
 > * Using aliasing, the above can be shortened to  
->   `ksgp -ls 'job-name' -w All | ? {$_.Condition -match 'Ready:False:PodCompleted' -and $_.Phase -match 'running'} | ksgc | kssl`  
+>   `ksgp -ls 'job-name' -w Modified | ? {$_.Condition -match 'Ready:False:PodCompleted' -and $_.Phase -match 'running'} | ksgc | kssl`  
 > * To display rather than save the logs, substitute [[Show–Logs]] for [[Save–Logs]]  
-> * To focus on specific job types, names, etc., modify the `where` clause or supply more criteria to the [[label selector|Common-Parameters-Detail#-labelselector]], add a [[field selector|Common-Parameters-Detail#-fieldselector]], and so forth.
+> * To focus on specific job types, names, etc., modify the `where` clause or supply more criteria to the [[label selector|Common-Parameters-Detail#-labelselector]], add a [[field selector|Common-Parameters-Detail#-fieldselector]], filter on specific containers, and so forth.
 
 # Parameters  
 
