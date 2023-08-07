@@ -16,7 +16,7 @@ See the [[example output|Get–NodeMetrics#example]].
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
 
-**1. Return every node's name, CPU usage, and Memory Usage**
+**1. Return every node's name, CPU usage, and memory Usage**
 > #### Get-NodeMetrics  
 > * Using aliasing, the above can be shortened to  
     `ksgnm`  
