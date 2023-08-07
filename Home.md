@@ -1,4 +1,4 @@
-A PowerShell module that is intended to simplify and potentially help in automating day-to-day tasks typically performed using kubectl.exe.  
+A PowerShell module that is intended to simplify and help in automating day-to-day tasks typically performed using kubectl.exe.  
 
 In particular, what is implemented within this module is primarily the 'R' and 'D' from CRUD: Read and Delete.  
 
