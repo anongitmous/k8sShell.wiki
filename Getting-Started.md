@@ -12,7 +12,7 @@
 
 # Configuring  
 * For detailed instructions and information, see [[configuration]].  
-* To get the most basic functionality working, simply save the [[config.json|getting started#example]] at the bottom of this page and then fill in the following fields with your environment's particulars:  
+* To get the most basic functionality working, simply save the [[config.json|getting started#example]] at the bottom of this page (or use the `sample-config.json` file included with the module's installation) and then fill in the following fields with your environment's particulars:  
   * Global (i.e. these values are outside of the `cluster-configs` name/value portion of the JSON)   
     * kubectl-path  
     * kubectl-shell  
@@ -26,7 +26,7 @@
     * output-directory  
       * If `$null` or `''`, the global value will be used.  
 
-* Import the K8sShell module  
+* Import (if necessary) the K8sShell module  
   `Import-Module K8sShell`  
 * Load the persisted configuration (using full path to the configuration file and changing the name if necessary) and set the current cluster  
   `Set-ClusterConfig cluster -PersistedConfig .\config.json`  
