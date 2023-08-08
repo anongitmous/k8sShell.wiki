@@ -36,6 +36,8 @@ If there are more than a single container's logs being streamed, then each log l
 
 The default behavior is to stream the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.  
 
+The logs are streamed in parallel.  
+
 
 # Examples  
 ℹ️ See [[A Note about the Examples]]  
