@@ -37,7 +37,9 @@ For every result of [[Get–Pods]] or [[Get–Containers]] piped into this cmdle
 If there is only a pod, then the pattern is:  
 `YYYY-MM-DDTHH-mm-ss--PODNAME.log`  
 
-The default behavior is to save the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.
+The default behavior is to save the entirety of the logs. This can be modified via one of the `-BytesLimit`, `-Since`, `-SinceTime`, or `-TailLines` arguments.  
+
+The logs are downloaded in parallel.  
 
 
 # Examples  
