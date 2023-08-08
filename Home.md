@@ -11,3 +11,5 @@ This particular module arose from having written a variety of fairly elaborate a
 The vast majority of the cmdlets are written for the purposes of generating reports and querying the state of the cluster and its objects, but not creating or editing them (a notable exception being the [[ingress|Cluster Services and Networking#ingress]] cmdlets).  
 
 The majority of K8sShell's functionality was developed and tested against AWS Kubernetes clusters, but basic functionality tests have also been done against clusters running on Docker Desktop, Google Cloud, and Microsoft Azure.  
+
+[[PowerShell Gallery|https://www.powershellgallery.com/packages/K8sShell/]]
