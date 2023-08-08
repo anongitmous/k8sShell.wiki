@@ -4,7 +4,8 @@
 # Installing  
 ## On a Fresh Install of Windows 10 22H2
 * Install the latest PowerShell (7.3.6.0 as of this writing)
-  * https://github.com/PowerShell/PowerShell/releases/download/v7.3.6/PowerShell-7.3.6-win-x64.msi  
+  * Download and [[run|https://github.com/PowerShell/PowerShell/releases/download/v7.3.6/PowerShell-7.3.6-win-x64.msi]] _or_  
+  * `winget install --id Microsoft.Powershell --source winget`  
 * Open a PowerShell 7 Console  
 * Execute  
   `Install-Module -Name K8sShell`  
