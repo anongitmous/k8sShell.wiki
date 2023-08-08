@@ -7,6 +7,7 @@ Therefore, a cmdlet such as [[Get–Pods]] will, in its most basic form, be pres
 
 If there were not a cluster configuration active with valid values, then those values would need to be specified explicitly as so:  
 `Get-Pods -KubeConfig <config path> -Context <context to use if no default> -Namespace <namespace to use>`.  
+* If there were a default kube config on the system and a default context, then running `Get-Pods` without any arguments would work with the caveat that it would run against all namespaces.  
 
 # Examples are Simplified
 Additionally, most of the examples are highly simplified in that all filtering of objects has been removed.  
