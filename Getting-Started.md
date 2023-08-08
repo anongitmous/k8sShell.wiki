@@ -2,8 +2,13 @@
 * Latest PowerShell (7.3.3 as of this writing)  
 
 # Installing  
-* `Install-Module -Name Mtf.K8sShell`  
-
+## On a Fresh Install of Windows 10 22H2
+* Install the latest PowerShell (7.3.6.0 as of this writing)
+  * https://github.com/PowerShell/PowerShell/releases/download/v7.3.6/PowerShell-7.3.6-win-x64.msi  
+* Open a PowerShell 7 Console  
+* Execute  
+  `Install-Module -Name K8sShell`  
+  * Should not be necessary to execute `Import-Module K8sShell`  
 
 # Configuring  
 * For detailed instructions and information, see [[configuration]].  
@@ -22,7 +27,7 @@
       * If `$null` or `''`, the global value will be used.  
 
 * Import the K8sShell module  
-  `Import-Module Mtf.K8sShell`  
+  `Import-Module K8sShell`  
 * Load the persisted configuration (using full path to the configuration file and changing the name if necessary) and set the current cluster  
   `Set-ClusterConfig cluster -PersistedConfig .\config.json`  
 * Try running a cmdlet, e.g. `Get-Pods`  
